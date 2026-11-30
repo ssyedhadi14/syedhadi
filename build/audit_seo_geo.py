@@ -21,17 +21,17 @@ SERVICE = {"gtm-in-a-box", "growth-in-a-box", "pmm-in-a-box", "gtm-pmm-in-a-box"
            "growth-marketing-consultant-dubai", "gtm-consultant-bengaluru", "product-marketing-consultant-india",
            "referral-partners", "schedule-meeting"}
 SKIP = {"404", "skill-pack-thanks", "thanks"}
-NO_CTA = {"privacy", "adventure", "qums", "skill-pack"}
+NO_CTA = {"privacy", "adventure", "qums", "skill-pack", "parents"}
 
 
 def slug_of(path):
-    s = os.path.basename(path)[:-5]
+    s = os.path.relpath(path, SITE)[:-5].replace(os.sep, "/")
     return "" if s == "index" else s
 
 
 def load():
     pages = {}
-    for f in sorted(glob.glob(os.path.join(SITE, "*.html"))):
+    for f in sorted(glob.glob(os.path.join(SITE, "*.html")) + glob.glob(os.path.join(SITE, "thirtydays", "*.html"))):
         s = slug_of(f)
         if s in SKIP or s.startswith("x-"):
             continue

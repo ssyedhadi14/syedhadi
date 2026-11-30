@@ -1,0 +1,61 @@
+<!doctype html><meta charset='utf-8'><title>Dec 14 | Day 14 of 30: Structured Data for AI Search: The Schema Markup That Matters</title><h1>Dec 14 | Day 14 of 30: Structured Data for AI Search: The Schema Markup That Matters</h1><h3>Day 14 of 30. The schema.org types that help search and answer engines understand B2B sites: Organization, Person, Article, Product, FAQ and Breadcrumb.</h3><p><em>Day 14 of 30 in 30 Days of Search to Revenue. AEO: get quoted by AI. All 30 days: <a href="https://syedcreates.com/thirtydays">syedcreates.com/thirtydays</a></em></p>
+<p>Your page is written for humans. Structured data is a translation of the key facts for machines. It removes guesswork about who wrote something, what a product is, and how pages relate.</p>
+<h2>What structured data is</h2>
+<p>Structured data is code, usually JSON-LD in the page's head, that describes the page using the shared vocabulary from schema.org. It does not change how the page looks. It changes how clearly machines understand it.</p>
+<h2>Be realistic about what it does</h2>
+<ul>
+<li>It helps search engines understand content and can make pages eligible for rich results.</li>
+<li>It reinforces entity understanding: who you are and what you offer.</li>
+<li>It is not a magic ranking switch, and no answer engine publicly guarantees it will cite pages because of schema.</li>
+</ul>
+<p>Google has also narrowed some rich results. FAQ rich results now show only for a small set of authoritative sites, and HowTo rich results were retired. The markup can still help machines understand your content, but do not expect special snippets from it.</p>
+<h2>The types that matter for B2B</h2>
+<ol>
+<li><strong>Organization</strong> on your homepage: name, logo, URL, description, and <code>sameAs</code> links to your official profiles (LinkedIn, X, Crunchbase, G2, GitHub). This is the backbone of your entity.</li>
+<li><strong>WebSite</strong> with your site name, so engines use your brand name correctly.</li>
+<li><strong>Person</strong> for authors: name, job title, employer, and <code>sameAs</code> links to their profiles. This supports the Experience and Expertise signals from Day 7.</li>
+<li><strong>Article or BlogPosting</strong> on articles: headline, author, publish date, modified date, image.</li>
+<li><strong>BreadcrumbList</strong> on every page: shows where the page sits in your structure.</li>
+<li><strong>Product or SoftwareApplication</strong> on product pages: name, category, description, and offers if you publish pricing.</li>
+<li><strong>FAQPage</strong> where a page genuinely contains questions and answers visible to users.</li>
+</ol>
+<h2>The rules</h2>
+<ul>
+<li><strong>Mark up only what is visible on the page.</strong> Never describe content users cannot see.</li>
+<li><strong>Keep it accurate.</strong> Wrong dates or fake reviews in schema damage trust.</li>
+<li><strong>Use one consistent organisation identity</strong> across every page, ideally referenced by an <code>@id</code>.</li>
+<li><strong>Validate everything.</strong> Use Google's Rich Results Test and the Schema.org validator after every change.</li>
+</ul>
+<h2>A simple example</h2>
+<pre><code class="language-json">{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Article&quot;,
+  &quot;headline&quot;: &quot;What Is CSPM? A Plain English Guide&quot;,
+  &quot;author&quot;: {
+    &quot;@type&quot;: &quot;Person&quot;,
+    &quot;name&quot;: &quot;Jane Doe&quot;,
+    &quot;jobTitle&quot;: &quot;Head of Cloud Security&quot;,
+    &quot;sameAs&quot;: [&quot;https://www.linkedin.com/in/janedoe&quot;]
+  },
+  &quot;datePublished&quot;: &quot;2026-12-14&quot;,
+  &quot;dateModified&quot;: &quot;2026-12-14&quot;,
+  &quot;publisher&quot;: {&quot;@type&quot;: &quot;Organization&quot;, &quot;name&quot;: &quot;Example Inc&quot;}
+}
+</code></pre>
+<h2>Your task for today</h2>
+<ol>
+<li>Validate your homepage. If there is no Organization markup, add it with <code>sameAs</code> links.</li>
+<li>Add Article and BreadcrumbList markup to your blog template so every post gets it automatically.</li>
+<li>Add Person markup for each author with a short bio visible on the page.</li>
+<li>Add FAQPage markup to the pages where you added visible FAQs yesterday.</li>
+</ol>
+<p>Tomorrow: entity SEO, and how to make sure engines know exactly who you are.</p>
+<h2>FAQ</h2>
+<p><strong>Does schema markup help with AI search?</strong></p>
+<p>Schema markup helps machines understand who created content and what it describes, which supports accurate representation in search and AI systems. It is not a guarantee of citation, but it removes ambiguity and reinforces your entity.</p>
+<p><strong>Which schema should a B2B website use first?</strong></p>
+<p>Start with Organization and WebSite on the homepage, Article and BreadcrumbList on blog posts, Person for authors, and Product or SoftwareApplication on product pages. Add FAQPage only where visible questions and answers exist.</p>
+<hr />
+<p><strong>Tomorrow, Dec 15:</strong> Entity SEO: Make Your Brand a Known Thing to Google and AI</p>
+<p>Read this post with its checklist on the web: <a href="https://syedcreates.com/thirtydays/dec-14-structured-data-for-ai-search">syedcreates.com/thirtydays/dec-14-structured-data-for-ai-search</a></p>
+<p>If this was useful, forward it to one person on your team. And if you want this built for your company, <a href="https://syedcreates.com/schedule-meeting">book a call</a>.</p>

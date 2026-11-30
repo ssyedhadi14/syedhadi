@@ -1,0 +1,54 @@
+<!doctype html><meta charset='utf-8'><title>Dec 16 | Day 16 of 30: llms.txt, robots.txt and AI Crawlers: Let the Right Bots In</title><h1>Dec 16 | Day 16 of 30: llms.txt, robots.txt and AI Crawlers: Let the Right Bots In</h1><h3>Day 16 of 30. How to manage AI crawlers like GPTBot, OAI-SearchBot, PerplexityBot and ClaudeBot, what llms.txt is, and a sensible default for B2B sites.</h3><p><em>Day 16 of 30 in 30 Days of Search to Revenue. AEO: get quoted by AI. All 30 days: <a href="https://syedcreates.com/thirtydays">syedcreates.com/thirtydays</a></em></p>
+<p>You cannot be quoted by an engine that cannot read you. Many sites are blocking AI crawlers without realising it, sometimes through a default setting in their CDN or security tool. Today we fix access.</p>
+<h2>Know the main crawlers</h2>
+<p>AI companies use different user agents for different purposes. Common ones include:</p>
+<ul>
+<li><strong>OpenAI:</strong> <code>GPTBot</code> (training), <code>OAI-SearchBot</code> (search features), <code>ChatGPT-User</code> (fetches pages when a user asks)</li>
+<li><strong>Anthropic:</strong> <code>ClaudeBot</code> and related agents for Claude</li>
+<li><strong>Perplexity:</strong> <code>PerplexityBot</code>, plus user triggered fetches</li>
+<li><strong>Google:</strong> <code>Google-Extended</code> is a control token for whether your content is used to train and ground Gemini models. Regular <code>Googlebot</code> still handles Search, including AI Overviews.</li>
+<li><strong>Apple:</strong> <code>Applebot-Extended</code> controls use in Apple's AI training</li>
+<li><strong>Common Crawl:</strong> <code>CCBot</code>, a public dataset many models have used</li>
+</ul>
+<p>User agent names and their purposes change, so check each company's official documentation before making decisions.</p>
+<h2>Decide your policy</h2>
+<p>There are two separate questions:</p>
+<ol>
+<li><strong>Do you want to appear in AI search and answers?</strong> For most B2B companies selling to other businesses, the answer is yes. Allow search and user triggered agents.</li>
+<li><strong>Do you want your content used for model training?</strong> This is a business and values choice. Some companies allow it to increase long term visibility. Others block training while still allowing search.</li>
+</ol>
+<p>Make the choice deliberately, write it down, and implement it consistently.</p>
+<h2>Check three places</h2>
+<ol>
+<li><strong>robots.txt:</strong> make sure you are not blocking the agents you want. A rule like <code>User-agent: * Disallow: /</code> blocks everyone.</li>
+<li><strong>Your CDN or firewall:</strong> many bot protection settings block AI crawlers by default. Check your provider's bot management settings.</li>
+<li><strong>Your server logs:</strong> search for the user agents above. If they never appear, or always receive 403 errors, something is blocking them.</li>
+</ol>
+<h2>What is llms.txt?</h2>
+<p>llms.txt is a proposed standard: a plain text Markdown file at <code>yourdomain.com/llms.txt</code> that gives language models a curated summary of your site and links to your most important pages. Think of it as a guided tour for machines.</p>
+<p>Be honest about its status: it is a community proposal, not an official standard, and AI companies have not all confirmed they use it. It is cheap to create, harmless, and it forces you to articulate what matters on your site, which is valuable on its own.</p>
+<p>A simple llms.txt includes:</p>
+<ul>
+<li>Your name and a one paragraph summary (your canonical description from Day 15)</li>
+<li>Sections for products, key guides, pricing, and company information</li>
+<li>One line descriptions next to each link</li>
+</ul>
+<h2>Make pages easy to read without JavaScript</h2>
+<p>Some AI crawlers do not run JavaScript fully. If your content only appears after scripts run, they may see an empty shell. Server render or statically generate important pages, and keep key content in clean HTML.</p>
+<h2>Your task for today</h2>
+<ol>
+<li>Read your robots.txt and decide your policy for each agent.</li>
+<li>Check your CDN or firewall bot settings.</li>
+<li>Search your logs for AI crawler visits from the past month.</li>
+<li>Create an llms.txt with your summary and 15 to 30 key links.</li>
+</ol>
+<p>Tomorrow: getting cited by the sources AI engines already trust.</p>
+<h2>FAQ</h2>
+<p><strong>Should I block GPTBot?</strong></p>
+<p>It depends on whether you want your content used for OpenAI model training. Blocking GPTBot does not necessarily stop your pages from appearing in ChatGPT search, which uses separate agents like OAI-SearchBot. Decide on training and search access separately.</p>
+<p><strong>Does llms.txt help with AI search rankings?</strong></p>
+<p>There is no confirmed evidence that llms.txt directly improves rankings or citations, and it is not an official standard. It is low effort and can help some tools understand your site, so many teams add it as a reasonable precaution.</p>
+<hr />
+<p><strong>Tomorrow, Dec 17:</strong> Get Cited Where AI Looks: Reviews, Communities, Lists and Expert Mentions</p>
+<p>Read this post with its checklist on the web: <a href="https://syedcreates.com/thirtydays/dec-16-llms-txt-robots-ai-crawlers">syedcreates.com/thirtydays/dec-16-llms-txt-robots-ai-crawlers</a></p>
+<p>If this was useful, forward it to one person on your team. And if you want this built for your company, <a href="https://syedcreates.com/schedule-meeting">book a call</a>.</p>
