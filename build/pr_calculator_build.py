@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+# Created by: Claude
+# Date: 2026-12-01
+# Purpose: Build site/pr-points-calculator.html (Australia PR points + Canada CRS calculators, resources, FAQs)
+#          from the salary-calculator page template, plus the two calculator cover images.
+# Owner: Syed Hadi
+# Usage: python3 build/pr_calculator_build.py
+import html, json, os, re
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, "site")
+URL = "https://syedcreates.com/pr-points-calculator"
+TODAY = "2026-12-01"
+TITLE = "Australia PR Points and Canada CRS Calculator 2026"
+DESC = "Free Australia PR points calculator (189, 190, 491) and Canada CRS calculator with the 3 Nov 2026 rules. Get your best visa route and an emailed report."
+esc = lambda s: html.escape(s, quote=True)
+
+# ---------- covers ----------
+FB = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
+FR = "/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf"
+OG = os.path.join(SITE, "img", "covers", "og")
+
+
+def cover(name, kicker, title, sub, accent):
+    W, H = 1200, 630
+    im = Image.new("RGB", (W, H), (13, 11, 26))
+    d = ImageDraw.Draw(im)
+    for r in range(520, 0, -8):
+        a = (520 - r) / 520
+        col = tuple(int(13 + (c - 13) * a * 0.5) for c in accent)
+        d.ellipse((W - 240 - r, -140 - r, W - 240 + r, -140 + r), fill=col)
+    d.text((70, 118), kicker.upper(), font=ImageFont.truetype(FR, 28), fill=(201, 191, 255))
+    fb = ImageFont.truetype(FB, 76)
+    y = 176
+    for ln in title.split("\n"):
+        d.text((70, y), ln, font=fb, fill=(255, 255, 255)); y += 92
+    d.text((70, y + 18), sub, font=ImageFont.truetype(FR, 32), fill=(217, 211, 255))
+    d.rounded_rectangle((70, 520, 330, 572), 26, fill=accent)
+    d.text((200, 546), "Free calculator", font=ImageFont.truetype(FB, 24), fill=(255, 255, 255), anchor="mm")
+    d.text((1130, 546), "syedcreates.com", font=ImageFont.truetype(FR, 24), fill=(167, 159, 208), anchor="rm")
+    im.save(os.path.join(OG, name + ".webp"), "WEBP", quality=84)
+    im.resize((800, 420), Image.LANCZOS).save(os.path.join(OG, name + "-800.webp"), "WEBP", quality=82)
+    im.save(os.path.join(OG, name + ".jpg"), "JPEG", quality=86, optimize=True, progressive=True)
+
+
+cover("australia-pr-points-calculator", "Subclass 189 · 190 · 491", "Australia PR\npoints calculator", "Your score, best subclass and an emailed report", (0, 132, 61))
+cover("canada-crs-calculator", "Express Entry · rules from 3 Nov 2026", "Canada CRS\nscore calculator", "Your score, best stream and an emailed report", (213, 43, 30))
+cover("pr-points-calculator", "Australia and Canada · December 2026", "PR points\ncalculator", "189, 190, 491 and Express Entry CRS", (91, 61, 245))
+
+# ---------- flags ----------
+FLAG_AU = ('<svg class="pr-flag" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/>'
+           '<path d="M0 0l30 15M30 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l30 15M30 0L0 15" stroke="#e4002b" stroke-width="1.2"/>'
+           '<path d="M15 0v15M0 7.5h30" stroke="#fff" stroke-width="5"/><path d="M15 0v15M0 7.5h30" stroke="#e4002b" stroke-width="3"/>'
+           '<g fill="#fff"><circle cx="15" cy="23" r="3.2"/><circle cx="45" cy="5" r="1.4"/><circle cx="38" cy="13" r="1.4"/><circle cx="52" cy="11" r="1.4"/><circle cx="45" cy="25" r="1.6"/><circle cx="48.5" cy="16.5" r=".8"/></g></svg>')
+FLAG_CA = ('<svg class="pr-flag" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#fff"/><rect width="15" height="30" fill="#d52b1e"/><rect x="45" width="15" height="30" fill="#d52b1e"/>'
+           '<path fill="#d52b1e" d="M30 4.5l1.8 3.4 2-.9-.8 4.6 2.6-2.8.5 1.6 2.6-.5-.9 2.9 1.2.6-4.4 3.6.5 1.6-4.3-.5.1 4.4h-1.6l.1-4.4-4.3.5.5-1.6-4.4-3.6 1.2-.6-.9-2.9 2.6.5.5-1.6 2.6 2.8-.8-4.6 2 .9z"/></svg>')
+
+
+def opt(pairs, sel=None):
+    return "".join(f'<option value="{v}"{" selected" if v == sel else ""}>{esc(t)}</option>' for v, t in pairs)
+
+
+YEARS10 = [(str(i), f"{i} year" + ("" if i == 1 else "s") if i < 10 else "10 or more") for i in range(0, 11)]
+CLB = [(str(i), (f"CLB {i}" if i < 10 else "CLB 10 or higher") if i >= 4 else "Below CLB 4") for i in (3, 4, 5, 6, 7, 8, 9, 10)]
+
+AU_FORM = f'''<form id="au-form" class="pr-form" autocomplete="off" onsubmit="return false">
+  <fieldset><legend>About you</legend>
+    <label>Age on the day you expect an invitation<input type="number" name="age" min="16" max="60" value="29" inputmode="numeric"></label>
+    <label>Nominated occupation<input type="text" name="occ" maxlength="80" placeholder="For example Software Engineer"></label>
+    <label>Which list is your occupation on?<select name="list">{opt([("mltssl","MLTSSL (medium and long-term)"),("stsol","STSOL (short-term)"),("rol","ROL (regional only)"),("unsure","Not sure")],"mltssl")}</select></label>
+    <label>Open to living in regional Australia for 3 years?<select name="regionalok">{opt([("yes","Yes"),("no","No")],"yes")}</select></label>
+  </fieldset>
+  <fieldset><legend>English</legend>
+    <label>Your English level<select name="english">{opt([("competent","Competent (IELTS 6 in each band or equivalent)"),("proficient","Proficient (IELTS 7 in each band or equivalent)"),("superior","Superior (IELTS 8 in each band or equivalent)")],"proficient")}</select></label>
+  </fieldset>
+  <fieldset><legend>Skilled work in the last 10 years</legend>
+    <label>Outside Australia<select name="over">{opt([(v,t) for v,t in YEARS10],"3")}</select></label>
+    <label>In Australia<select name="inaus">{opt([(v,t) for v,t in YEARS10],"0")}</select></label>
+  </fieldset>
+  <fieldset><legend>Education</legend>
+    <label>Highest qualification<select name="edu">{opt([("phd","Doctorate"),("bachelor","Bachelor or Master degree"),("diploma","Australian diploma or trade qualification"),("recognised","Qualification recognised by your assessing authority"),("none","None of these")],"bachelor")}</select></label>
+    <div class="pr-checks">
+      <label class="pr-check"><input type="checkbox" name="specialist"> Masters by research or PhD from an Australian institution in STEM or ICT</label>
+      <label class="pr-check"><input type="checkbox" name="ausstudy"> Meets the Australian study requirement (2 academic years)</label>
+      <label class="pr-check"><input type="checkbox" name="regionalstudy"> Studied in regional Australia</label>
+      <label class="pr-check"><input type="checkbox" name="py"> Completed a Professional Year in Australia</label>
+      <label class="pr-check"><input type="checkbox" name="naati"> NAATI credentialled community language</label>
+    </div>
+  </fieldset>
+  <fieldset><legend>Partner</legend>
+    <label>Your situation<select name="partner">{opt([("single","Single, or partner is an Australian citizen or PR"),("skilled","Partner is under 45, has Competent English and a skills assessment"),("english","Partner has Competent English only"),("none","Partner does not meet either")],"single")}</select></label>
+  </fieldset>
+</form>'''
+
+CA_FORM = f'''<form id="ca-form" class="pr-form" autocomplete="off" onsubmit="return false">
+  <fieldset><legend>About you</legend>
+    <label>Marital status<select name="marital">{opt([("single","Single, or spouse is Canadian or not coming"),("spouse","Married or common-law, spouse is coming with you")],"single")}</select></label>
+    <label>Age<input type="number" name="age" min="16" max="60" value="29" inputmode="numeric"></label>
+    <label>Highest education (with ECA if from outside Canada)<select name="edu">{opt([("none","Less than secondary school"),("secondary","Secondary school"),("oneyear","One-year post-secondary program"),("twoyear","Two-year post-secondary program"),("bachelor","Bachelor's degree or 3+ year program"),("two","Two or more credentials, one of them 3+ years"),("masters","Master's or professional degree"),("phd","Doctoral degree (PhD)")],"bachelor")}</select></label>
+  </fieldset>
+  <fieldset><legend>English test (CLB for each ability)</legend>
+    <div class="pr-4">
+      <label>Speaking<select name="l_s">{opt(CLB,"9")}</select></label>
+      <label>Listening<select name="l_l">{opt(CLB,"9")}</select></label>
+      <label>Reading<select name="l_r">{opt(CLB,"8")}</select></label>
+      <label>Writing<select name="l_w">{opt(CLB,"8")}</select></label>
+    </div>
+    <label>French (NCLC, lowest of the four abilities)<select name="french">{opt([("0","No French test")]+[(str(i),f"NCLC {i}" if i<10 else "NCLC 10 or higher") for i in range(4,11)],"0")}</select></label>
+  </fieldset>
+  <fieldset><legend>Work</legend>
+    <label>Skilled work in Canada (TEER 0 to 3, last 10 years)<select name="cwe">{opt([("0","None or under 1 year"),("1","1 year"),("2","2 years"),("3","3 years"),("4","4 years"),("5","5 years or more")],"0")}</select></label>
+    <label>Was 12+ months of it in a high-wage occupation?<select name="hw">{opt([("0","No, or not sure"),("20","Yes, median wage 1.3x to 1.5x the average"),("40","Yes, median wage 1.5x to 2x the average"),("70","Yes, median wage 2x the average or more")],"0")}</select></label>
+    <label>Job offer in Canada<select name="offer">{opt([("0","None, or not a high-wage occupation"),("50","High-wage, 1.3x to under 1.5x"),("70","High-wage, 1.5x to under 2x"),("100","High-wage, 2x or more")],"0")}</select></label>
+    <label>Skilled work outside Canada (last 10 years)<select name="fwe">{opt([("0","None or under 1 year"),("1","1 year"),("2","2 years"),("3","3 years or more")],"3")}</select></label>
+    <label>Main occupation<input type="text" name="occ" maxlength="80" placeholder="For example Software Developer (NOC 21232)"></label>
+    <label>Its NOC 2021 TEER level<select name="teer">{opt([("01","TEER 0 or 1 (managers, degree jobs)"),("23","TEER 2 or 3 (diploma, trades, apprenticeship)"),("45","TEER 4 or 5")],"01")}</select></label>
+    <label>2026 Express Entry category it fits<select name="cat">{opt([("","None or not sure"),("health","Health care and social services"),("stem","STEM"),("trades","Trades"),("education","Education"),("transport","Transport"),("doctor","Medical doctor with Canadian work experience"),("research","Researcher with Canadian work experience"),("senior","Senior manager with Canadian work experience"),("military","Skilled military recruit (CAF job offer)")],"")}</select></label>
+    <div class="pr-2">
+      <label>Skilled trade occupation?<select name="trade">{opt([("no","No"),("yes","Yes")],"no")}</select></label>
+      <label>Canadian certificate of qualification?<select name="cert">{opt([("no","No"),("yes","Yes")],"no")}</select></label>
+    </div>
+  </fieldset>
+  <fieldset id="ca-spouse" hidden><legend>Your spouse or partner</legend>
+    <label>Their education<select name="sp_edu">{opt([("none","Less than secondary school"),("secondary","Secondary school"),("oneyear","One-year program"),("twoyear","Two-year program"),("bachelor","Bachelor's or 3+ year program"),("two","Two or more credentials"),("masters","Master's or professional degree"),("phd","Doctoral degree")],"bachelor")}</select></label>
+    <label>Their English (lowest CLB)<select name="sp_clb">{opt([("0","No test")]+CLB[1:],"0")}</select></label>
+    <label>Their skilled work in Canada<select name="sp_cwe">{opt([("0","None"),("1","1 year"),("2","2 years"),("3","3 years"),("4","4 years"),("5","5 years or more")],"0")}</select></label>
+  </fieldset>
+  <fieldset><legend>Additional points</legend>
+    <div class="pr-2">
+      <label>Provincial nomination?<select name="pnp">{opt([("no","No"),("yes","Yes")],"no")}</select></label>
+      <label>Brother or sister in Canada (citizen or PR, 18+)?<select name="sibling">{opt([("no","No"),("yes","Yes")],"no")}</select></label>
+    </div>
+    <label>Post-secondary study in Canada<select name="study">{opt([("0","None"),("15","1 or 2 year credential"),("30","3 years or more")],"0")}</select></label>
+  </fieldset>
+</form>'''
+
+
+def mailbox(which, label):
+    return f'''<form class="pr-mail" data-pr-mail="{which}" novalidate>
+  <b>Email me this {label} report</b>
+  <p>Your score, the recommended route, the full breakdown and the official links, in one email.</p>
+  <div class="pr-2"><label class="pr-lab">Name<input type="text" name="name" maxlength="60" placeholder="First name" autocomplete="given-name"></label>
+  <label class="pr-lab">Email<input type="email" name="email" maxlength="200" placeholder="you@email.com" autocomplete="email" required></label></div>
+  <label class="pr-check"><input type="checkbox" name="consent"> Send me this one report. No newsletter, no list.</label>
+  <button type="submit" class="btn btn-primary">Email my report</button>
+  <p class="prm-msg" role="status" aria-live="polite"></p>
+</form>'''
+
+
+def links(items):
+    return "<ul class=\"pr-links\">" + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(t)}</a>{(" <small>" + esc(n) + "</small>") if n else ""}</li>' for t, u, n in items) + "</ul>"
+
+
+H = "https://immi.homeaffairs.gov.au"
+C = "https://www.canada.ca/en/immigration-refugees-citizenship"
+AU_PORTALS = [
+    ("ImmiAccount: lodge your visa application and see your grant", "https://online.immi.gov.au/lusc/login", ""),
+    ("SkillSelect: lodge and update your Expression of Interest", f"{H}/visas/working-in-australia/skillselect", ""),
+    ("VEVO: check your visa grant and conditions", f"{H}/visas/already-have-a-visa/check-visa-details-and-conditions/check-conditions-online", ""),
+]
+AU_REFS = [
+    ("Points table for subclass 189, 190 and 491", f"{H}/visas/getting-a-visa/visa-listing/skilled-independent-189/points-table", ""),
+    ("Official Home Affairs points calculator", f"{H}/help-support/tools/points-calculator", ""),
+    ("SkillSelect invitation rounds and cut-offs", f"{H}/visas/working-in-australia/skillselect/invitation-rounds", ""),
+    ("Skilled occupation list (MLTSSL, STSOL, ROL)", f"{H}/visas/working-in-australia/skill-occupation-list", ""),
+    ("Skills assessment and assessing authorities", f"{H}/visas/working-in-australia/skills-assessment", ""),
+    ("Global visa processing times", f"{H}/visas/getting-a-visa/visa-processing-times/global-visa-processing-times", ""),
+    ("Find a registered migration agent (MARA)", "https://www.mara.gov.au/", ""),
+]
+CA_PORTALS = [
+    ("IRCC secure account: create your Express Entry profile and apply", f"{C}/services/application/account.html", ""),
+    ("Check your application status", f"{C}/services/application/check-status.html", ""),
+    ("Express Entry: how it works", f"{C}/services/immigrate-canada/express-entry.html", ""),
+]
+CA_REFS = [
+    ("CRS criteria (official points grid)", f"{C}/services/immigrate-canada/express-entry/check-score/crs-criteria.html", ""),
+    ("2026 changes to Express Entry (3 Nov 2026)", f"{C}/services/immigrate-canada/express-entry/changes.html", ""),
+    ("High-wage occupations list", f"{C}/services/immigrate-canada/express-entry/check-score/high-wage.html", ""),
+    ("Official CRS tool", "https://www.cic.gc.ca/english/immigrate/skilled/crs-tool.asp", ""),
+    ("Express Entry rounds of invitations", f"{C}/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html", ""),
+    ("Language test equivalency charts (CLB)", f"{C}/services/immigrate-canada/express-entry/documents/language-requirements/test-equivalency-charts.html", ""),
+    ("Provincial Nominee Program", f"{C}/services/immigrate-canada/provincial-nominees.html", ""),
+    ("Check processing times", f"{C}/services/application/check-processing-times.html", ""),
+    ("Find a licensed immigration consultant (CICC)", "https://college-ic.ca/", ""),
+]
+
+AU_STREAMS = [
+    ("189 Skilled Independent", "Permanent, points-tested, no sponsor. MLTSSL occupations."),
+    ("190 Skilled Nominated", "Permanent, points-tested, state or territory nomination (+5)."),
+    ("491 Skilled Work Regional (Provisional)", "5 years, points-tested, state or family nomination (+15). Leads to PR."),
+    ("191 Permanent Residence (Skilled Regional)", "PR after 3 years on a 491 or 494 with regional income."),
+    ("186 Employer Nomination Scheme", "Permanent, employer sponsored. Direct Entry, Temporary Residence Transition and Labour Agreement streams."),
+    ("494 Skilled Employer Sponsored Regional", "5 years, regional employer sponsored. Leads to 191."),
+    ("858 National Innovation", "Permanent, for internationally recognised talent. Replaced Global Talent in December 2024."),
+    ("Family and partner visas", "Partner (820/801, 309/100) and parent visas. Not points-tested."),
+]
+CA_STREAMS = [
+    ("Federal Skilled Worker (FSW)", "Express Entry. Skilled work abroad or in Canada, CLB 7, 67/100 selection grid."),
+    ("Canadian Experience Class (CEC)", "Express Entry. 1 year of skilled Canadian work in the last 3 years."),
+    ("Federal Skilled Trades (FST)", "Express Entry. Trades with a certificate of qualification or a job offer."),
+    ("Provincial Nominee Program (PNP)", "Enhanced streams (+600 CRS) and base streams run by each province."),
+    ("Quebec skilled worker selection", "Quebec selects its own skilled workers, then IRCC grants PR."),
+    ("Atlantic Immigration Program", "Employer-driven PR for Nova Scotia, New Brunswick, PEI and Newfoundland and Labrador."),
+    ("Rural and Francophone community pilots", "Community recommended PR for smaller communities."),
+    ("Caregiver pathways, Start-up Visa and family sponsorship", "Program specific rules. Check current intake status on canada.ca."),
+]
+
+FAQ = [
+    ("How many points do I need for Australian PR in 2026?",
+     "The pass mark for subclass 189, 190 and 491 is 65 points. That is the minimum to lodge an Expression of Interest, not the score that gets invited. In the 4 June 2026 round, 10,000 subclass 189 invitations went out with cut-offs from 65 for most construction trades up to 100 for some medical occupations."),
+    ("Which Australian visa subclass should I choose: 189, 190 or 491?",
+     "Choose 189 if your occupation is on the MLTSSL and your score is competitive, since it is permanent with no sponsor. Add 190 for 5 extra points if a state nominates your occupation, and you are happy to live there for 2 years. Choose 491 if you need the 15 nomination points or your occupation is only on the Regional Occupation List; it leads to PR through subclass 191 after 3 years."),
+    ("Has the Australian points test changed in 2026?",
+     "Not yet in law. The Government announced a redesigned points test on 17 September 2026, after confirming the reform in the May 2026 Budget, but no new points table or start date has been published. The current table, which this calculator uses, still applies."),
+    ("What changed in Express Entry on 3 November 2026?",
+     "IRCC added a Labour Market Integration factor to the CRS. It gives either Canadian work experience points (up to 80, or 70 with a spouse) plus a 20, 40 or 70 point bonus for 12 months in a high-wage occupation, or 50, 70 or 100 points for a job offer in a high-wage occupation, whichever is higher, up to 150. An LMIA is no longer needed for a qualifying job offer."),
+    ("What is a good CRS score in December 2026?",
+     "It depends on the draw. Reported November 2026 cut-offs were 547 for a STEM round, 401 for a French-language round and 673 for a provincial nominee round. Canadian Experience Class rounds ran roughly 508 to 519 in 2026 before the 3 November changes. Check the official rounds page for the latest numbers."),
+    ("What are the 2026 Express Entry categories?",
+     "French-language proficiency, health care and social services, STEM, trades and education continue. New for 2026: medical doctors, researchers and senior managers with Canadian work experience, transport occupations, and skilled military recruits with a Canadian Armed Forces job offer. Renewed categories now need at least one year of eligible experience."),
+    ("Where do I find the skilled occupation lists?",
+     "For Australia, the MLTSSL, STSOL and ROL on the Home Affairs skilled occupation list page decide which points-tested subclasses you can use, and each state publishes its own nomination list. The Core Skills Occupation List applies to employer sponsored visas. For Canada, look up your NOC 2021 code and TEER level, then check the category and high-wage occupation lists on canada.ca."),
+    ("Is this calculator official?",
+     "No. It follows the published Australian points table and the CRS criteria in force from 3 November 2026, but it is an estimate for planning. Confirm with the official calculators linked on this page, and get advice from a registered migration agent (Australia) or a licensed consultant (Canada) before you lodge."),
+]
+
+
+def build():
+    tpl = open(os.path.join(SITE, "salary-calculator.html"), encoding="utf-8").read()
+    head = tpl[:tpl.find("</head>")]
+    head = re.sub(r'<script type="application/ld\+json"[^>]*>.*?</script>\n?', "", head, flags=re.S)
+    head = re.sub(r"<title>.*?</title>", f"<title>{esc(TITLE)}</title>", head, flags=re.S)
+    for pat, v in [(r'(<meta name="description" content=")[^"]*', DESC), (r'(<meta property="og:description" content=")[^"]*', DESC),
+                   (r'(<meta name="twitter:description" content=")[^"]*', DESC), (r'(<meta property="og:title" content=")[^"]*', TITLE),
+                   (r'(<meta name="twitter:title" content=")[^"]*', TITLE), (r'(<meta property="og:url" content=")[^"]*', URL),
+                   (r'(<link rel="canonical" href=")[^"]*', URL), (r'(<link rel="alternate" hreflang="[^"]*" href=")[^"]*', URL),
+                   (r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*', "https://syedcreates.com/img/covers/og/pr-points-calculator.jpg"),
+                   (r'(<meta property="og:image:alt" content=")[^"]*', "Australia PR points and Canada CRS calculator")]:
+        head = re.sub(pat, lambda m: m.group(1) + esc(v), head)
+    head = re.sub(r'<link rel="preload" as="image"[^>]*>\n?', "", head)
+    head = re.sub(r"<style>.*?</style>\n?", "", head, flags=re.S)
+    head = re.sub(r'<script[^>]*salary[^>]*></script>\n?', "", head)
+    head = re.sub(r'<link[^>]*salary[^>]*>\n?', "", head)
+    graph = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": URL + "#webpage", "url": URL, "name": TITLE, "description": DESC, "isPartOf": {"@id": "https://syedcreates.com/#website"},
+         "inLanguage": "en", "datePublished": TODAY, "dateModified": TODAY, "breadcrumb": {"@id": URL + "#breadcrumb"},
+         "about": [{"@type": "Thing", "name": "Australian skilled migration points test"}, {"@type": "Thing", "name": "Canada Express Entry Comprehensive Ranking System"}]},
+        {"@type": "WebApplication", "@id": URL + "#australia", "name": "Australia PR points calculator (subclass 189, 190, 491)", "url": URL + "#australia",
+         "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+         "description": "Calculates SkillSelect points for subclass 189, 190 and 491, recommends a subclass and emails the report."},
+        {"@type": "WebApplication", "@id": URL + "#canada", "name": "Canada CRS calculator (Express Entry, November 2026 rules)", "url": URL + "#canada",
+         "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+         "description": "Calculates the Comprehensive Ranking System score including the Labour Market Integration factor, checks FSW, CEC and FST eligibility and emails the report."},
+        {"@type": "BreadcrumbList", "@id": URL + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://syedcreates.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://syedcreates.com/calculator"},
+            {"@type": "ListItem", "position": 3, "name": "PR points calculator", "item": URL}]},
+        {"@type": "FAQPage", "@id": URL + "#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
+    ]}
+    head += ('<link rel="stylesheet" href="/assets/pr-calculator.css?v=20261201a">\n'
+             '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "</script>\n")
+    body_open = tpl[tpl.find("</head>"):tpl.find('<header class="page-hero')]
+    if body_open.find('<header class="page-hero') == -1 and '<main' in body_open:
+        body_open = tpl[tpl.find("</head>"):tpl.find("<main")]
+    foot = tpl[tpl.find('<footer class="site-foot">'):]
+    foot = re.sub(r'<script[^>]*salary-calculator[^>]*></script>\n?', "", foot)
+    foot = re.sub(r'<script[^>]*(jspdf|html2canvas|quotes)[^>]*></script>\n?', "", foot)
+    foot = foot.replace("</body>", '<script src="/assets/pr-calculator.js?v=20261201a" defer></script>\n</body>')
+
+    faq_html = "".join(f'<details class="pr-faq"><summary><h3>{esc(q)}</h3></summary><p>{esc(a)}</p></details>' for q, a in FAQ)
+    streams = lambda items: '<ul class="pr-streams">' + "".join(f"<li><b>{esc(n)}</b><span>{esc(d)}</span></li>" for n, d in items) + "</ul>"
+    main = f'''<header class="page-hero pr-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / <a href="/calculator">Calculators</a> / PR points</div>
+    <div class="pr-kick"><span class="pr-chip">Updated 1 Dec 2026</span><span>Canada CRS rules from 3 Nov 2026</span><span>Free emailed report</span></div>
+    <h1 class="display">Australia PR points and <span class="tg1">Canada CRS calculator</span></h1>
+    <p>Answer a few questions and get your score, the visa subclass or Express Entry stream that fits you best, the fastest ways to add points, and a report in your inbox. Built on the official Australian points table and the Canadian CRS criteria.</p>
+    <div class="pr-pick" role="tablist" aria-label="Choose a country">
+      <button type="button" role="tab" class="pr-tab" data-pr-tab="australia" aria-controls="pr-au" aria-selected="true">{FLAG_AU}<span><b>Australia PR points</b><small>Subclass 189, 190, 491</small></span></button>
+      <button type="button" role="tab" class="pr-tab" data-pr-tab="canada" aria-controls="pr-ca" aria-selected="false">{FLAG_CA}<span><b>Canada CRS score</b><small>Express Entry, Nov 2026 rules</small></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="bx-sec pr-calc-sec" id="calculators"><div class="wrap">
+  <div class="pr-panel" id="pr-au" role="tabpanel" data-pr-panel="australia">
+    <div class="pr-panel-h"><h2 id="australia" class="display">{FLAG_AU} How many Australian PR points do you have?</h2><p>The SkillSelect points test for the Skilled Independent (189), Skilled Nominated (190) and Skilled Work Regional (491) visas. Pass mark 65.</p></div>
+    <div class="pr-grid">{AU_FORM}<aside class="pr-res"><div id="au-result" aria-live="polite"></div>{mailbox("australia","Australia PR")}</aside></div>
+  </div>
+  <div class="pr-panel" id="pr-ca" role="tabpanel" data-pr-panel="canada" hidden>
+    <div class="pr-panel-h"><h2 id="canada" class="display">{FLAG_CA} What is your Canada CRS score?</h2><p>The Express Entry Comprehensive Ranking System with the Labour Market Integration factor that started on 3 November 2026. Out of 1,200.</p></div>
+    <div class="pr-grid">{CA_FORM}<aside class="pr-res"><div id="ca-result" aria-live="polite"></div>{mailbox("canada","Canada CRS")}</aside></div>
+  </div>
+  <p class="pr-disc">An estimate for planning, not migration advice. Rules and cut-offs change often. Check the official pages below, and speak to a registered migration agent (Australia) or a licensed immigration consultant (Canada) before you lodge.</p>
+</div></section>
+
+<section class="bx-sec pr-news" aria-labelledby="news-t"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">What changed in 2026</span><h2 id="news-t" class="display">What is new for PR applicants <span class="t1">this year?</span></h2></div>
+  <div class="pr-news-grid">
+    <article class="reveal">{FLAG_AU}<h3>Australia: points test redesign announced, not yet law</h3><p>The May 2026 Budget confirmed a reform of the points test toward younger, higher-skilled migrants with stronger English, and a redesigned test was announced on 17 September 2026. No new table or start date is published, so the current table still applies. Ministerial Directions 121 and 122 have set processing priorities for skilled visas since 19 September 2026.</p></article>
+    <article class="reveal">{FLAG_CA}<h3>Canada: Labour Market Integration factor from 3 November 2026</h3><p>Canadian work experience now earns up to 80 points (70 with a spouse) plus a 20, 40 or 70 point high-wage bonus, or a high-wage job offer earns 50, 70 or 100, whichever is higher, up to 150. Job offers no longer need an LMIA. Skill transferability is unchanged.</p></article>
+    <article class="reveal">{FLAG_CA}<h3>Canada: ten Express Entry categories for 2026</h3><p>French, health care and social services, STEM, trades and education continue, now needing one year of experience. New: medical doctors, researchers and senior managers with Canadian work experience, transport occupations, and skilled military recruits.</p></article>
+  </div>
+</div></section>
+
+<section class="bx-sec pr-resources" id="resources" aria-labelledby="res-t"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Resources</span><h2 id="res-t" class="display">Where do you apply, and which <span class="t1">official pages</span> matter?</h2><p>Only government sources and the official regulators. Bookmark these before you lodge anything.</p></div>
+  <div class="pr-res-grid">
+    <div class="pr-res-col reveal">
+      <h3>{FLAG_AU} Australia</h3>
+      <h4>Apply and check your grant</h4>{links(AU_PORTALS)}
+      <h4>Official references</h4>{links(AU_REFS)}
+      <h4>Permanent residence pathways</h4>{streams(AU_STREAMS)}
+      <h4>Skilled occupation lists</h4>
+      <ul class="pr-streams">
+        <li><b>MLTSSL</b><span>Medium and Long-term Strategic Skills List. Open to 189, 190 and 491.</span></li>
+        <li><b>STSOL</b><span>Short-term Skilled Occupation List. 190 and 491, not 189.</span></li>
+        <li><b>ROL</b><span>Regional Occupation List. 491 only.</span></li>
+        <li><b>CSOL</b><span>Core Skills Occupation List, used for employer sponsored visas (482 Skills in Demand Core Skills stream and 186 Direct Entry) since 7 December 2024.</span></li>
+        <li><b>State nomination lists</b><span>Each state and territory publishes its own 190 and 491 list every program year.</span></li>
+      </ul>
+    </div>
+    <div class="pr-res-col reveal">
+      <h3>{FLAG_CA} Canada</h3>
+      <h4>Apply and check your status</h4>{links(CA_PORTALS)}
+      <h4>Official references</h4>{links(CA_REFS)}
+      <h4>Permanent residence pathways</h4>{streams(CA_STREAMS)}
+      <h4>Occupation lists</h4>
+      <ul class="pr-streams">
+        <li><b>NOC 2021 and TEER</b><span>Find your 5 digit NOC code. Express Entry skilled work means TEER 0, 1, 2 or 3.</span></li>
+        <li><b>High-wage occupations</b><span>NOC codes whose median wage is at least 1.3 times the average. Needed for the new job offer and high-wage bonus points.</span></li>
+        <li><b>Category-based selection lists</b><span>Eligible NOC codes for each of the ten 2026 categories, published by IRCC.</span></li>
+        <li><b>Provincial in-demand lists</b><span>Each province publishes the occupations its PNP streams target.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="bx-sec" aria-labelledby="faq-t"><div class="wrap pr-faq-wrap">
+  <div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2 id="faq-t" class="display">Questions people ask about <span class="t2">PR points</span></h2></div>
+  {faq_html}
+</div></section>
+
+<section class="bx-sec"><div class="wrap"><div class="pt-cta reveal"><b>Moving for a job, not just a visa?</b><p>A strong offer can shape your visa route. I help people sharpen their positioning, interviews and salary story for roles abroad.</p><div class="bx-ctas" style="justify-content:flex-start"><a class="btn btn-primary" data-track="schedule_click" href="/schedule-meeting">Schedule meeting</a><a class="btn btn-ghost" href="/interview-prep">Interview prep</a><a class="btn btn-ghost" href="/salary-calculator">Salary growth calculator</a></div></div></div></section>
+</main>
+'''
+    out = head + body_open + main + foot
+    open(os.path.join(SITE, "pr-points-calculator.html"), "w", encoding="utf-8").write(out)
+    print("built", len(out))
+
+
+build()
