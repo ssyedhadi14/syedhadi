@@ -39,8 +39,3 @@
   Access-Control-Allow-Origin: https://medium.com
   X-Robots-Tag: noindex
   Cache-Control: no-store
-
-/assets/substack-feed/*
-  Access-Control-Allow-Origin: https://syedhadi.substack.com
-  Cache-Control: no-store
-  X-Robots-Tag: noindex
