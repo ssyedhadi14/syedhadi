@@ -45,6 +45,30 @@
     var base = 0; for (var k in p) base += p[k];
     return { age: age, parts: p, base: base, eligibleAge: age >= 18 && age < 45 };
   }
+  var RULES_DATE = '1 Dec 2026';
+  var AU_MAX = { age: 30, english: 20, exp: 20, education: 20, specialist: 10, ausStudy: 5, regional: 5, py: 5, naati: 5, partner: 10 };
+  var HA = 'https://immi.homeaffairs.gov.au', IR = 'https://www.canada.ca/en/immigration-refugees-citizenship';
+  var AU_LINKS = [
+    ['Points table for subclass 189, 190 and 491', HA + '/visas/getting-a-visa/visa-listing/skilled-independent-189/points-table'],
+    ['Official Home Affairs points calculator', HA + '/help-support/tools/points-calculator'],
+    ['SkillSelect: lodge and update your Expression of Interest', HA + '/visas/working-in-australia/skillselect'],
+    ['SkillSelect invitation rounds and cut-offs', HA + '/visas/working-in-australia/skillselect/invitation-rounds'],
+    ['Skilled occupation list (MLTSSL, STSOL, ROL)', HA + '/visas/working-in-australia/skill-occupation-list'],
+    ['Skills assessment and assessing authorities', HA + '/visas/working-in-australia/skills-assessment'],
+    ['ImmiAccount: lodge your visa application', 'https://online.immi.gov.au/lusc/login'],
+    ['Find a registered migration agent (MARA)', 'https://www.mara.gov.au/']
+  ];
+  var CA_LINKS = [
+    ['CRS criteria (official points grid)', IR + '/services/immigrate-canada/express-entry/check-score/crs-criteria.html'],
+    ['2026 changes to Express Entry (3 Nov 2026)', IR + '/services/immigrate-canada/express-entry/changes.html'],
+    ['High-wage occupations list', IR + '/services/immigrate-canada/express-entry/check-score/high-wage.html'],
+    ['Official CRS tool', 'https://www.cic.gc.ca/english/immigrate/skilled/crs-tool.asp'],
+    ['Express Entry rounds of invitations', IR + '/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds.html'],
+    ['Language test equivalency charts (CLB)', IR + '/services/immigrate-canada/express-entry/documents/language-requirements/test-equivalency-charts.html'],
+    ['Provincial Nominee Program', IR + '/services/immigrate-canada/provincial-nominees.html'],
+    ['IRCC secure account: create your Express Entry profile', IR + '/services/application/account.html'],
+    ['Find a licensed immigration consultant (CICC)', 'https://college-ic.ca/']
+  ];
   var AU_LABEL = { age: 'Age', english: 'English', exp: 'Skilled employment (capped at 20)', education: 'Qualification', specialist: 'Specialist education (STEM research)', ausStudy: 'Australian study requirement', regional: 'Study in regional Australia', py: 'Professional Year', naati: 'Credentialled community language', partner: 'Partner skills or single' };
 
   function auRender() {
@@ -79,9 +103,9 @@
     var o = num(f, 'over'), i = num(f, 'inaus');
     if (r.parts.exp < 20) {
       var nextIn = i < 1 ? 1 : i < 3 ? 3 : i < 5 ? 5 : i < 8 ? 8 : null;
-      if (nextIn) tips.push({ g: auIn(nextIn) - auIn(i), t: 'Reaching ' + nextIn + ' years of skilled work in Australia adds ' + (Math.min(20, auOver(o) + auIn(nextIn)) - r.parts.exp) + ' points (experience is capped at 20 combined).' });
+      if (nextIn) tips.push({ g: Math.min(20, auOver(o) + auIn(nextIn)) - r.parts.exp, t: 'Reaching ' + nextIn + (nextIn === 1 ? ' year' : ' years') + ' of skilled work in Australia adds ' + (Math.min(20, auOver(o) + auIn(nextIn)) - r.parts.exp) + ' points (experience is capped at 20 combined).' });
       var nextO = o < 3 ? 3 : o < 5 ? 5 : o < 8 ? 8 : null;
-      if (nextO) tips.push({ g: auOver(nextO) - auOver(o), t: 'Reaching ' + nextO + ' years of skilled work overseas adds ' + (Math.min(20, auOver(nextO) + auIn(i)) - r.parts.exp) + ' points.' });
+      if (nextO) tips.push({ g: Math.min(20, auOver(nextO) + auIn(i)) - r.parts.exp, t: 'Reaching ' + nextO + ' years of skilled work overseas adds ' + (Math.min(20, auOver(nextO) + auIn(i)) - r.parts.exp) + ' points.' });
     }
     var age = r.age, warn = '';
     if (age >= 32 && age < 33) warn = 'You are 32. Age points fall from 30 to 25 at 33, and age counts on the day you are invited, not when you lodge.';
@@ -106,7 +130,21 @@
       lines: rows.map(function (x) { return 'Subclass ' + x.v + ' ' + x.name + ': ' + x.score + ' points' + (x.ok ? (x.score >= 65 ? ' (meets 65)' : ' (below 65)') : ' (not available for your list or choice)'); }),
       breakdown: Object.keys(r.parts).map(function (k) { return AU_LABEL[k] + ': ' + r.parts[k]; }),
       tips: tips.map(function (x) { return '+' + x.g + ': ' + x.t; }).concat(warn ? [warn] : []),
-      occupation: occ
+      occupation: occ,
+      pdf: {
+        file: 'australia-pr-points-report', kicker: 'PR points report  /  Australia', title: 'Your Australia PR points report',
+        runHead: 'AUSTRALIA PR POINTS REPORT  /  SYEDCREATES.COM', rules: 'Points test as in force, ' + RULES_DATE,
+        score: r.base, scoreLabel: 'Base score', scoreSub: 'points, pass mark 65',
+        status: r.base >= 65 ? { text: 'Meets the 65 point pass mark', tone: 'ok' } : { text: (65 - r.base) + ' points below the pass mark', tone: 'low' },
+        rec: rec, why: why, occupation: occ === 'your occupation' ? '' : occ,
+        routesTitle: 'Your score by subclass',
+        routes: rows.map(function (x) { return { tag: 'Subclass ' + x.v, name: x.name, val: x.ok ? String(x.score) : '-', unit: x.ok ? 'pts' : '', state: !x.ok ? 'off' : (x.score >= 65 ? 'ok' : 'low'), note: x.note }; }),
+        breakdownSub: 'Base points before any state or regional nomination. Skilled employment is capped at 20 combined.',
+        parts: Object.keys(r.parts).map(function (k) { return { label: AU_LABEL[k], val: r.parts[k], max: AU_MAX[k] || 0 }; }),
+        totalLabel: 'Base score', tips: tips, warn: warn,
+        context: 'In the 4 June 2026 round, 10,000 subclass 189 invitations went out with occupation cut-offs from 65 (most construction trades) to 100 points. 65 is the floor, not a target.',
+        links: AU_LINKS
+      }
     };
   }
 
@@ -231,7 +269,26 @@
       lines: progs.map(function (p) { return p.n + ': ' + (p.ok ? 'looks eligible' : 'not yet') + '. ' + p.why; }).concat(cats.length ? ['Category draws you may match: ' + cats.join(', ')] : []),
       breakdown: bk.map(function (b) { return b[0] + ': ' + b[1]; }),
       tips: tips.map(function (z) { return '+' + z.g + ': ' + z.t; }),
-      occupation: val(f, 'occ') || ''
+      occupation: val(f, 'occ') || '',
+      pdf: (function () {
+        var sp = x.marital === 'spouse';
+        var mx = [sp ? 100 : 110, sp ? 140 : 150, sp ? 128 : 136, sp ? 22 : 24, 40, 100, 150, 600, 50, 30, 15];
+        return {
+          file: 'canada-crs-report', kicker: 'PR points report  /  Canada Express Entry', title: 'Your Canada CRS score report',
+          runHead: 'CANADA CRS REPORT  /  SYEDCREATES.COM', rules: 'CRS rules from 3 Nov 2026',
+          score: t, scoreLabel: 'CRS score', scoreSub: 'out of 1,200',
+          status: t >= 500 ? { text: 'Competitive for recent draws', tone: 'ok' } : { text: 'Below recent general cut-offs', tone: 'low' },
+          rec: rec, why: why, occupation: val(f, 'occ') || '',
+          routesTitle: 'Programs you can enter the pool through',
+          routes: progs.map(function (p) { return { tag: p.ok ? 'Eligible' : 'Not yet', name: p.n, state: p.ok ? 'ok' : 'off', note: p.why }; }),
+          cats: cats,
+          breakdownSub: sp ? 'Scored as married or common-law with your spouse coming with you.' : 'Scored as single, or with a spouse who is Canadian or not coming.',
+          parts: bk.map(function (b, i) { return { label: b[0].replace(' (max 100)', ''), val: b[1], max: mx[i] }; }),
+          totalLabel: 'CRS score', tips: tips, warn: '',
+          context: 'Reported November 2026 cut-offs: STEM 547, French 401, PNP 673. Canadian Experience Class rounds ran roughly 508 to 519 before the 3 November changes.',
+          links: CA_LINKS
+        };
+      })()
     };
   }
 
@@ -241,6 +298,27 @@
       var box = document.getElementById(b.getAttribute('aria-controls')); if (!box) return;
       var open = b.getAttribute('aria-expanded') === 'true';
       b.setAttribute('aria-expanded', open ? 'false' : 'true'); box.hidden = open;
+    });
+  });
+
+  /* ---------------- PDF download ---------------- */
+  var pdfP = null;
+  function pdfLib() {
+    if (window.PRReportPDF) return Promise.resolve();
+    if (!pdfP) pdfP = new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = '/assets/pr-report-pdf.js?v=20261201f'; sc.onload = res; sc.onerror = function () { pdfP = null; rej(new Error('load')); }; document.head.appendChild(sc); });
+    return pdfP;
+  }
+  $$('[data-pr-pdf]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var which = btn.getAttribute('data-pr-pdf'), data = which === 'canada' ? CA.last : AU.last;
+      var msg = btn.parentNode.querySelector('.pr-dl-msg');
+      if (!data) { msg.textContent = 'Fill in the calculator first, starting with your age.'; return; }
+      var nm = document.querySelector('[data-pr-mail="' + which + '"] [name=name]');
+      var spec = Object.assign({}, data.pdf, { name: nm ? nm.value.trim().slice(0, 60) : '' });
+      btn.disabled = true; msg.textContent = 'Building your PDF...';
+      pdfLib().then(function () { return window.PRReportPDF.save(spec); })
+        .then(function () { btn.disabled = false; msg.textContent = 'Downloaded. Check your downloads folder.'; if (window.gtag) try { window.gtag('event', 'pr_report_pdf', { country: which }); } catch (x) {} })
+        .catch(function () { btn.disabled = false; msg.textContent = 'Could not build the PDF. Check your connection and try again.'; });
     });
   });
 

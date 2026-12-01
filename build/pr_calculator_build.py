@@ -209,7 +209,8 @@ CA_FORM = add_eyes(CA_FORM, CA_INFO)
 
 
 def mailbox(which, label):
-    return f'''<form class="pr-mail" data-pr-mail="{which}" novalidate>
+    return f'''<div class="pr-dl"><div><b>Download your {label} report</b><p>A4 PDF with your score, the recommended route, every factor and the official links. Made on your device, nothing is uploaded.</p></div><button type="button" class="btn btn-primary" data-pr-pdf="{which}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg> Download PDF</button><p class="pr-dl-msg" role="status" aria-live="polite"></p></div>
+<form class="pr-mail" data-pr-mail="{which}" novalidate>
   <b>Email me this {label} report</b>
   <p>Your score, the recommended route, the full breakdown and the official links, in one email.</p>
   <div class="pr-2"><label class="pr-lab">Name<input type="text" name="name" maxlength="60" placeholder="First name (optional)" autocomplete="given-name"></label>
@@ -330,7 +331,7 @@ def build():
             {"@type": "ListItem", "position": 3, "name": "PR points calculator", "item": URL}]},
         {"@type": "FAQPage", "@id": URL + "#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
     ]}
-    head += ('<link rel="stylesheet" href="/assets/pr-calculator.css?v=20261201c">\n'
+    head += ('<link rel="stylesheet" href="/assets/pr-calculator.css?v=20261201d">\n'
              '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "</script>\n")
     body_open = tpl[tpl.find("</head>"):tpl.find('<header class="page-hero')]
     if body_open.find('<header class="page-hero') == -1 and '<main' in body_open:
@@ -338,7 +339,7 @@ def build():
     foot = tpl[tpl.find('<footer class="site-foot">'):]
     foot = re.sub(r'<script[^>]*salary-calculator[^>]*></script>\n?', "", foot)
     foot = re.sub(r'<script[^>]*(jspdf|html2canvas|quotes)[^>]*></script>\n?', "", foot)
-    foot = foot.replace("</body>", '<script src="/assets/pr-calculator.js?v=20261201c" defer></script>\n</body>')
+    foot = foot.replace("</body>", '<script src="/assets/pr-calculator.js?v=20261201d" defer></script>\n</body>')
 
     faq_html = "".join(f'<details class="pr-faq"><summary><h3>{esc(q)}</h3></summary><p>{esc(a)}</p></details>' for q, a in FAQ)
     streams = lambda items: '<ul class="pr-streams">' + "".join(f"<li><b>{esc(n)}</b><span>{esc(d)}</span></li>" for n, d in items) + "</ul>"
