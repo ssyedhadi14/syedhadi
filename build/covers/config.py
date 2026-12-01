@@ -90,6 +90,7 @@ COVERS = {
     "best-gtm-consultants-for-security-startups": ("Six checks before you", "sign", "Scorecard", "scales"),
     # Free tools and calculators
     "calculator": ("Run the numbers. Sleep", "better", "Free calculators", "calculator"),
+    "pr-points-calculator": ("Know your PR", "points", "Australia + Canada", "flags"),
     "salary-calculator": ("45 years of glow", "up", "Salary calculator", "chart"),
     "loan-calculator": ("Less interest. More", "freedom", "Loan calculator", "coins"),
     "fire-calculator": ("Your freedom number, in one", "click", "FIRE calculator", "chart"),

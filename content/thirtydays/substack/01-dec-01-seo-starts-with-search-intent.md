@@ -1,6 +1,6 @@
 Title: Dec 1 | Day 1 of 30: SEO Starts With One Question: Who Is Searching, and Why?
 Subtitle: Before keywords, tools or tactics, B2B SEO starts with search intent: who your buyer is, what they type, and what they need to see.
-Schedule: 2026-12-01 08:00 IST
+Schedule: 2026-12-01 08:45 IST
 Web version: https://syedcreates.com/thirtydays/dec-01-seo-starts-with-search-intent
 
 ---

@@ -22,6 +22,7 @@ FR = "/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf"
 OG = os.path.join(SITE, "img", "covers", "og")
 
 
+# Covers now come from build/covers (light house style): python3 build/covers/render.py pr-points-calculator
 def cover(name, kicker, title, sub, accent):
     W, H = 1200, 630
     im = Image.new("RGB", (W, H), (13, 11, 26))
@@ -44,9 +45,6 @@ def cover(name, kicker, title, sub, accent):
     im.save(os.path.join(OG, name + ".jpg"), "JPEG", quality=86, optimize=True, progressive=True)
 
 
-cover("australia-pr-points-calculator", "Subclass 189 · 190 · 491", "Australia PR\npoints calculator", "Your score, best subclass and an emailed report", (0, 132, 61))
-cover("canada-crs-calculator", "Express Entry · rules from 3 Nov 2026", "Canada CRS\nscore calculator", "Your score, best stream and an emailed report", (213, 43, 30))
-cover("pr-points-calculator", "Australia and Canada · December 2026", "PR points\ncalculator", "189, 190, 491 and Express Entry CRS", (91, 61, 245))
 
 # ---------- flags ----------
 FLAG_AU = ('<svg class="pr-flag" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/>'
@@ -66,20 +64,20 @@ CLB = [(str(i), (f"CLB {i}" if i < 10 else "CLB 10 or higher") if i >= 4 else "B
 
 AU_FORM = f'''<form id="au-form" class="pr-form" autocomplete="off" onsubmit="return false">
   <fieldset><legend>About you</legend>
-    <label>Age on the day you expect an invitation<input type="number" name="age" min="16" max="60" value="29" inputmode="numeric"></label>
-    <label>Nominated occupation<input type="text" name="occ" maxlength="80" placeholder="For example Software Engineer"></label>
-    <label>Which list is your occupation on?<select name="list">{opt([("mltssl","MLTSSL (medium and long-term)"),("stsol","STSOL (short-term)"),("rol","ROL (regional only)"),("unsure","Not sure")],"mltssl")}</select></label>
-    <label>Open to living in regional Australia for 3 years?<select name="regionalok">{opt([("yes","Yes"),("no","No")],"yes")}</select></label>
+    <label>Age on the day you expect an invitation<input type="number" name="age" min="16" max="60" placeholder="For example 29" inputmode="numeric"><small class="pr-hint">Points change at 25, 33, 40 and 45, so use your age on the likely invitation date.</small></label>
+    <label>Nominated occupation<input type="text" name="occ" maxlength="80" placeholder="For example Software Engineer (ANZSCO 261313)"><small class="pr-hint">Use the occupation on your skills assessment.</small></label>
+    <label>Which list is your occupation on?<select name="list">{opt([("mltssl","MLTSSL (medium and long-term)"),("stsol","STSOL (short-term)"),("rol","ROL (regional only)"),("unsure","Not sure")],"mltssl")}</select><small class="pr-hint">Check it on the Home Affairs skilled occupation list linked in Resources below.</small></label>
+    <label>Open to living in regional Australia for 3 years?<select name="regionalok">{opt([("yes","Yes"),("no","No")],"yes")}</select><small class="pr-hint">Needed for subclass 491. Regional means anywhere outside Sydney, Melbourne and Brisbane.</small></label>
   </fieldset>
   <fieldset><legend>English</legend>
-    <label>Your English level<select name="english">{opt([("competent","Competent (IELTS 6 in each band or equivalent)"),("proficient","Proficient (IELTS 7 in each band or equivalent)"),("superior","Superior (IELTS 8 in each band or equivalent)")],"proficient")}</select></label>
+    <label>Your English level<select name="english">{opt([("competent","Competent (IELTS 6 in each band or equivalent)"),("proficient","Proficient (IELTS 7 in each band or equivalent)"),("superior","Superior (IELTS 8 in each band or equivalent)")],"proficient")}</select><small class="pr-hint">Your lowest band decides the level. IELTS 8, 7.5, 7, 8 counts as Proficient, not Superior.</small></label>
   </fieldset>
   <fieldset><legend>Skilled work in the last 10 years</legend>
     <label>Outside Australia<select name="over">{opt([(v,t) for v,t in YEARS10],"3")}</select></label>
-    <label>In Australia<select name="inaus">{opt([(v,t) for v,t in YEARS10],"0")}</select></label>
+    <label>In Australia<select name="inaus">{opt([(v,t) for v,t in YEARS10],"0")}</select></label><small class="pr-hint">Paid work of 20+ hours a week in your nominated or a closely related occupation, after your assessed skill level date.</small>
   </fieldset>
   <fieldset><legend>Education</legend>
-    <label>Highest qualification<select name="edu">{opt([("phd","Doctorate"),("bachelor","Bachelor or Master degree"),("diploma","Australian diploma or trade qualification"),("recognised","Qualification recognised by your assessing authority"),("none","None of these")],"bachelor")}</select></label>
+    <label>Highest qualification<select name="edu">{opt([("phd","Doctorate"),("bachelor","Bachelor or Master degree"),("diploma","Australian diploma or trade qualification"),("recognised","Qualification recognised by your assessing authority"),("none","None of these")],"bachelor")}</select><small class="pr-hint">Pick your highest qualification only. Overseas degrees need to be recognised by your assessing authority.</small></label>
     <div class="pr-checks">
       <label class="pr-check"><input type="checkbox" name="specialist"> Masters by research or PhD from an Australian institution in STEM or ICT</label>
       <label class="pr-check"><input type="checkbox" name="ausstudy"> Meets the Australian study requirement (2 academic years)</label>
@@ -89,15 +87,15 @@ AU_FORM = f'''<form id="au-form" class="pr-form" autocomplete="off" onsubmit="re
     </div>
   </fieldset>
   <fieldset><legend>Partner</legend>
-    <label>Your situation<select name="partner">{opt([("single","Single, or partner is an Australian citizen or PR"),("skilled","Partner is under 45, has Competent English and a skills assessment"),("english","Partner has Competent English only"),("none","Partner does not meet either")],"single")}</select></label>
+    <label>Your situation<select name="partner">{opt([("single","Single, or partner is an Australian citizen or PR"),("skilled","Partner is under 45, has Competent English and a skills assessment"),("english","Partner has Competent English only"),("none","Partner does not meet either")],"single")}</select><small class="pr-hint">A skilled partner needs a skills assessment in an occupation on the same list as yours.</small></label>
   </fieldset>
 </form>'''
 
 CA_FORM = f'''<form id="ca-form" class="pr-form" autocomplete="off" onsubmit="return false">
   <fieldset><legend>About you</legend>
-    <label>Marital status<select name="marital">{opt([("single","Single, or spouse is Canadian or not coming"),("spouse","Married or common-law, spouse is coming with you")],"single")}</select></label>
-    <label>Age<input type="number" name="age" min="16" max="60" value="29" inputmode="numeric"></label>
-    <label>Highest education (with ECA if from outside Canada)<select name="edu">{opt([("none","Less than secondary school"),("secondary","Secondary school"),("oneyear","One-year post-secondary program"),("twoyear","Two-year post-secondary program"),("bachelor","Bachelor's degree or 3+ year program"),("two","Two or more credentials, one of them 3+ years"),("masters","Master's or professional degree"),("phd","Doctoral degree (PhD)")],"bachelor")}</select></label>
+    <label>Marital status<select name="marital">{opt([("single","Single, or spouse is Canadian or not coming"),("spouse","Married or common-law, spouse is coming with you")],"single")}</select><small class="pr-hint">If your spouse is a Canadian citizen or PR, or is not coming, choose the first option.</small></label>
+    <label>Age<input type="number" name="age" min="16" max="60" placeholder="For example 29" inputmode="numeric"><small class="pr-hint">Your age on the day you would be invited.</small></label>
+    <label>Highest education (with ECA if from outside Canada)<select name="edu">{opt([("none","Less than secondary school"),("secondary","Secondary school"),("oneyear","One-year post-secondary program"),("twoyear","Two-year post-secondary program"),("bachelor","Bachelor's degree or 3+ year program"),("two","Two or more credentials, one of them 3+ years"),("masters","Master's or professional degree"),("phd","Doctoral degree (PhD)")],"bachelor")}</select><small class="pr-hint">Credentials from outside Canada need an Educational Credential Assessment (ECA).</small></label>
   </fieldset>
   <fieldset><legend>English test (CLB for each ability)</legend>
     <div class="pr-4">
@@ -105,17 +103,17 @@ CA_FORM = f'''<form id="ca-form" class="pr-form" autocomplete="off" onsubmit="re
       <label>Listening<select name="l_l">{opt(CLB,"9")}</select></label>
       <label>Reading<select name="l_r">{opt(CLB,"8")}</select></label>
       <label>Writing<select name="l_w">{opt(CLB,"8")}</select></label>
-    </div>
-    <label>French (NCLC, lowest of the four abilities)<select name="french">{opt([("0","No French test")]+[(str(i),f"NCLC {i}" if i<10 else "NCLC 10 or higher") for i in range(4,11)],"0")}</select></label>
+    </div><small class="pr-hint">Convert IELTS General, CELPIP or PTE Core scores with the official equivalency chart. For example IELTS General 7 in speaking is CLB 9.</small>
+    <label>French (NCLC, lowest of the four abilities)<select name="french">{opt([("0","No French test")]+[(str(i),f"NCLC {i}" if i<10 else "NCLC 10 or higher") for i in range(4,11)],"0")}</select><small class="pr-hint">TEF Canada or TCF Canada. Leave as no test if you have not taken one.</small></label>
   </fieldset>
   <fieldset><legend>Work</legend>
-    <label>Skilled work in Canada (TEER 0 to 3, last 10 years)<select name="cwe">{opt([("0","None or under 1 year"),("1","1 year"),("2","2 years"),("3","3 years"),("4","4 years"),("5","5 years or more")],"0")}</select></label>
-    <label>Was 12+ months of it in a high-wage occupation?<select name="hw">{opt([("0","No, or not sure"),("20","Yes, median wage 1.3x to 1.5x the average"),("40","Yes, median wage 1.5x to 2x the average"),("70","Yes, median wage 2x the average or more")],"0")}</select></label>
-    <label>Job offer in Canada<select name="offer">{opt([("0","None, or not a high-wage occupation"),("50","High-wage, 1.3x to under 1.5x"),("70","High-wage, 1.5x to under 2x"),("100","High-wage, 2x or more")],"0")}</select></label>
-    <label>Skilled work outside Canada (last 10 years)<select name="fwe">{opt([("0","None or under 1 year"),("1","1 year"),("2","2 years"),("3","3 years or more")],"3")}</select></label>
+    <label>Skilled work in Canada (TEER 0 to 3, last 10 years)<select name="cwe">{opt([("0","None or under 1 year"),("1","1 year"),("2","2 years"),("3","3 years"),("4","4 years"),("5","5 years or more")],"0")}</select><small class="pr-hint">Paid work in Canada, full-time or equal part-time, in TEER 0 to 3 jobs. Self-employment and full-time study periods do not count.</small></label>
+    <label>Was 12+ months of it in a high-wage occupation?<select name="hw">{opt([("0","No, or not sure"),("20","Yes, median wage 1.3x to 1.5x the average"),("40","Yes, median wage 1.5x to 2x the average"),("70","Yes, median wage 2x the average or more")],"0")}</select><small class="pr-hint">Look up your NOC code on the IRCC high-wage occupations list linked below.</small></label>
+    <label>Job offer in Canada<select name="offer">{opt([("0","None, or not a high-wage occupation"),("50","High-wage, 1.3x to under 1.5x"),("70","High-wage, 1.5x to under 2x"),("100","High-wage, 2x or more")],"0")}</select><small class="pr-hint">Points depend on the occupation&#39;s median wage tier, not the salary in your offer.</small></label>
+    <label>Skilled work outside Canada (last 10 years)<select name="fwe">{opt([("0","None or under 1 year"),("1","1 year"),("2","2 years"),("3","3 years or more")],"3")}</select><small class="pr-hint">Skilled work outside Canada in the last 10 years. It only adds points when combined with good language scores or Canadian work.</small></label>
     <label>Main occupation<input type="text" name="occ" maxlength="80" placeholder="For example Software Developer (NOC 21232)"></label>
-    <label>Its NOC 2021 TEER level<select name="teer">{opt([("01","TEER 0 or 1 (managers, degree jobs)"),("23","TEER 2 or 3 (diploma, trades, apprenticeship)"),("45","TEER 4 or 5")],"01")}</select></label>
-    <label>2026 Express Entry category it fits<select name="cat">{opt([("","None or not sure"),("health","Health care and social services"),("stem","STEM"),("trades","Trades"),("education","Education"),("transport","Transport"),("doctor","Medical doctor with Canadian work experience"),("research","Researcher with Canadian work experience"),("senior","Senior manager with Canadian work experience"),("military","Skilled military recruit (CAF job offer)")],"")}</select></label>
+    <label>Its NOC 2021 TEER level<select name="teer">{opt([("01","TEER 0 or 1 (managers, degree jobs)"),("23","TEER 2 or 3 (diploma, trades, apprenticeship)"),("45","TEER 4 or 5")],"01")}</select><small class="pr-hint">Find your 5 digit NOC code and TEER on the NOC 2021 website.</small></label>
+    <label>2026 Express Entry category it fits<select name="cat">{opt([("","None or not sure"),("health","Health care and social services"),("stem","STEM"),("trades","Trades"),("education","Education"),("transport","Transport"),("doctor","Medical doctor with Canadian work experience"),("research","Researcher with Canadian work experience"),("senior","Senior manager with Canadian work experience"),("military","Skilled military recruit (CAF job offer)")],"")}</select><small class="pr-hint">Category rounds need at least 1 year of experience in an eligible occupation.</small></label>
     <div class="pr-2">
       <label>Skilled trade occupation?<select name="trade">{opt([("no","No"),("yes","Yes")],"no")}</select></label>
       <label>Canadian certificate of qualification?<select name="cert">{opt([("no","No"),("yes","Yes")],"no")}</select></label>
@@ -131,17 +129,91 @@ CA_FORM = f'''<form id="ca-form" class="pr-form" autocomplete="off" onsubmit="re
       <label>Provincial nomination?<select name="pnp">{opt([("no","No"),("yes","Yes")],"no")}</select></label>
       <label>Brother or sister in Canada (citizen or PR, 18+)?<select name="sibling">{opt([("no","No"),("yes","Yes")],"no")}</select></label>
     </div>
-    <label>Post-secondary study in Canada<select name="study">{opt([("0","None"),("15","1 or 2 year credential"),("30","3 years or more")],"0")}</select></label>
+    <label>Post-secondary study in Canada<select name="study">{opt([("0","None"),("15","1 or 2 year credential"),("30","3 years or more")],"0")}</select><small class="pr-hint">A credential earned in Canada after at least 8 months of full-time study there.</small></label>
   </fieldset>
 </form>'''
+
+
+# ---------- eye-icon points tiers (official tables) ----------
+EYE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+
+
+def tbl(head, rows):
+    h = "".join(f"<th scope=\"col\">{esc(x)}</th>" for x in head)
+    b = "".join("<tr>" + "".join(f"<td>{esc(str(c))}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="pr-tw"><table class="pr-tiers"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+
+
+def legend(key, title, body):
+    return (f'<legend><span>{esc(title)}</span><button type="button" class="pr-eye" aria-expanded="false" aria-controls="tiers-{key}" title="See how points are awarded">{EYE_SVG}<span>Points</span></button></legend>'
+            f'<div class="pr-info" id="tiers-{key}" hidden><b class="pr-info-h">How points are awarded: {esc(title.lower())}</b>{body}</div>')
+
+
+AU_INFO = {
+    "About you": ("au-about", "About you",
+        tbl(["Age when invited", "Points"], [["18 to 24", 25], ["25 to 32", 30], ["33 to 39", 25], ["40 to 44", 15], ["45 or older", "Not eligible"]])
+        + tbl(["Occupation list", "Subclasses open to you"], [["MLTSSL", "189, 190, 491"], ["STSOL", "190, 491"], ["ROL", "491 only"]])
+        + tbl(["Nomination", "Extra points"], [["Subclass 190 (state or territory)", 5], ["Subclass 491 (state, territory or eligible family)", 15]])
+        + '<p class="pr-info-n">Age counts on the day you are invited, not when you lodge your EOI.</p>'),
+    "English": ("au-english", "English",
+        tbl(["Level", "Typical IELTS (each band)", "Points"], [["Competent (minimum)", "6", 0], ["Proficient", "7", 10], ["Superior", "8", 20]])
+        + '<p class="pr-info-n">PTE Academic, TOEFL iBT, Cambridge C1 Advanced and OET are also accepted. Check the Home Affairs English page for the exact score for each test.</p>'),
+    "Skilled work in the last 10 years": ("au-work", "Skilled work",
+        tbl(["Outside Australia", "Points"], [["Under 3 years", 0], ["3 to under 5 years", 5], ["5 to under 8 years", 10], ["8 to 10 years", 15]])
+        + tbl(["In Australia", "Points"], [["Under 1 year", 0], ["1 to under 3 years", 5], ["3 to under 5 years", 10], ["5 to under 8 years", 15], ["8 to 10 years", 20]])
+        + '<p class="pr-info-n">Both together are capped at 20 points. Only work in your nominated or a closely related occupation, after your skill level date, counts.</p>'),
+    "Education": ("au-edu", "Education",
+        tbl(["Qualification (highest only)", "Points"], [["Doctorate", 20], ["Bachelor or Master degree", 15], ["Australian diploma or trade qualification", 10], ["Award or qualification recognised by your assessing authority", 10]])
+        + tbl(["Extra study and skills (each one you meet)", "Points"], [["Specialist education: Masters by research or PhD from an Australian institution in STEM or ICT", 10], ["Australian study requirement (at least 2 academic years)", 5], ["Study in regional Australia", 5], ["Professional Year in Australia", 5], ["NAATI credentialled community language", 5]])),
+    "Partner": ("au-partner", "Partner",
+        tbl(["Your situation", "Points"], [["Single, or partner is an Australian citizen or PR", 10], ["Partner under 45, Competent English and a positive skills assessment", 10], ["Partner has Competent English only", 5], ["Partner meets neither", 0]])),
+}
+CA_INFO = {
+    "About you": ("ca-about", "Age and education",
+        tbl(["Age", "With spouse", "Without spouse"], [["17 or under", 0, 0], ["18", 90, 99], ["19", 95, 105], ["20 to 29", 100, 110], ["30", 95, 105], ["31", 90, 99], ["32", 85, 94], ["33", 80, 88], ["34", 75, 83], ["35", 70, 77], ["36", 65, 72], ["37", 60, 66], ["38", 55, 61], ["39", 50, 55], ["40", 45, 50], ["41", 35, 39], ["42", 25, 28], ["43", 15, 17], ["44", 5, 6], ["45 or older", 0, 0]])
+        + tbl(["Education", "With spouse", "Without spouse"], [["Less than secondary school", 0, 0], ["Secondary school", 28, 30], ["One-year post-secondary", 84, 90], ["Two-year post-secondary", 91, 98], ["Bachelor's or 3+ year program", 112, 120], ["Two or more credentials, one 3+ years", 119, 128], ["Master's or professional degree", 126, 135], ["Doctoral degree", 140, 150]])),
+    "English test (CLB for each ability)": ("ca-lang", "Language",
+        tbl(["First language, per ability", "With spouse", "Without spouse"], [["Below CLB 4", 0, 0], ["CLB 4 or 5", 6, 6], ["CLB 6", 8, 9], ["CLB 7", 16, 17], ["CLB 8", 22, 23], ["CLB 9", 29, 31], ["CLB 10 or more", 32, 34]])
+        + tbl(["Second language (French), per ability", "Points"], [["NCLC 4 or lower", 0], ["NCLC 5 or 6", 1], ["NCLC 7 or 8", 3], ["NCLC 9 or more", 6]])
+        + tbl(["French bonus (NCLC 7+ in all four)", "Points"], [["English CLB 4 or lower, or no English test", 25], ["English CLB 5 or higher in all four", 50]])
+        + '<p class="pr-info-n">Second language points are capped at 22 with a spouse and 24 without. Speaking, listening, reading and writing are scored separately.</p>'),
+    "Work": ("ca-work", "Work and job offer",
+        tbl(["Canadian work (work-length)", "With spouse", "Without spouse"], [["Under 1 year", 0, 0], ["1 year", 35, 40], ["2 years", 46, 53], ["3 years", 56, 64], ["4 years", 63, 72], ["5 years or more", 70, 80]])
+        + tbl(["High-wage bonus (12+ months)", "Points"], [["Occupation median wage 1.3x to 1.5x the average", 20], ["1.5x to 2x the average", 40], ["2x the average or more", 70]])
+        + tbl(["Job offer in a high-wage occupation", "Points"], [["1.3x to under 1.5x", 50], ["1.5x to under 2x", 70], ["2x or more", 100]])
+        + '<p class="pr-info-n">Since 3 November 2026 these sit in the Labour Market Integration factor: you get work-length plus the high-wage bonus, or the job offer points, whichever is higher. Maximum 150 (140 with a spouse). No LMIA is needed.</p>'
+        + tbl(["Skill transferability with language", "CLB 7-8", "CLB 9+"], [["Post-secondary credential (1 year or more) and language", 13, 25], ["Two or more credentials, master's or PhD and language", 25, 50], ["1 or 2 years of work outside Canada and language", 13, 25], ["3+ years of work outside Canada and language", 25, 50]])
+        + tbl(["Skill transferability with Canadian work", "1 year", "2+ years"], [["Post-secondary credential (1 year or more)", 13, 25], ["Two or more credentials, master's or PhD", 25, 50], ["1 or 2 years of work outside Canada", 13, 25], ["3+ years of work outside Canada", 25, 50]])
+        + tbl(["Certificate of qualification (trades)", "Points"], [["CLB 5 or 6 in all four (one under 7)", 25], ["CLB 7 or more in all four", 50]])
+        + '<p class="pr-info-n">Education, foreign work and certificate groups are each capped at 50, and skill transferability overall at 100.</p>'),
+    "Your spouse or partner": ("ca-spouse", "Spouse or partner",
+        tbl(["Spouse education", "Points"], [["Less than secondary school", 0], ["Secondary school", 2], ["One-year program", 6], ["Two-year program", 7], ["Bachelor's or 3+ year program", 8], ["Two or more credentials", 9], ["Master's, professional or doctoral degree", 10]])
+        + tbl(["Spouse language, per ability", "Points"], [["CLB 4 or lower", 0], ["CLB 5 or 6", 1], ["CLB 7 or 8", 3], ["CLB 9 or more", 5]])
+        + tbl(["Spouse skilled work in Canada", "Points"], [["None or under 1 year", 0], ["1 year", 5], ["2 years", 7], ["3 years", 8], ["4 years", 9], ["5 years or more", 10]])),
+    "Additional points": ("ca-add", "Additional points",
+        tbl(["Factor", "Points"], [["Provincial or territorial nomination", 600], ["Post-secondary study in Canada, 1 or 2 years", 15], ["Post-secondary study in Canada, 3 years or more", 30], ["Brother or sister in Canada (citizen or PR, 18+)", 15]])
+        + '<p class="pr-info-n">Additional points are capped at 600, so a nomination already reaches the cap on its own.</p>'),
+}
+
+
+def add_eyes(form, info):
+    for leg, (key, title, body) in info.items():
+        old = f"<legend>{leg}</legend>"
+        assert old in form, leg
+        form = form.replace(old, legend(key, leg, body), 1)
+    return form
+
+
+AU_FORM = add_eyes(AU_FORM, AU_INFO)
+CA_FORM = add_eyes(CA_FORM, CA_INFO)
 
 
 def mailbox(which, label):
     return f'''<form class="pr-mail" data-pr-mail="{which}" novalidate>
   <b>Email me this {label} report</b>
   <p>Your score, the recommended route, the full breakdown and the official links, in one email.</p>
-  <div class="pr-2"><label class="pr-lab">Name<input type="text" name="name" maxlength="60" placeholder="First name" autocomplete="given-name"></label>
-  <label class="pr-lab">Email<input type="email" name="email" maxlength="200" placeholder="you@email.com" autocomplete="email" required></label></div>
+  <div class="pr-2"><label class="pr-lab">Name<input type="text" name="name" maxlength="60" placeholder="First name (optional)" autocomplete="given-name"></label>
+  <label class="pr-lab">Email<input type="email" name="email" maxlength="200" placeholder="you@example.com" autocomplete="email" required></label></div>
   <label class="pr-check"><input type="checkbox" name="consent"> Send me this one report. No newsletter, no list.</label>
   <button type="submit" class="btn btn-primary">Email my report</button>
   <p class="prm-msg" role="status" aria-live="polite"></p>
@@ -258,7 +330,7 @@ def build():
             {"@type": "ListItem", "position": 3, "name": "PR points calculator", "item": URL}]},
         {"@type": "FAQPage", "@id": URL + "#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
     ]}
-    head += ('<link rel="stylesheet" href="/assets/pr-calculator.css?v=20261201a">\n'
+    head += ('<link rel="stylesheet" href="/assets/pr-calculator.css?v=20261201c">\n'
              '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "</script>\n")
     body_open = tpl[tpl.find("</head>"):tpl.find('<header class="page-hero')]
     if body_open.find('<header class="page-hero') == -1 and '<main' in body_open:
@@ -266,7 +338,7 @@ def build():
     foot = tpl[tpl.find('<footer class="site-foot">'):]
     foot = re.sub(r'<script[^>]*salary-calculator[^>]*></script>\n?', "", foot)
     foot = re.sub(r'<script[^>]*(jspdf|html2canvas|quotes)[^>]*></script>\n?', "", foot)
-    foot = foot.replace("</body>", '<script src="/assets/pr-calculator.js?v=20261201a" defer></script>\n</body>')
+    foot = foot.replace("</body>", '<script src="/assets/pr-calculator.js?v=20261201c" defer></script>\n</body>')
 
     faq_html = "".join(f'<details class="pr-faq"><summary><h3>{esc(q)}</h3></summary><p>{esc(a)}</p></details>' for q, a in FAQ)
     streams = lambda items: '<ul class="pr-streams">' + "".join(f"<li><b>{esc(n)}</b><span>{esc(d)}</span></li>" for n, d in items) + "</ul>"

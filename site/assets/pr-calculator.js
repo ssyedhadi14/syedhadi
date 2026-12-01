@@ -49,6 +49,7 @@
 
   function auRender() {
     var f = $('#au-form'); if (!f) return;
+    if (String(val(f, 'age')).trim() === '') { $('#au-result').innerHTML = '<div class="prr-empty"><b>Enter your age to see your score</b><p>Your points, the subclass that fits you best and the fastest ways to add points appear here as you answer.</p></div>'; AU.last = null; return; }
     var r = auScore(f), list = val(f, 'list'), regionalOk = val(f, 'regionalok') !== 'no', occ = val(f, 'occ') || 'your occupation';
     var s189 = r.base, s190 = r.base + 5, s491 = r.base + 15;
     var can189 = list === 'mltssl' || list === 'unsure', can190 = list !== 'rol', can491 = regionalOk;
@@ -159,13 +160,16 @@
     var add = { pnp: x.pnp === 'yes' ? 600 : 0, study: x.study, sibling: x.sibling === 'yes' ? 15 : 0, french: 0 };
     if (x.french >= 7) add.french = minL >= 5 ? 50 : 25;
     var sum = function (o) { var t = 0; for (var k in o) t += o[k]; return t; };
-    var total = sum(core) + sum(spouse) + transfer + lmi + sum(add);
+    var addT = Math.min(600, sum(add));
+    var total = sum(core) + sum(spouse) + transfer + lmi + addT;
     return { total: Math.min(1200, total), core: core, spouse: spouse, transfer: transfer, transferParts: { eduT: eduT, fwT: fwT, certT: certT }, lmi: lmi, lmiNote: lmiNote, add: add, minL: minL, sp: sp };
   }
   var CAT = { health: 'Health care and social services', stem: 'STEM', trades: 'Trades', education: 'Education', transport: 'Transport', doctor: 'Medical doctors with Canadian work experience', research: 'Researchers with Canadian work experience', senior: 'Senior managers with Canadian work experience', military: 'Skilled military recruits (Canadian Armed Forces job offer)' };
 
   function caRender() {
     var f = $('#ca-form'); if (!f) return;
+    var sb = $('#ca-spouse'); if (sb) sb.hidden = val(f, 'marital') !== 'spouse';
+    if (String(val(f, 'age')).trim() === '') { $('#ca-result').innerHTML = '<div class="prr-empty"><b>Enter your age to see your CRS score</b><p>Your score out of 1,200, the programs you qualify for and the fastest ways to add points appear here as you answer.</p></div>'; CA.last = null; return; }
     var x = caInputs(f), r = crs(x);
     var spBox = $('#ca-spouse'); if (spBox) spBox.hidden = x.marital !== 'spouse';
     // program eligibility (simplified)
@@ -231,6 +235,15 @@
     };
   }
 
+  /* ---------------- Eye icons: points tiers per section ---------------- */
+  $$('.pr-eye').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var box = document.getElementById(b.getAttribute('aria-controls')); if (!box) return;
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true'); box.hidden = open;
+    });
+  });
+
   /* ---------------- Wiring ---------------- */
   var au = $('#au-form'), ca = $('#ca-form');
   if (au) { au.addEventListener('input', auRender); au.addEventListener('change', auRender); auRender(); }
@@ -241,6 +254,7 @@
       e.preventDefault();
       var which = form.getAttribute('data-pr-mail'), data = which === 'canada' ? CA.last : AU.last, msg = form.querySelector('.prm-msg'), btn = form.querySelector('button');
       var email = (form.elements.email.value || '').trim(), name = (form.elements.name.value || '').trim();
+      if (!data) { msg.textContent = 'Fill in the calculator first, starting with your age.'; return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'Enter a valid email address.'; return; }
       if (!form.elements.consent.checked) { msg.textContent = 'Tick the box so we can send you this one email.'; return; }
       btn.disabled = true; msg.textContent = 'Sending your report...';

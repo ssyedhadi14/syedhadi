@@ -3,6 +3,8 @@
 # Purpose: Hand drawn style SVG illustrations for syedcreates.com covers (viewBox 0 0 400 400)
 # Owner: Syed Hadi
 
+import math
+
 K = "#141228"   # ink outline
 V = "#7c5cff"   # violet
 VL = "#c9bdff"  # light violet
@@ -201,3 +203,38 @@ M["hom"] = (
     '<svg viewBox="0 0 400 400" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">'
     + sparkle(345, 60, 26) + sparkle(50, 330, 20, C) + sparkle(360, 330, 16, V) + '</svg></div>'
 )
+
+
+def _star(cx, cy, r, n=7, inner=.45, fill=W):
+    pts = []
+    for i in range(n * 2):
+        rr = r if i % 2 == 0 else r * inner
+        a = -math.pi / 2 + i * math.pi / n
+        pts.append(f"{cx + rr * math.cos(a):.1f},{cy + rr * math.sin(a):.1f}")
+    return f'<polygon points="{" ".join(pts)}" fill="{fill}"/>'
+
+# Australia flag on a 120x60 canvas
+_AU = ('<rect width="120" height="60" fill="#012169"/>'
+       '<path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/>'
+       '<path d="M0 0L60 30M60 0L0 30" stroke="#e4002b" stroke-width="2"/>'
+       '<path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/>'
+       '<path d="M30 0V30M0 15H60" stroke="#e4002b" stroke-width="6"/>'
+       + _star(30, 45, 9) + _star(90, 51, 4.5) + _star(76, 27, 4.5) + _star(105, 23, 4.5)
+       + _star(90, 9, 4.5) + _star(97, 33, 2.2, 5, .4))
+# Canada flag on a 120x60 canvas (leaf from the official proportions, 9600x4800 source)
+_CA = ('<rect width="120" height="60" fill="#fff"/><rect width="30" height="60" fill="#d52b1e"/><rect x="90" width="30" height="60" fill="#d52b1e"/>'
+       '<g transform="scale(.0125)"><path fill="#d52b1e" d="m4785 4410 45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l45 863z"/></g>')
+
+def _flag(inner, x, y, w, rot, cid):
+    h = w / 2
+    return (f'<g transform="rotate({rot} {x + w / 2} {y + h / 2})">'
+            f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10"/></clipPath>'
+            f'<g clip-path="url(#{cid})"><g transform="translate({x} {y}) scale({w / 120})">{inner}</g></g>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="none" {S}/></g>')
+
+M["flags"] = _wrap(
+    _flag(_CA, 150, 52, 220, 7, "cvca")
+    + _flag(_AU, 30, 168, 230, -6, "cvau")
+    + f'<circle cx="300" cy="300" r="54" fill="{Y}" {S}/>'
+    + f'<path d="M274 300 L294 320 L328 282" fill="none" {S} stroke-width="12"/>'
+    + sparkle(62, 92, 24, V) + sparkle(352, 32, 16, C))
