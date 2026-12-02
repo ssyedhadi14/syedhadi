@@ -156,8 +156,8 @@ AU_INFO = {
         + tbl(["Nomination", "Extra points"], [["Subclass 190 (state or territory)", 5], ["Subclass 491 (state, territory or eligible family)", 15]])
         + '<p class="pr-info-n">Age counts on the day you are invited, not when you lodge your EOI.</p>'),
     "English": ("au-english", "English",
-        tbl(["Level", "Typical IELTS (each band)", "Points"], [["Competent (minimum)", "6", 0], ["Proficient", "7", 10], ["Superior", "8", 20]])
-        + '<p class="pr-info-n">PTE Academic, TOEFL iBT, Cambridge C1 Advanced and OET are also accepted. Check the Home Affairs English page for the exact score for each test.</p>'),
+        tbl(["Level", "IELTS (each band)", "PTE Academic L / R / S / W", "Points"], [["Competent (minimum)", "6", "47 / 48 / 54 / 51", 0], ["Proficient", "7", "58 / 59 / 76 / 69", 10], ["Superior", "8", "69 / 70 / 88 / 85", 20]])
+        + '<p class="pr-info-n">PTE Academic scores apply to tests taken on or after 7 August 2025. Older PTE results used 50, 65 and 79 in each skill. TOEFL iBT, Cambridge C1 Advanced, OET and LANGUAGECERT Academic are also accepted. <a href="/pte-tef-preparation-guide">PTE and TEF preparation guide</a>.</p>'),
     "Skilled work in the last 10 years": ("au-work", "Skilled work",
         tbl(["Outside Australia", "Points"], [["Under 3 years", 0], ["3 to under 5 years", 5], ["5 to under 8 years", 10], ["8 to 10 years", 15]])
         + tbl(["In Australia", "Points"], [["Under 1 year", 0], ["1 to under 3 years", 5], ["3 to under 5 years", 10], ["5 to under 8 years", 15], ["8 to 10 years", 20]])
@@ -207,6 +207,48 @@ def add_eyes(form, info):
 AU_FORM = add_eyes(AU_FORM, AU_INFO)
 CA_FORM = add_eyes(CA_FORM, CA_INFO)
 
+
+# ---------- Videos (verified IDs, click to load, youtube-nocookie) ----------
+VIDEOS = {
+  "australia": [
+    ("e70Htl4gJwo", "How to calculate points for Australia PR 2026", "Your Migration Partner", "2026-08-17",
+     "Walks through the official points table for subclass 189, 190 and 491: age, English, work, study and partner points."),
+    ("3sEI6gtTy5s", "189 invitation round October 2026: 20,000 invited", "Nationwide Migration and Education", "2026-11-16",
+     "Points needed by occupation in the 15 October 2026 round, and next steps if you were or were not invited."),
+  ],
+  "canada": [
+    ("BTCorJ8gfyA", "IRCC Explains: What is Express Entry?", "Immigration, Refugees and Citizenship Canada", "2024-06-27",
+     "Official IRCC explainer on how the Express Entry pool and the three federal programs fit together."),
+    ("09s9AbqsWMQ", "IRCC Explains: How does the Express Entry points-based system work?", "Immigration, Refugees and Citizenship Canada", "2024-08-23",
+     "How the CRS ranks you against everyone else in the pool. Recorded before the 3 November 2026 changes, the basics still apply."),
+    ("79zSjQSsO8E", "IRCC Explains: How do category-based rounds work?", "Immigration, Refugees and Citizenship Canada", "2024-08-16",
+     "Why a French, STEM or health care match can get you invited with a lower score than general rounds."),
+  ],
+  "tests": [
+    ("dQJXv9fFEQQ", "All you need to know about PTE Core", "Pearson", "2024-08-19",
+     "Pearson's own walkthrough of the PTE Core format, the English test IRCC accepts alongside IELTS General and CELPIP."),
+    ("bofr3MpMMlQ", "TEF Canada presentation (English)", "Le français des affaires, CCI Paris Ile-de-France", "2021-06-02",
+     "The test maker explains the four TEF Canada sections. Scores now use the December 2023 NCLC tables."),
+  ],
+}
+PLAY = '<span class="yt-play" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>'
+def vcard(v):
+    vid, title, ch, date, desc = v
+    t = title.replace('"', "&quot;")
+    return (f'<article class="yt-card reveal"><div class="yt-frame" data-id="{vid}" data-title="{t}" role="button" tabindex="0" aria-label="Play video: {t}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="{t}, video thumbnail" width="480" height="360" loading="lazy" decoding="async">{PLAY}</div>'
+            f'<div class="yt-body"><small>{ch}</small><b>{title}</b><p>{desc}</p></div></article>')
+def vrow(key, flag, label):
+    return f'<div class="pr-vrow"><h3 class="pr-vh">{flag}<span>{label}</span></h3><div class="yt-grid pr-vgrid">{"".join(vcard(v) for v in VIDEOS[key])}</div></div>'
+def video_schema():
+    out = []
+    for key in VIDEOS:
+        for vid, title, ch, date, desc in VIDEOS[key]:
+            out.append({"@type": "VideoObject", "name": title, "description": desc, "uploadDate": date,
+                        "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                        "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "contentUrl": f"https://www.youtube.com/watch?v={vid}",
+                        "author": {"@type": "Organization", "name": ch}})
+    return out
 
 def mailbox(which, label):
     return f'''<div class="pr-dl"><div><b>Download your {label} report</b><p>A4 PDF with your score, the recommended route, every factor and the official links. Made on your device, nothing is uploaded.</p></div><button type="button" class="btn btn-primary" data-pr-pdf="{which}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg> Download PDF</button><p class="pr-dl-msg" role="status" aria-live="polite"></p></div>
@@ -281,7 +323,7 @@ CA_STREAMS = [
 
 FAQ = [
     ("How many points do I need for Australian PR in 2026?",
-     "The pass mark for subclass 189, 190 and 491 is 65 points. That is the minimum to lodge an Expression of Interest, not the score that gets invited. In the 4 June 2026 round, 10,000 subclass 189 invitations went out with cut-offs from 65 for most construction trades up to 100 for some medical occupations."),
+     "The pass mark for subclass 189, 190 and 491 is 65 points. That is the minimum to lodge an Expression of Interest, not the score that gets invited. In the 15 October 2026 round, the first of the 2026-27 program year, Home Affairs invited 20,000 people for subclass 189 across 159 occupations. Trades such as carpenters and electricians were invited from 65 points, while many professional occupations needed 80 or more."),
     ("Which Australian visa subclass should I choose: 189, 190 or 491?",
      "Choose 189 if your occupation is on the MLTSSL and your score is competitive, since it is permanent with no sponsor. Add 190 for 5 extra points if a state nominates your occupation, and you are happy to live there for 2 years. Choose 491 if you need the 15 nomination points or your occupation is only on the Regional Occupation List; it leads to PR through subclass 191 after 3 years."),
     ("Has the Australian points test changed in 2026?",
@@ -329,9 +371,10 @@ def build():
             {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://syedcreates.com/"},
             {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://syedcreates.com/calculator"},
             {"@type": "ListItem", "position": 3, "name": "PR points calculator", "item": URL}]},
+        *video_schema(),
         {"@type": "FAQPage", "@id": URL + "#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
     ]}
-    head += ('<link rel="stylesheet" href="/assets/pr-calculator.css?v=20261201d">\n'
+    head += ('<link rel="stylesheet" href="/assets/pr-calculator.css?v=20261202a">\n'
              '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "</script>\n")
     body_open = tpl[tpl.find("</head>"):tpl.find('<header class="page-hero')]
     if body_open.find('<header class="page-hero') == -1 and '<main' in body_open:
@@ -339,7 +382,7 @@ def build():
     foot = tpl[tpl.find('<footer class="site-foot">'):]
     foot = re.sub(r'<script[^>]*salary-calculator[^>]*></script>\n?', "", foot)
     foot = re.sub(r'<script[^>]*(jspdf|html2canvas|quotes)[^>]*></script>\n?', "", foot)
-    foot = foot.replace("</body>", '<script src="/assets/pr-calculator.js?v=20261201d" defer></script>\n</body>')
+    foot = foot.replace("</body>", '<script src="/assets/pr-calculator.js?v=20261202a" defer></script>\n</body>')
 
     faq_html = "".join(f'<details class="pr-faq"><summary><h3>{esc(q)}</h3></summary><p>{esc(a)}</p></details>' for q, a in FAQ)
     streams = lambda items: '<ul class="pr-streams">' + "".join(f"<li><b>{esc(n)}</b><span>{esc(d)}</span></li>" for n, d in items) + "</ul>"
@@ -366,6 +409,14 @@ def build():
     <div class="pr-grid">{CA_FORM}<aside class="pr-res"><div id="ca-result" aria-live="polite"></div>{mailbox("canada","Canada CRS")}</aside></div>
   </div>
   <p class="pr-disc">An estimate for planning, not migration advice. Rules and cut-offs change often. Check the official pages below, and speak to a registered migration agent (Australia) or a licensed immigration consultant (Canada) before you lodge.</p>
+</div></section>
+
+<section class="bx-sec pr-videos" id="videos" aria-labelledby="vid-t"><div class="wrap">
+  <div class="sec-head reveal"><span class="eyebrow">Watch before you apply</span><h2 id="vid-t" class="display">Short videos that explain <span class="t1">the process</span></h2><p class="lede">Official IRCC and test-maker videos where they exist, plus recent explainers on the Australian points table. Videos load only when you press play.</p></div>
+  {vrow("australia", FLAG_AU, "Australia: points table and the latest invitation round")}
+  {vrow("canada", FLAG_CA, "Canada: Express Entry, CRS and category rounds")}
+  {vrow("tests", '<span class="pr-vtag">EN / FR</span>', "Language tests: PTE Core and TEF Canada")}
+  <p class="pr-vmore reveal">Preparing for the test itself? Read the <a href="/pte-tef-preparation-guide">PTE Academic, PTE Core and TEF Canada preparation guide</a>.</p>
 </div></section>
 
 <section class="bx-sec pr-news" aria-labelledby="news-t"><div class="wrap">
@@ -423,4 +474,5 @@ def build():
     print("built", len(out))
 
 
-build()
+if __name__ == "__main__":
+    build()

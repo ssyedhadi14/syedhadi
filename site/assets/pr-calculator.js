@@ -122,7 +122,7 @@
     html += '<details class="prr-break" open><summary>Points breakdown</summary><ul>' + Object.keys(r.parts).map(function (k) { return '<li><span>' + AU_LABEL[k] + '</span><b>' + r.parts[k] + '</b></li>'; }).join('') + '</ul></details>';
     if (warn) html += '<p class="prr-warn">' + warn + '</p>';
     if (tips.length) html += '<div class="prr-tips"><span class="prr-k">Fastest ways to add points</span><ol>' + tips.map(function (x) { return '<li><b>+' + x.g + '</b> ' + x.t + '</li>'; }).join('') + '</ol></div>';
-    html += '<p class="prr-ctx">Context: in the 4 June 2026 round, 10,000 subclass 189 invitations went out with occupation cut-offs from 65 (most construction trades) to 100 points. 65 is the floor, not a target.</p>';
+    html += '<p class="prr-ctx">Context: in the 15 October 2026 round, Home Affairs invited 20,000 people for subclass 189 across 159 occupations. Trades were invited from 65 points, many professions needed 80 or more. 65 is the floor, not a target.</p>';
     $('#au-result').innerHTML = html;
 
     AU.last = {
@@ -142,7 +142,7 @@
         breakdownSub: 'Base points before any state or regional nomination. Skilled employment is capped at 20 combined.',
         parts: Object.keys(r.parts).map(function (k) { return { label: AU_LABEL[k], val: r.parts[k], max: AU_MAX[k] || 0 }; }),
         totalLabel: 'Base score', tips: tips, warn: warn,
-        context: 'In the 4 June 2026 round, 10,000 subclass 189 invitations went out with occupation cut-offs from 65 (most construction trades) to 100 points. 65 is the floor, not a target.',
+        context: 'In the 15 October 2026 round, the first of the 2026-27 program year, Home Affairs invited 20,000 people for subclass 189 across 159 occupations. Trades such as carpenters and electricians were invited from 65 points, while many professional occupations needed 80 or more. 65 is the floor, not a target.',
         links: AU_LINKS
       }
     };
@@ -299,6 +299,20 @@
       var open = b.getAttribute('aria-expanded') === 'true';
       b.setAttribute('aria-expanded', open ? 'false' : 'true'); box.hidden = open;
     });
+  });
+
+  /* ---------------- Videos: load the player only on play ---------------- */
+  $$('.yt-frame').forEach(function (f) {
+    function play() {
+      var id = f.getAttribute('data-id'); if (!id || f.querySelector('iframe')) return;
+      var i = document.createElement('iframe');
+      i.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      i.title = f.getAttribute('data-title') || 'YouTube video';
+      i.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      i.setAttribute('allowfullscreen', ''); f.innerHTML = ''; f.appendChild(i);
+    }
+    f.addEventListener('click', play);
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
   });
 
   /* ---------------- PDF download ---------------- */

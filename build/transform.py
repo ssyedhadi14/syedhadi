@@ -171,7 +171,7 @@ def process(path, nav_new):
         html = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, follow">', html)
     # 9b. footer resources: Insights, Blog, Salary Growth Calculator only (the rest live as cards on /blog)
     html = re.sub(r'(<div class="fcol" role="navigation" aria-label="Resources">(?:<p class="h4">|<h4>)Resources(?:</p>|</h4>)\s*).*?(\s*</div>)',
-                  r"\1<a href='/insights'>Insights</a><a href='/blog'>Blog</a><a href='/salary-calculator'>Salary Growth Calculator</a>\2", html, count=1, flags=re.S)
+                  r"\1<a href='/insights'>Insights</a><a href='/blog'>Blog</a><a href='/salary-calculator'>Salary Growth Calculator</a><a href='/pte-tef-preparation-guide'>PTE and TEF Prep Guide</a>\2", html, count=1, flags=re.S)
     # 9a2. newsletter band v2 on every page that carries the band
     html = re.sub(r'<section class="newsletter(?: nl2)?" aria-labelledby="nl-title">.*?</section>', lambda m: newsletter_section(), html, count=1, flags=re.S)
     # 9a3. footer Links column: Adventure (footer only, by request)

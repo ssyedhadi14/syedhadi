@@ -238,3 +238,13 @@ M["flags"] = _wrap(
     + f'<circle cx="300" cy="300" r="54" fill="{Y}" {S}/>'
     + f'<path d="M274 300 L294 320 L328 282" fill="none" {S} stroke-width="12"/>'
     + sparkle(62, 92, 24, V) + sparkle(352, 32, 16, C))
+
+# Language tests: an EN speech bubble, an FR speech bubble and a headset (PTE and TEF guide)
+M["langtest"] = _wrap(
+    f'<path d="M40 70 H230 Q250 70 250 90 V190 Q250 210 230 210 H120 L80 250 L88 210 H60 Q40 210 40 190 V90 Q40 70 60 70Z" fill="{V}" {S}/>'
+    f'<text x="145" y="168" text-anchor="middle" font-family="Plus Jakarta Sans, Poppins, sans-serif" font-weight="800" font-size="74" fill="{W}">EN</text>'
+    f'<path d="M170 200 H340 Q360 200 360 220 V310 Q360 330 340 330 H322 L330 370 L290 330 H190 Q170 330 170 310 V220 Q170 200 190 200Z" fill="{Y}" {S}/>'
+    f'<text x="265" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, Poppins, sans-serif" font-weight="800" font-size="70" fill="{K}">FR</text>'
+    f'<path d="M300 40 A70 70 0 0 1 380 110" fill="none" {S}/>'
+    f'<rect x="282" y="26" width="28" height="44" rx="10" fill="{C}" {S}/><rect x="364" y="102" width="28" height="44" rx="10" fill="{C}" {S}/>'
+    + sparkle(60, 310, 22, C) + sparkle(110, 360, 12, V))

@@ -128,3 +128,19 @@
 .pr-dl .pr-dl-msg{grid-column:1/-1;font-size:13px;min-height:0}
 .pr-dl .pr-dl-msg:empty{display:none}
 @media (max-width:560px){.pr-dl{grid-template-columns:1fr}.pr-dl .btn{justify-content:center;width:100%}}
+
+.pr-videos{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pr-videos .sec-head{text-align:left;margin-left:0;max-width:760px}
+.pr-vrow{margin-top:30px}
+.pr-vh{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:17px}
+.pr-vh svg,.pr-vh img{width:30px;height:20px;border-radius:4px;flex:none}
+.pr-vtag{display:inline-grid;place-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--accent);color:#fff;font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.06em}
+.pr-vgrid{margin-top:0}
+.pr-vgrid .yt-body{padding:14px 16px 16px}
+.pr-vgrid .yt-body small{display:block;font:600 11px "JetBrains Mono",monospace;letter-spacing:.04em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
+.pr-vgrid .yt-body b{display:block;font-size:15.5px;line-height:1.35}
+.pr-vgrid .yt-body p{margin:6px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.pr-vmore{margin:26px 0 0;font-size:15px}
+.pr-vmore a{color:var(--accent);font-weight:600}
+@media (max-width:1024px){.pr-vgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.pr-vgrid{grid-template-columns:1fr}}

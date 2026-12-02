@@ -65,6 +65,7 @@ RESOURCES_COL = (
     "<a href='/ai-spm-7-runtime-security-questions'>AI SPM buyer questions</a>"
     "<a href='/mcp-ai-agent-threat-model'>MCP agent threat model</a>"
     "<a href='/salary-calculator'>Salary Growth Calculator</a>"
+    "<a href='/pte-tef-preparation-guide'>PTE and TEF Prep Guide</a>"
     "</div>"
 )
 
