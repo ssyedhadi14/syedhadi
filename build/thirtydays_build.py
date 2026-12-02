@@ -45,7 +45,7 @@ for f in sorted(glob.glob(os.path.join(SRC, "posts_*.md"))):
         d = int(lines[0])
         meta = dict(l.split(": ", 1) for l in lines[1:] if l)
         date = datetime.date(2026, 12, d)
-        p = {"day": d, "slug": meta["slug"], "title": meta["title"], "desc": meta["desc"], "body": body.strip(),
+        p = {"day": d, "slug": meta["slug"], "title": meta["title"], "desc": meta["desc"], "lede": meta.get("lede", ""), "body": body.strip(),
              "date": date.isoformat(), "date_h": f"Dec {d}", "date_long": date.strftime("%A, %d December 2026").replace(" 0", " "),
              "phase": phase_of(d)}
         p["url"] = f"{HUB}/{p['slug']}"
@@ -266,7 +266,7 @@ for i, p in enumerate(posts):
     <div class="crumbs"><a href="/">Home</a> / <a href="/thirtydays">30 Days</a> / Day {p['day']}</div>
     <div class="td-kicker"><span class="td-chip">Dec {p['day']}</span><span>Day {p['day']} of 30</span><span class="td-ph">{ph['long']}</span></div>
     <h1 class="display">{esc(p['title'])}</h1>
-    <p>{esc(p['desc'].split('. ', 1)[1] if '. ' in p['desc'] else p['desc'])}</p>
+    <p>{esc(p['lede'] or (p['desc'].split('. ', 1)[1] if '. ' in p['desc'] else p['desc']))}</p>
   </div>
   <div class="td-bignum" aria-hidden="true">{p['day']:02d}</div>
   </div>
@@ -333,7 +333,7 @@ body = body_open + f'''<header class="page-hero td-hero td-hub-hero">
     <div class="crumbs"><a href="/">Home</a> / 30 Days</div>
     <div class="td-kicker"><span class="td-chip">December 2026</span><span>One post a day</span><span class="td-ph">Free on Substack</span></div>
     <h1 class="display">30 days from <span class="tg1">search to revenue.</span></h1>
-    <p>Ten days to get found on Google. Ten days to get quoted by AI. Ten days to turn that attention into leads, pipeline and revenue. Every post ends with one task you can finish in under an hour.</p>
+    <p>Ten days to get found on Google. Ten days to get quoted by AI. Ten days to turn that attention into leads, pipeline and revenue. Every post ends with one task you can finish in under an hour. The series is free on Substack, with one post a day from December 1 to 30, 2026.</p>
     <div class="bx-ctas" style="justify-content:flex-start"><a class="btn btn-primary" data-track="substack_click" href="{SUBSTACK}/subscribe" target="_blank" rel="noopener">Get it in your inbox</a><a class="btn btn-ghost td-ghost" href="{posts[0]['path']}">Start with Day 1</a></div>
   </div>
   <div class="td-hero-stats" aria-label="Series at a glance"><div><b>30</b><small>posts, Dec 1 to 30</small></div><div><b>3</b><small>blocks: SEO, AEO, revenue</small></div><div><b>30</b><small>one hour tasks</small></div></div>

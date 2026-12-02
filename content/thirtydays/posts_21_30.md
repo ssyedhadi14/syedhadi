@@ -2,6 +2,7 @@
 slug: dec-21-traffic-to-pipeline-funnel-map
 title: Traffic Is Vanity, Pipeline Is Sanity: Mapping Content to the Funnel
 desc: Day 21 of 30. How to connect SEO and AEO content to funnel stages so every page has a job in moving buyers from first visit to revenue.
+lede: How to connect SEO and AEO content to funnel stages so every page has a job in moving buyers from first visit to revenue. Today's task is to build a funnel map in a sheet listing each important page, its stage, its next step and its current conversion rate to that step.
 ---
 Twenty days of getting found. Now the part that pays for it all. The final block of this series is about conversion: turning visibility into leads, leads into pipeline, and pipeline into revenue.
 
@@ -70,6 +71,7 @@ A content funnel organises content by buyer stage, usually awareness, considerat
 slug: dec-22-calls-to-action-by-intent
 title: Calls to Action That Match Intent: Stop Asking Readers to Book a Demo Too Early
 desc: Day 22 of 30. How to design CTAs for awareness, consideration and decision pages, with examples, placement rules and the micro conversions that build pipeline.
+lede: How to design CTAs for awareness, consideration and decision pages, with examples, placement rules and the micro conversions that build pipeline. Today's task is to write one outcome based primary CTA for each of the five pages you highlighted yesterday and place it inline after the most painful section.
 ---
 "Book a demo" at the bottom of a beginner's guide is like proposing on a first date. Some people say yes, most leave. Today is about asking for the right thing at the right time.
 
@@ -140,6 +142,7 @@ Place the primary CTA inline right after the section that describes the reader's
 slug: dec-23-lead-magnets-that-convert
 title: Lead Magnets That Actually Convert: Tools, Templates and Benchmarks Over Ebooks
 desc: Day 23 of 30. Which B2B lead magnets work in 2026, how to build them quickly, and how to gate (or not gate) them without hurting SEO and AEO.
+lede: Which B2B lead magnets work in 2026, how to build them quickly, and how to gate (or not gate) them without hurting SEO and AEO. Today's task is to pick one lead magnet for your main cluster, build a first version and put it on the pillar page with an inline CTA.
 ---
 The classic B2B lead magnet was a 40 page ebook behind a form. Today buyers can get a decent summary of almost any topic from an AI tool in seconds. A lead magnet has to offer something they cannot easily get anywhere else.
 
@@ -197,6 +200,7 @@ Gate assets whose value justifies an email and enables a meaningful follow up. K
 slug: dec-24-landing-page-anatomy
 title: The Anatomy of a B2B Landing Page That Converts
 desc: Day 24 of 30. Section by section: headline, proof, problem, solution, objections, CTA and form, plus the mistakes that quietly kill conversion.
+lede: Section by section: headline, proof, problem, solution, objections, CTA and form, plus the mistakes that quietly kill conversion. Today's task is to score your main demo or offer page against the ten sections, rewrite the headline as an outcome, move proof higher and cut the form.
 ---
 On Christmas Eve, a gift: the landing page structure I use for demo pages, offer pages and lead magnet pages. It is not fancy. It works because it follows how a buyer thinks.
 
@@ -265,6 +269,7 @@ Keep it to the minimum you need to follow up well, usually name, work email, com
 slug: dec-25-lead-scoring-fit-and-intent
 title: Lead Scoring That Sales Trusts: Fit, Intent and the End of Vanity MQLs
 desc: Day 25 of 30. A simple lead scoring model built on company fit and buying intent, how to set thresholds, and how to agree definitions with sales.
+lede: A simple lead scoring model built on company fit and buying intent, how to set thresholds, and how to agree definitions with sales. Today's task is to write your fit criteria on one page, list your five strongest intent signals and draw the fit and intent matrix with an action for each cell.
 ---
 Not every lead deserves a sales call, and not every good lead fills in a form. Lead scoring helps you separate the two. Done badly, it produces piles of "marketing qualified leads" that sales ignores. Done well, it becomes the shared language between marketing and sales.
 
@@ -345,6 +350,7 @@ Fit measures whether a company and person match your ideal customer, such as siz
 slug: dec-26-nurture-email-sequences
 title: Nurture That Converts: Turning Content Subscribers Into Sales Conversations
 desc: Day 26 of 30. How to build a five email nurture sequence for B2B content subscribers and lead magnet downloads, with examples and timing.
+lede: How to build a five email nurture sequence for B2B content subscribers and lead magnet downloads, with examples and timing. Today's task is to write the five emails for the lead magnet you created on Day 23, keep each under 150 words and connect the sequence to your form.
 ---
 Most people who download your checklist or subscribe to your newsletter are not ready to buy today. Nurture is how you stay useful until they are, and how you notice the moment they become ready.
 
@@ -415,6 +421,7 @@ Hand off when behaviour shows intent: visits to pricing or demo pages, clicks on
 slug: dec-27-content-in-the-sales-process
 title: Content Inside the Deal: Sales Enablement From Your SEO and AEO Library
 desc: Day 27 of 30. How to reuse your content to shorten sales cycles: follow up kits, champion packs, objection answers and buyer committee content.
+lede: How to reuse your content to shorten sales cycles: follow up kits, champion packs, objection answers and buyer committee content. Today's task is to build a follow up kit index, one page listing your best content by problem, industry and competitor, then share it with sales and ask what is missing.
 ---
 Content does not stop working once a lead becomes an opportunity. Some of its most valuable work happens inside the deal, when your champion has to convince people you have never met.
 
@@ -472,7 +479,8 @@ SEO and AEO content answers the questions buyers research during a deal, gives s
 === 28
 slug: dec-28-attribution-self-reported
 title: Attribution That Tells the Truth: Self Reported Attribution, UTMs and Pipeline Influence
-desc: Day 28 of 30. How to measure the revenue impact of SEO and AEO when buyers research in AI tools and dark social, using self reported attribution and clean tracking.
+desc: Day 28 of 30. How to measure the revenue impact of SEO and AEO when buyers research in AI tools, using self reported attribution and clean UTM tracking.
+lede: How to measure the revenue impact of SEO and AEO when buyers research in AI tools and dark social, using self reported attribution and clean tracking. Today's task is to add a free text field asking how people heard about you to your demo form and write your UTM naming rules on one page.
 ---
 Here is the uncomfortable truth about attribution in 2026: a lot of buying research is invisible to your analytics. A buyer asks ChatGPT for a shortlist, hears a podcast, reads a LinkedIn post, then types your URL a week later. Your analytics calls it "direct". Your SEO and AEO work gets no credit.
 
@@ -547,6 +555,7 @@ Combine AI referral traffic, share of answer tracking, branded search growth and
 slug: dec-29-organic-revenue-math
 title: The Revenue Math of Organic: CAC, Payback and the Business Case for Search
 desc: Day 29 of 30. How to calculate organic customer acquisition cost, payback and pipeline targets, and build a business case leadership will fund.
+lede: How to calculate organic customer acquisition cost, payback and pipeline targets, and build a business case leadership will fund. Today's task is to fill in the backwards funnel with your real numbers, calculate your current organic CAC and build the 24 month compounding model in a sheet.
 ---
 Search and answer engine work competes for budget with paid ads, events and sales headcount. To win that budget, you need the same language finance uses: cost, pipeline, revenue and payback.
 
@@ -621,6 +630,7 @@ Often over the long term, because content keeps generating traffic after it is c
 slug: dec-30-recap-and-90-day-plan
 title: 30 Days Later: The Complete Recap and Your 90 Day Plan for January
 desc: Day 30 of 30. A one page recap of the SEO, AEO and funnel series, plus a practical 90 day plan to turn it into pipeline in the new year.
+lede: A one page recap of the SEO, AEO and funnel series, plus a practical 90 day plan to turn it into pipeline in the new year. Thirty days, thirty posts, one system: found on Google, quoted by AI and connected to revenue.
 ---
 Thirty days, thirty posts, one system. If you followed along, you now have the foundation of a search engine for your business: found on Google, quoted by AI, and connected to revenue.
 

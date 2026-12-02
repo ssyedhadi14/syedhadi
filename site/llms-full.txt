@@ -390,6 +390,15 @@ Schedule a meeting
 
 No pitch decks. Tell me what you are building and where the pipeline stalls. Prefer email? The schedule page has every way to reach me.
 
+FAQ
+
+### Frequently asked questions
+
+Who is Syed Hadi? Syed Hadi is a GTM and growth consultant for B2B SaaS and security startups, based in Bengaluru, India. He also leads product marketing and channel partnerships at AccuKnox, a Zero Trust CNAPP and AI security company.
+What services does Syed offer? Six fixed scope engagements built on a 90 day roadmap: GTM and PMM together, GTM, PMM, AEO and SEO ranking, content, and partner revenue. Each has a clear deliverable and a price you know before the work starts.
+How long do projects take and what do they cost? Small projects run 30 days, medium projects run 45 days and long term work is scoped on a call. Pricing is shared by email on request, and every call ends with a draft 90 day plan.
+Is there a free audit? Yes. Every service page has a free audit request. I look at your website and positioning and send a short Loom walkthrough with the three changes I would make first, usually within two working days.
+
 ---
 
 ## About Syed Hadi, Product Marketing Lead | Syed Hadi
@@ -594,6 +603,15 @@ Schedule meeting Featured case studies Claude skills for marketers
 
 More from me: work , portfolio , case studies , insights , free calculators , interview prep and the brand kit .
 
+FAQ
+
+### Frequently asked questions
+
+Who is Syed Hadi? Syed Hadi is a GTM and growth consultant for B2B SaaS and security startups, based in Bengaluru, India. He also leads product marketing and channel partnerships at AccuKnox, a Zero Trust CNAPP and AI security company.
+What does Syed help companies with? He runs fixed scope engagements for go to market, product marketing, AEO and SEO, content and partner revenue, each built on a 90 day roadmap. Small projects run 30 days, medium projects 45 days, and longer work is scoped on a call.
+Which teams does Syed work best with? Security and SaaS teams past the zero to one stage that need a sharp story, a partner motion and an inbound engine that compounds into ARR.
+How do I start working with Syed? Book a free 30 minute call on the schedule meeting page. Bring the problem and leave with a draft 90 day plan, whether or not you decide to work together.
+
 Work with me
 
 ### Want this built for your team?
@@ -611,6 +629,11 @@ Schedule meeting See GTM in a Box
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Tribute In Loving Memory of Baba and Muma: A Tribute to My Parents Open → Off duty Adventure: Skydiving, Road Trips and Travel by Syed Hadi Open → Hub Portfolio: Case Studies, GTM Engine, Events and Writing Open → Hub Work: Product Marketing, Partnerships, GTM and AI Systems Open → Brand kit Brand Kit: Syed Hadi Logo, Fonts, Colours and Headshot Open →
 
 ---
 
@@ -681,7 +704,7 @@ This is the last Pipeline Notes of 2026, so it gets to be a little reflective. I
 
 Here are ten lessons. Each one ties back to work you can check on the site, and a few are backed by outside research.
 
-### The scoreboard behind the lessons
+### What is the scoreboard behind the lessons?
 
 Before the lessons, the numbers they come from. All of these are team results.
 
@@ -802,6 +825,11 @@ Schedule meeting See GTM in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+Pipeline Notes The 6 GTM Plays Behind a 0 to $10M Security Startup Open → Pipeline Notes How to Build $2M of Pipeline on a $100K Marketing Budget Open → Pipeline Notes 23 B2B Content Types and the 5 I Would Keep Open →
+
 ---
 
 ## 23 B2B Content Types and the 5 I Would Keep
@@ -813,7 +841,7 @@ Syed Hadi Dec 15, 2026 · GTM · Pipeline Notes
 
 We built a content matrix with 23 types in it. It worked, and it was a lot. If you handed me a small team and one quarter tomorrow, I would keep five of those formats and say no to the rest without guilt.
 
-### What the 23 actually were
+### What were the 23 content types?
 
 At AccuKnox the matrix had two halves, and the split matters more than the count. You can see the full list on the GTM engine page.
 
@@ -837,7 +865,7 @@ The lesson we wrote down was simple. Content compounds when one calendar drives 
 
 One honest caveat. We did not track closed revenue per format, so I am not going to pretend five formats "closed" deals on their own. What follows is my call, based on what the case study says worked. Pillar articles, buyer guides and free tools shipped on a weekly cadence, and every topic came from a real sales question.
 
-### The five I would keep
+### Which five would I keep?
 
 The 23 type content matrix narrowed to five formats that sell, fed by one calendar
 
@@ -932,6 +960,11 @@ GTM Fractional PMM in India: When It Works and How to Hire One Application secur
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+Pipeline Notes The One Line Positioning Test Most Homepages Fail Open → Pipeline Notes How AI Search Put a CNAPP Vendor in the Answer Open → Pipeline Notes Partner Programs That Actually Ship Pipeline Open →
+
 ---
 
 ## How to Build $2M of Pipeline on a $100K Marketing Budget
@@ -977,7 +1010,7 @@ Pipeline math flow from revenue target to win rate, pipeline needed, marketing s
 
 If you are not sure your inputs are trustworthy, take the two minute GTM health check first. Question three asks whether you know which channel sourced each deal last quarter. If the answer is no, fix that before you touch the budget.
 
-### How we spent the $100K
+### How did we spend the $100K?
 
 We ran three phases with one owner. The same shape now runs inside GTM in a box , and the full numbers are in the GTM case study .
 
@@ -997,7 +1030,7 @@ Phase three was running the engine. We held weekly pipeline reviews with sales, 
 
 The results followed the order of the work. Website sessions grew 240.6% to 311K in 90 days, and engaged sessions grew 253.1% in the same period. Tracking came first, content second, scale third. Flip that order and you get a pretty dashboard with no pipeline under it. You can see the stack behind it on the GTM engine page.
 
-### What Kyle Poyar's 2026 data says
+### What does Kyle Poyar's 2026 data say?
 
 Kyle Poyar's What's working in B2B GTM in 2026 surveyed 300 software GTM leaders in September 2026, most of them at companies between $1M and $10M ARR. The ranking reads like a lean budget's shopping list.
 
@@ -1062,6 +1095,11 @@ GTM Fractional PMM in India: When It Works and How to Hire One Application secur
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+Series 30 Days of Search to Revenue: SEO, AEO and Funnel Open → Pipeline Notes 23 B2B Content Types and the 5 I Would Keep Open → Pipeline Notes The One Line Positioning Test Most Homepages Fail Open → Pipeline Notes How AI Search Put a CNAPP Vendor in the Answer Open →
+
 ---
 
 ## 30 Day Shadow AI Discovery Sprint Plan | Syed Hadi
@@ -1081,7 +1119,7 @@ That framing matters, because a good shadow AI risk audit is not a witch hunt. I
 
 This is the 30-day playbook I’d use.
 
-### First, I’d define Shadow AI the way the business actually experiences it
+### How would I define Shadow AI the way the business actually experiences it?
 
 In security conversations, “shadow AI” can sound abstract. In practice, it’s much more ordinary.
 
@@ -1487,6 +1525,11 @@ Schedule meeting See GTM in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+AI security How to Threat Model an MCP Based AI Agent Open → AI security CERT-In Ready Evidence Pipeline for Hybrid Cloud Open → AI security Stateful Prompt Firewall: A Guide to AI Guardrails Open →
+
 ---
 
 ## 5 Years of Startup Life: 60 Months, 4 Roles, 1 Journey
@@ -1540,7 +1583,7 @@ In April 2024, I took a bold leap. From execution to storytelling. From sprints 
 
 Marketing isn’t just promotion. It’s translation of value, pain points, and potential.
 
-### Lessons from every leap
+### What did I learn from every leap?
 
 - QA taught me precision
 
@@ -1624,6 +1667,11 @@ Schedule meeting See GTM in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+Tribute In Loving Memory of Baba and Muma: A Tribute to My Parents Open → Pipeline Notes 0 to $10M, 10 GTM Lessons From 2026 Open → Pipeline Notes The 6 GTM Plays Behind a 0 to $10M Security Startup Open → Pipeline Notes How to Build $2M of Pipeline on a $100K Marketing Budget Open →
+
 ---
 
 ## Adventure: Skydiving, Road Trips and Travel by Syed Hadi
@@ -1665,6 +1713,19 @@ Dubai Ooty Najaf Karbala Mashhad Qom Mecca Medina Cairo Kochi Mumbai Bengaluru
 
 All essays on Medium → Back to the GTM writing
 
+Keep exploring
+
+### Where to next?
+Calculator Australia PR Points and Canada CRS Calculator 2026 Open → Tribute In Loving Memory of Baba and Muma: A Tribute to My Parents Open → About About Syed Hadi, Product Marketing Lead Open → Pipeline Notes 5 Years of Startup Life: 60 Months, 4 Roles, 1 Journey Open → Hub Articles on AI Security and GTM Open →
+
+FAQ
+
+### Frequently asked questions
+
+What is on the Adventure page? It collects the parts of Syed's life that do not fit on a LinkedIn profile: a tandem skydive over the Palm in Dubai in 2024, a road trip from Bengaluru to Ooty, a walk from Najaf to Karbala, and the travel essays he wrote afterwards.
+How many countries has Syed visited? The page counts seven countries visited so far and 188 still to go, with India as home.
+Where can I read the travel essays? They are published on Medium, including My 100 km Walk: Najaf to Karbala and My Journey to Heaven on Earth: Najaf and Karbala. The Adventure page links to each essay.
+
 ---
 
 ## AEO and SEO Case Study: 27.72% AI Visibility | Syed Hadi
@@ -1680,7 +1741,7 @@ Team results at AccuKnox, a Zero Trust CNAPP and AI security startup, where Syed
 
 The situation
 
-### Where It Started
+### Where did it start?
 
 Security buyers now ask ChatGPT, Gemini, Perplexity and Google AI Overviews which CNAPP vendors to shortlist. If a vendor is missing from those answers, it is missing from the deal before sales ever hears about it.
 AccuKnox competed with much larger, better funded vendors that already owned the classic SEO results. The team needed a way to show up in both Google and AI answers without outspending them.
@@ -1707,7 +1768,7 @@ The same three phase shape runs inside AEO/SEO Ranking in a box .
 
 What changed
 
-### The Results
+### What were the results?
 
 - AccuKnox reached 27.72% AI visibility, mentioned in 12K of 42K tracked AI answers.
 - The site took the #1 Google answer slot for CNAPP vendors.
@@ -1914,6 +1975,204 @@ Other boxes GTM in a box PMM in a box Content in a box GTM + PMM in a box Partne
 
 ---
 
+## AI Job Search Agent on Claude Code | Open Source Guide
+
+URL: https://syedcreates.com/ai-job-search
+Summary: Open source AI job search agent on Claude Code. It finds roles, scores fit, tailors your CV and cover letter, and preps interviews. Setup guide inside.
+
+Does it work?
+
+### Built by a job seeker, for his own search
+
+The author built it after his role was cut in late 2025 and ran his search through it every week. He reports these numbers on the project README.
+
+69 tailored applications
+
+20 first interviews
+
+1 signed contract
+
+MIT open source license
+
+Figures as reported by the project author. Your results depend on your profile and market.
+
+Real use cases
+
+### How people run their search with Claude
+
+Six real, public examples, from this framework to similar builds. Each links to its source.
+
+#### Laid off geophysicist to AI engineer
+Mads Lorentzen built this framework when his role was cut in late 2025 and ran his search through it weekly. 69 tailored applications led to 20 first interviews and a signed contract. He started as an AI engineer in June 2026.
+Source: Project README →
+
+#### Senior AI role, filtered not sprayed
+Santiago built Career-Ops, a similar system on Claude Code. He evaluated 740 listings, applied to only 68, got 12 interviews and 1 offer, a Head of Applied AI role. The system scores fit and never submits for you.
+Source: Career-Ops README →
+
+#### One career file, a resume per job
+Javiera Vasquez keeps her experience in one YAML file. Her Claude Code Job Tailor ranks each posting's requirements and picks the most relevant achievements for a tailored PDF in about a minute.
+Source: Claude Code Job Tailor →
+
+#### Tailoring without burning out
+Christopher Penn shows a simple version: a folder of job descriptions, your CV and a base cover letter, and Claude tailors both for each role while you review.
+Source: Christopher S. Penn →
+
+#### A morning shortlist worth opening
+Pawel's job finder agent runs each morning and surfaces only roles worth opening. His main lesson: the finder is only as good as the profile it reads.
+Source: The AI Maker →
+
+#### Jobs tracked in a spreadsheet
+A workshop build where Claude reads your resume, finds matching roles with Firecrawl, saves them to Excel and keeps checking for new ones.
+Source: Build Fast with AI →
+
+How it works
+
+### Six commands, from empty profile to offer
+
+You run it inside Claude Code on your own machine. Each step is a slash command you can run on its own.
+
+01 · /setup
+
+#### Build your profile
+Reads your CV, LinkedIn export and past applications, or interviews you, and writes a structured profile.
+
+02 · /scrape
+
+#### Find roles
+Searches job boards for postings that match your profile and removes duplicates.
+
+03 · /rank
+
+#### Shortlist the fits
+Scores every new posting against your fit framework and returns a ranked shortlist with honest gaps.
+
+04 · /apply
+
+#### Tailor and send
+Evaluates fit, drafts a CV and cover letter, has a second agent review them, then compiles clean PDFs.
+
+05 · /interview
+
+#### Prep each round
+Builds a stage specific prep pack, maps likely questions to your STAR stories, and runs a mock interview.
+
+06 · /outcome
+
+#### Track results
+Records each result, archives what you sent, and drafts polite follow ups when an application goes quiet.
+
+Free one page setup guide (PDF) Prerequisites, the private copy commands, every slash command and the LaTeX fix, on a single A4 page you can keep open while you install.
+
+Download the PDF
+
+Watch it work
+
+### Six videos to set it up or build your own
+
+Two walk through this exact repo, one shows a similar system, and three show how to build your own job search agent on Claude. Videos play here when you tap them.
+
+The Next New Thing He built an AI job search agent after getting laid off The creator, Mads Lorentzen, walks through the workflow he used on his own search.
+
+Full Stack AI Job Search: one posting, two PDFs (full tutorial) A full run of this repo, from one job posting to a tailored CV and cover letter.
+
+Ray Codes This local AI agent applies to jobs for you Setting up the same GitHub framework, including use outside Claude Code.
+
+TechWealth Hub Career-Ops full setup, fresh clone to working pipeline A similar open source job search system on Claude Code, installed on screen.
+
+Build Fast with AI Automate your job search with Claude Code and Firecrawl Build your own: Claude reads your resume, finds jobs and logs them to a sheet.
+
+Mayank Joshi I automated my job search using AI, step by step Build your own Claude skill that searches job boards and tailors every resume.
+
+Videos belong to their creators and open through YouTube's privacy enhanced player. Opinions in them are the creators' own.
+
+Inside /apply
+
+#### Why the applications come out sharp
+
+- Integrity gate first. Every posting is scanned for hidden text, invisible characters and instruction shaped lines before any agent reads it.
+- Drafter and reviewer. One agent writes. A second agent with a fresh context researches the company and critiques the draft before revision.
+- PDF checked, not just the source. It compiles the CV and cover letter and reads the rendered pages, fixing layout until the CV is exactly two pages and the letter one.
+- ATS text layer check. It extracts the CV's text the way an ATS parser sees it and confirms contact details, reading order and keyword coverage.
+- No fabrication. Claims are verified against your profile. Keyword gaps you cannot back up are left visible, never stuffed.
+
+Quick start
+
+#### What you need
+
+- Claude Code A Claude Pro, Max or Team plan, or Anthropic API credits.
+- Python 3.10+ Runs the helper tools in the repo.
+- Bun Runs any job board connectors you add.
+- LaTeX TeX Live, MacTeX, TinyTeX or MiKTeX, for the CV and cover letter PDFs.
+
+# private copy for your own search
+gh repo clone ai-job-search-dev/ai-job-search
+cd ai-job-search
+git remote rename origin upstream
+gh repo create ai-job-search --private --source=. --remote=origin --push
+claude
+# then, inside Claude Code
+/setup
+/scrape
+/apply <job URL>
+Open on GitHub → 1 page PDF guide
+
+My notes
+
+### Use it well, use it safely
+
+01
+
+#### Feed it detail
+A thin profile gives generic applications. Describe projects, tools and measurable results for every role you held.
+
+02
+
+#### Keep your copy private
+Clone it into a private repository. A fork is public, and setup writes your contact details and salary expectations into the files.
+
+03
+
+#### Read before you send
+Postings are treated as untrusted input, but skim every CV and letter before you hit submit, especially from unfamiliar job boards.
+
+Practise with the AI interview coach Browse the job board Book a mock interview
+
+FAQ
+
+### Questions before you start
+
+Is AI Job Search free? The framework is free and MIT licensed. It runs inside Claude Code, which needs a paid Claude plan or Anthropic API credits, so budget for that.
+Does it work for jobs in India? Yes. The core workflow does not depend on country or language. Without a job board connector, the search step uses web search. You can also generate a connector for a board you use with the add portal command.
+Will it invent skills or experience on my CV? No. Every claim in the CV and cover letter is checked against the profile you build during setup. Skills you lack stay visible as gaps instead of being stuffed in.
+Do I need to know how to code? You need to be comfortable running a few terminal commands and installing Python, Bun and LaTeX. After that, you work with it in plain English through slash commands.
+Is my data private? It runs on your own machine. Keep your copy as a private repository, because a GitHub fork of a public repo is always public and setup writes your personal details into tracked files.
+Who built it? It is an independent open source project, not affiliated with or endorsed by Anthropic. I am not the author either. I am featuring it because it is the most complete agentic job search setup I have tried.
+
+AI Job Search is an independent open source project by its maintainers on GitHub . Not affiliated with Anthropic or with this site.
+
+See all free downloads →
+
+Work with me
+
+### Growing a B2B SaaS company?
+Growth in a Box. Six fixed scope engagements for B2B SaaS and security teams. Pick the one that fixes your stall.
+Also: GTM in a Box · PMM in a Box · AEO and SEO in a Box · Content in a Box . Teams in Bengaluru , India and Dubai .
+
+Schedule meeting See Growth in a Box
+
+“Syed is a top flight professional. Combining immense native intellect, great inter-personal skills, a positive “can do” attitude and immense commitment, Syed delivers incredible results.” Nat Natraj · Cofounder and Chief Client Advocate, AccuKnox
+
+“Syed has a very pleasant demeanor and is extremely diligent. He is a delight to work with and someone you want on your team.” Ron Victor · Entrepreneur, managed Syed at AccuKnox
+
+“If you are looking for someone who gets straight to the point and actually gets things done, Syed is your man.” Vineel Kurumella · Director of GTM and Strategic Partnerships, AccuKnox
+
+1 /3 All recommendations →
+
+Featured and Trusted by
+
+---
+
 ## How AI Search Put a CNAPP Vendor in the Answer
 
 URL: https://syedcreates.com/ai-search-cnapp-240-percent
@@ -1979,7 +2238,7 @@ We tracked share of AI answers every week. When a competitor gained citations on
 
 Content refresh ran as its own engine, one of eleven we built to feed inbound. Others included vs and alternatives pages, same day point of view posts when a zero day hit, and concise top and middle of funnel answers built to win AI Overviews. The GTM engine page lists all eleven.
 
-### What changed
+### What changed?
 
 Here is what the work produced. AI visibility comes from LLMLab, tracked from November 2025 to August 2026. Traffic comes from Google Analytics 4, May to August 2026 against the previous period.
 
@@ -2005,7 +2264,7 @@ Graphite's Webflow case study shows the same pattern in a different category. Be
 
 Question headers, a direct answer up top, comparison pages. Different teams, different categories, one pattern.
 
-### Where small teams go wrong
+### Where do small teams go wrong?
 
 From running this with a lean team, these are the traps I see most:
 
@@ -2049,6 +2308,11 @@ GTM Fractional PMM in India: When It Works and How to Hire One Application secur
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Series 30 Days of Search to Revenue: SEO, AEO and Funnel Open → Pipeline Notes Partner Programs That Actually Ship Pipeline Open → Pipeline Notes 5 GTM Leaders Who Changed How I Work in 2026 Open → Pipeline Notes Best GTM Consultants for Security Startups: How to Choose Open →
 
 ---
 
@@ -3258,6 +3522,11 @@ Schedule meeting See GTM in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+Pipeline Notes 5 Years of Startup Life: 60 Months, 4 Roles, 1 Journey Open → Pipeline Notes 0 to $10M, 10 GTM Lessons From 2026 Open → Pipeline Notes The 6 GTM Plays Behind a 0 to $10M Security Startup Open →
+
 ---
 
 ## Blog on AI Security, GTM and Career | Syed Hadi
@@ -3290,6 +3559,14 @@ Free tool SEO and AEO Score Paste a URL and get an SEO score, an AEO score for A
 
 Follow on Medium →
 
+FAQ
+
+### Frequently asked questions
+
+What is on the blog? Every Medium post in one place: buyer guides on CNAPP, ASPM and AI security, GTM lessons, career notes and travel writing.
+What is Pipeline Notes? Pipeline Notes is the weekly series of GTM plays with the numbers behind them. Each issue takes one play apart with a template you can copy, and it is also on Substack.
+How often does the blog update? New posts show up on the page as soon as they go live on Medium.
+
 Work with me
 
 ### Want this built for your team?
@@ -3307,6 +3584,11 @@ Schedule meeting See Content in a Box
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Hub Insights on AI Security, CNAPP and GTM Open → Stack GTM and Marketing Tools I Actually Use Open → Hub Portfolio: Case Studies, GTM Engine, Events and Writing Open →
 
 ---
 
@@ -3421,6 +3703,11 @@ Growth in a Box. Six fixed scope engagements for B2B SaaS and security teams. Pi
 Also: GTM in a Box · PMM in a Box · AEO and SEO in a Box · Content in a Box . Teams in Bengaluru , India and Dubai .
 
 Schedule meeting See Growth in a Box
+
+Keep exploring
+
+### Related on syedcreates.com
+Money and career FIRE Math for Indian Salaried Employees, EPF to NPS Open → Money and career Your Salary in 2046 and What to Do About It Now Open → Calculator FIRE Calculator India: Retire Early Number and SIP Needed Open →
 
 ---
 
@@ -3561,6 +3848,14 @@ Headshot The approved 2026 photo, 720 × 720 JPG, plus circle and mono versions 
 
 Assets on this page may be used to identify Syed Hadi in editorial, event and partner contexts. They may not be used to imply endorsement of a product or service. Questions: book a slot or reply to any Pipeline Notes email.
 
+FAQ
+
+### Frequently asked questions
+
+What is in the brand kit? Official logo files in SVG and PNG, the fonts and colour palette, an approved headshot, short and medium bios, and a PDF brand kit.
+Which fonts does the site use? Plus Jakarta Sans, Instrument Serif, Inter and JetBrains Mono.
+Who is the brand kit for? Event organisers and press who need an accurate bio, headshot and logo for Syed Hadi.
+
 Work with me
 
 ### Want this built for your team?
@@ -3569,6 +3864,11 @@ Also: PMM in a Box · AEO and SEO in a Box · Content in a Box · Partner Revenu
 
 Schedule meeting See GTM in a Box
 
+Keep exploring
+
+### Related on syedcreates.com
+About About Syed Hadi, Product Marketing Lead Open → Hub Portfolio: Case Studies, GTM Engine, Events and Writing Open → Stack GTM and Marketing Tools I Actually Use Open →
+
 ---
 
 ## Free Calculators India: EMI, SIP, FIRE, BMI, Mileage
@@ -3576,7 +3876,9 @@ Schedule meeting See GTM in a Box
 URL: https://syedcreates.com/calculator
 Summary: Free India calculators in one place: loan EMI and prepayment, SIP and mutual fund returns, FIRE, salary growth, BMI, car mileage, Khums and GTM scorecards.
 
-New Salary Growth Calculator Your salary, savings and corpus for the next 45 years. Get the PDF report in your inbox.
+New PR Points Calculator Australia 189, 190 and 491 points and Canada Express Entry CRS, with the visa or stream that fits you.
+Open → Guide PTE and TEF Preparation Guide PTE Academic for Australia, PTE Core and TEF Canada for Canada: the scores for each points level, formats, fees in India and a study plan.
+Read the guide → New Salary Growth Calculator Your salary, savings and corpus for the next 45 years. Get the PDF report in your inbox.
 Open → New Loan EMI and Prepay Planner Home, car or personal loan EMI, close it in half the time, and prepay versus invest.
 Open → New Car Mileage and Running Cost Litres per month, fuel cost by city, cost per km and tank range. Pre filled for a Fronx.
 Open → New BMI and Healthy Habits BMI on Indian cut offs, what to start and stop doing, and a 7 day habits tracker.
@@ -3649,6 +3951,11 @@ Schedule meeting See Growth in a Box
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Calculator BMI Calculator India: Asian Cut Offs and Healthy Habits Plan Open → Money and career FIRE Math for Indian Salaried Employees, EPF to NPS Open → Calculator FIRE Calculator India: Retire Early Number and SIP Needed Open →
 
 ---
 
@@ -3889,6 +4196,14 @@ View project
 Want the deck version with the numbers behind each story?
 Book a GTM call More about me
 
+FAQ
+
+### Frequently asked questions
+
+Which case studies are there? Six: GTM, PMM, AEO and SEO, content, partner revenue, and a combined GTM and PMM case study. Each covers the problem, what shipped and what changed.
+What results do the case studies show? Examples include sessions up 240% in 90 days, 27.72% AI visibility for a CNAPP vendor, $2M of influenced pipeline a year and a 0 to $10M hypergrowth journey.
+Where was the work done? At AccuKnox, a cloud and AI security startup, where Syed leads product marketing and channel partnerships.
+
 Work with me
 
 ### Want this built for your team?
@@ -3938,7 +4253,7 @@ I’ve seen environments where security tooling was expensive, dashboards looked
 
 So here is the architecture I’d build for CERT-In evidence collection across AWS, Azure, GCP, and on-prem.
 
-### First, I’d define the problem correctly
+### What problem would I define first?
 
 A lot of compliance programs are designed backwards. They start with “what logs should we retain?” when the better question is “what evidence do we need when the clock starts ticking?”
 
@@ -4326,6 +4641,11 @@ Schedule meeting See GTM in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+AI security Stateful Prompt Firewall: A Guide to AI Guardrails Open → AI security 30 Day Shadow AI Discovery Sprint Plan Open → AI security How to Threat Model an MCP Based AI Agent Open →
+
 ---
 
 ## CNAPP Comparison Checklist With Scoring | Syed Hadi
@@ -4335,7 +4655,7 @@ Summary: A copyable 0 to 5 CNAPP evaluation worksheet with weighted categories, 
 
 Syed Hadi Jun 10, 2026 · Cloud security
 
-### Why evaluations break
+### Why do evaluations break?
 
 A buying team can sit through six polished demos, fill in a feature matrix, and still have no clear answer to a simple question. Which platform will reduce real cloud risk once it lands in production? That default process breaks because it overweights interface breadth and underweights runtime enforcement, exploitability context, deployment fit, and audit evidence. A CNAPP evaluation worksheet fixes that by forcing the team to define proof before the proof of value starts. This article gives you a copyable 0 to 5 model, weighted categories, buyer questions, and proof artifacts to demand. Vendor reported outcomes often cite large gains in noise reduction and faster resolution, but buyers should treat those numbers as claims to validate in their own environment.
 
@@ -4969,7 +5289,7 @@ Team results at AccuKnox, a Zero Trust CNAPP and AI security startup, where Syed
 
 The situation
 
-### Where It Started
+### Where did it start?
 
 Content was ad hoc. Blog posts shipped when someone had time, webinars had no follow up and sales rarely used anything marketing produced.
 The team needed content that sales would send and that would rank in Google and AI answers.
@@ -4996,7 +5316,7 @@ The same three phase shape runs inside Content in a box .
 
 What changed
 
-### The Results
+### What were the results?
 
 - 12 live moments in a single quarter: 8 webinars, 3 offline events and an analyst session.
 - Website sessions grew 240% in 90 days.
@@ -5202,6 +5522,69 @@ Other boxes GTM in a box PMM in a box AEO/SEO Ranking in a box GTM + PMM in a bo
 
 ---
 
+## Free Career and Interview PDFs to Download | Syed Hadi
+
+URL: https://syedcreates.com/downloads
+Summary: Free PDFs from Syed Hadi: 30 interview questions with answers, the interview and offer playbook, the India PMM salary guide and the AI job search setup guide.
+
+The library
+
+### 4 free PDFs, ready to download
+
+Pick one, download it in a click. The salary guide asks for your email first, everything else is instant.
+
+Career
+
+#### India PMM Salary Guide 2026
+Salary bands by title, city and company stage, negotiation prompts for each level and the full source list.
+PDF · 8 pages · 114 KB Salary calculator →
+
+Career
+
+#### AI Job Search Setup Guide
+Set up the open source AI job search agent on Claude Code: prerequisites, private copy, every slash command.
+PDF · 1 page · 79 KB Download PDF Full guide →
+
+Interview
+
+#### 30 Interview Questions, Answered
+Ten questions each for product marketing, partnerships and sales roles, what each one tests and how to answer it.
+PDF · 7 pages · 115 KB Download PDF Practise with the AI coach →
+
+Interview
+
+#### Interview Loop and Offer Playbook
+The six rounds of a B2B SaaS interview loop and six things to check before you sign an offer in Bengaluru.
+PDF · 3 pages · 87 KB Download PDF Interview prep hub →
+
+FAQ
+
+### About these downloads
+
+Are these downloads free? Yes. Every PDF here is free. The salary guide asks for your email and adds you to my Substack newsletter, which you can leave in one click. The rest download straight away.
+Can I share these PDFs? Yes, share them with your team, friends or family. Please link back to this page instead of reuploading them elsewhere, so people always get the latest version.
+How often are they updated? Each guide carries its date. I update the salary guide every year and the setup guides when the tools change.
+
+Work with me
+
+### Growing a B2B SaaS company?
+Growth in a Box. Six fixed scope engagements for B2B SaaS and security teams. Pick the one that fixes your stall.
+Also: GTM in a Box · PMM in a Box · AEO and SEO in a Box · Content in a Box . Teams in Bengaluru , India and Dubai .
+
+Schedule meeting See Growth in a Box
+
+“Syed is a top flight professional. Combining immense native intellect, great inter-personal skills, a positive “can do” attitude and immense commitment, Syed delivers incredible results.” Nat Natraj · Cofounder and Chief Client Advocate, AccuKnox
+
+“Syed has a very pleasant demeanor and is extremely diligent. He is a delight to work with and someone you want on your team.” Ron Victor · Entrepreneur, managed Syed at AccuKnox
+
+“If you are looking for someone who gets straight to the point and actually gets things done, Syed is your man.” Vineel Kurumella · Director of GTM and Strategic Partnerships, AccuKnox
+
+1 /3 All recommendations →
+
+Featured and Trusted by
+
+---
+
 ## Events, Talks and Meetups in 2026 | Syed Hadi
 
 URL: https://syedcreates.com/events
@@ -5278,6 +5661,14 @@ Register on LinkedIn.
 #### Find It, Fix It, Prove It
 AccuKnox and DXR Cyber on mapping pen test findings to ASPM, CWPP and runtime enforcement. LinkedIn Live, 12 Nov 2026.
 
+FAQ
+
+### Frequently asked questions
+
+Which events are on the page? KubeCon India, BSides Bangalore, the CNCF day at NetApp, the GrowthX GTM Deep Dive, Marketing After Hours and Black Hat India, with photos and notes from each.
+What happened at Black Hat India? Black Hat landed in India for the first time. Team AccuKnox was there, with a keynote by Nathan Hamiel, Frost and Sullivan analysts Heena Juneja and Pranav on stage, and the Semperis India screening of Midnight in the War Room.
+Where can I see what is coming next? The Next on the calendar section lists the upcoming rooms and meetups.
+
 Work with me
 
 ### Want this built for your team?
@@ -5295,6 +5686,11 @@ Schedule meeting See GTM in a Box
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+About About Syed Hadi, Product Marketing Lead Open → Off duty Adventure: Skydiving, Road Trips and Travel by Syed Hadi Open → Hub Portfolio: Case Studies, GTM Engine, Events and Writing Open →
 
 ---
 
@@ -5571,6 +5967,11 @@ Schedule meeting See Growth in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+Money and career Your Salary in 2046 and What to Do About It Now Open → Calculator Free Calculators India: EMI, SIP, FIRE, BMI, Mileage Open → Calculator FIRE Calculator India: Retire Early Number and SIP Needed Open →
+
 ---
 
 ## Fractional CMO for Dubai SaaS Companies | Syed Hadi
@@ -5676,7 +6077,7 @@ Strip away the title and the job has four parts.
 
 A fractional lead does the work hands on. You should get documents, decks and pages, not a strategy deck with recommendations for someone else to execute.
 
-### When the model works
+### When does the fractional model work?
 
 A fractional PMM works best when three things are true.
 
@@ -5953,7 +6354,7 @@ Team results at AccuKnox, a Zero Trust CNAPP and AI security startup, where Syed
 
 The situation
 
-### Where It Started
+### Where did it start?
 
 Pipeline depended on events and outbound. The website described the product but did not create demand, and nobody could trace which channel produced which deal.
 The team had a small budget and could not hire its way out of the problem.
@@ -5980,7 +6381,7 @@ The same three phase shape runs inside GTM in a box .
 
 What changed
 
-### The Results
+### What were the results?
 
 - Website sessions grew 240.6% to 311K in 90 days.
 - Engaged sessions grew 253.1% in the same period.
@@ -6308,6 +6709,14 @@ Google Analytics 4, May to Aug 2026 against the previous period, plus LinkedIn a
 63.6K LinkedIn followers, 1,331 new
 57 YouTube videos published
 
+FAQ
+
+### Frequently asked questions
+
+What is the GTM engine? It is how marketing changed, the stack mapped to keep pace, and the AI search work that turned visibility into pipeline at AccuKnox.
+How big has the GTM stack grown? Ten years ago five tools were enough. Today a GTM strategist runs more than thirty, and the stack has grown six times in a decade.
+What results did the engine deliver? Website sessions grew 240% in 90 days, and AccuKnox moved ahead of Sysdig in AI visibility and ranked for CNAPP vendors.
+
 Work with me
 
 ### Want this built for your team?
@@ -6566,7 +6975,7 @@ Syed Hadi Dec 22, 2026 · GTM · Pipeline Notes
 
 Most GTM advice ages like milk. These five ideas did not. Each one comes from something a GTM or growth leader published in 2025 or 2026, and each one maps cleanly onto the messy job of selling security software with a lean team.
 
-### How I picked these
+### How did I pick these five ideas?
 
 I set myself three rules. The idea had to come from a piece I could open and read, not a screenshot of a screenshot. It had to change a real decision. And it had to survive contact with a security startup, where buyers are sceptical, deals run through partners and budgets are small.
 
@@ -6671,6 +7080,11 @@ Schedule meeting See GTM in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+Pipeline Notes Best GTM Consultants for Security Startups: How to Choose Open → Pipeline Notes 5 Years of Startup Life: 60 Months, 4 Roles, 1 Journey Open → Pipeline Notes 0 to $10M, 10 GTM Lessons From 2026 Open →
+
 ---
 
 ## The 6 GTM Plays Behind a 0 to $10M Security Startup
@@ -6684,7 +7098,7 @@ People ask me what the one thing was. There was no one thing. I was part of the 
 
 Welcome to the first issue of Pipeline Notes. Each issue takes one play apart, with the numbers and a template you can copy. This issue is the map.
 
-### Why plays beat hacks
+### Why do plays beat hacks?
 
 Maja Voje, writing on Kyle Poyar's Growth Unhinged, frames early GTM as a hunt for at least one repeatable, scalable motion. In her stage model , first customers usually come from the founders' own networks. Pilots, case studies and references then carry you from that early customer profile up to the real ICP.
 
@@ -6813,12 +7227,17 @@ Schedule meeting See GTM in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+Pipeline Notes How to Build $2M of Pipeline on a $100K Marketing Budget Open → Pipeline Notes 23 B2B Content Types and the 5 I Would Keep Open → Pipeline Notes The One Line Positioning Test Most Homepages Fail Open →
+
 ---
 
 ## GTM and PMM Case Study: Positioning Plus Pipeline
 
 URL: https://syedcreates.com/gtm-pmm-case-study
-Summary: How positioning, inbound GTM and partner programs worked together at a security startup: revenue went 0 to $10M, sessions grew 240% and AI visibility hit 27.72%.
+Summary: How positioning, inbound GTM and partner programs worked together: revenue went 0 to $10M, sessions grew 240% and AI visibility hit 27.72%.
 
 $10M Hypergrowth, from 0
 +240% Sessions in 90 days
@@ -6828,7 +7247,7 @@ Team results at AccuKnox, a Zero Trust CNAPP and AI security startup, where Syed
 
 The situation
 
-### Where It Started
+### Where did it start?
 
 Positioning, demand generation and partnerships ran as separate efforts. Each team had its own story and its own numbers.
 Growth needed one narrative and one pipeline view across direct, inbound and partner deals.
@@ -6853,7 +7272,7 @@ The same three phase shape runs inside GTM + PMM in a box .
 
 What changed
 
-### The Results
+### What were the results?
 
 - Part of the growth team on the 0 to $10M hypergrowth journey.
 - Website sessions grew 240% in 90 days and the engine supports $2M in influenced pipeline a year.
@@ -7169,7 +7588,7 @@ Partners invest time only when they trust you will not go around them. Deal regi
 
 One badly handled channel conflict can end a partnership that took months to build.
 
-### Measure what matters
+### What should you measure?
 
 Track a small set of numbers every month.
 
@@ -7249,6 +7668,11 @@ Schedule meeting See Partner Revenue in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+Program Referral Partner Program Open → Pipeline Notes Partner Programs That Actually Ship Pipeline Open → Pipeline Notes The 6 GTM Plays Behind a 0 to $10M Security Startup Open →
+
 ---
 
 ## Insights on AI Security, CNAPP and GTM | Syed Hadi
@@ -7270,6 +7694,14 @@ Share your site and the one thing that is not working. I record a short Loom wal
 - Conversion and CTA review
 - SEO and AI search quick wins
 
+FAQ
+
+### Frequently asked questions
+
+What do the insights cover? Buyer guides on CNAPP, ASPM, AI-SPM and AI agent security, plus playbooks on product marketing, GTM and partner programs.
+Which guides help evaluate cloud and AI security tools? Runtime CNAPP vs agentless CNAPP, how to evaluate an ASPM platform, how to evaluate an AI SOC tool in a regulated environment, a CNAPP comparison checklist with scoring and seven runtime questions for AI-SPM.
+Which guides cover go to market and partners? Fractional PMM in India, how to build a SaaS partner program, the best GTM consultants for security startups and the referral partner program.
+
 Work with me
 
 ### Want this built for your team?
@@ -7288,9 +7720,14 @@ Schedule meeting See Content in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+AI security 30 Day Shadow AI Discovery Sprint Plan Open → AI security How to Threat Model an MCP Based AI Agent Open → AI security CERT-In Ready Evidence Pipeline for Hybrid Cloud Open →
+
 ---
 
-## Interview Prep: PMM, Partnerships and Sales Jobs in Bengaluru
+## Interview Prep: PMM, Partnerships and Sales Jobs, Bengaluru
 
 URL: https://syedcreates.com/interview-prep
 Summary: Free interview prep for PMM, partnerships and sales roles in Bengaluru: AI mock interview coach, 30 questions with answers, short videos and a resume builder.
@@ -7588,6 +8025,29 @@ Resume and cover letter creator
 
 An ATS friendly, one column resume with a live preview, bullet ideas for your role and a bullet checker. Then draft a matching cover letter. Everything stays in your browser.
 
+New · about 30 seconds
+
+#### Start from your LinkedIn profile
+
+Paste your profile URL, save it as a PDF from LinkedIn, drop it here, and the builder fills itself. Your PDF is read in this browser and never uploaded.
+
+1 Your LinkedIn profile URL
+
+On your profile click More (or Resources ), then Save to PDF .
+
+2
+
+Drop your LinkedIn PDF or click to choose it
+
+##### Building your resume
+
+0%
+
+- Reading your PDF
+- Finding your roles and dates
+- Writing bullet points
+- Building your resume
+
 Cover letter
 Edit the letter directly, it is yours.
 
@@ -7628,6 +8088,15 @@ How many interview rounds should I expect in Bengaluru? Most B2B SaaS loops run 
 What happens if the AI coach is unavailable? The page switches to a built-in offline coach that still answers common questions, runs mock interviews and scores your answers with clear rules.
 Can I download my resume as a PDF? Yes. Press Download PDF and choose Save as PDF in the print window. The layout is a single column built to pass ATS screens.
 
+New · open source
+
+### Let an AI agent run your job search
+An open source framework on Claude Code that finds roles, tailors your CV and cover letter, and preps every interview round. Here is how it works and how to set it up.
+
+See the AI Job Search guide
+
+See all free downloads →
+
 Work with me
 
 ### Want this built for your team?
@@ -7635,6 +8104,11 @@ GTM in a Box. ICP, outbound, partners and a pipeline dashboard, built with your 
 Also: PMM in a Box · AEO and SEO in a Box · Content in a Box · Partner Revenue in a Box . Teams in Bengaluru , India and Dubai .
 
 Schedule meeting See GTM in a Box
+
+Keep exploring
+
+### Related on syedcreates.com
+Calculator Australia PR Points and Canada CRS Calculator 2026 Open → Money and career Software Jobs for Students: Find Your Top 3 Roles Open → Money and career Your Salary in 2046 and What to Do About It Now Open → Stack GTM and Marketing Tools I Actually Use Open →
 
 ---
 
@@ -7670,6 +8144,22 @@ Loading live roles…
 Sort Newest first Company A to Z
 
 Live from public company career boards on Greenhouse and Lever, refreshed every 30 minutes. Salary shows only when the employer publishes it. For India product marketing roles without a listed salary, see the India PMM salary calculator . Applying takes you to the employer’s own careers page.
+
+New · open source
+
+### Let an AI agent run your job search
+An open source framework on Claude Code that finds roles, tailors your CV and cover letter, and preps every interview round. Here is how it works and how to set it up.
+
+See the AI Job Search guide
+
+FAQ
+
+### Frequently asked questions
+
+Where do the roles come from? Live product marketing, growth and product manager roles listed from company career pages.
+Can I filter the roles? Yes, by role, location, seniority and salary.
+How do I apply? Apply straight on the employer's site. Each listing links out to the original posting.
+Is there help with applications? Yes. The page links to a free open source AI agent on Claude Code that finds roles, tailors your CV and cover letter and preps every interview round.
 
 Work with me
 
@@ -7836,7 +8326,7 @@ If I were reviewing an MCP-based agent before letting it near production data, I
 
 This is the practical workflow I’d use.
 
-### First, I’d define what “the agent” actually is
+### What does “the agent” actually mean here?
 
 One of the fastest ways to fail at AI agent security is to threat-model the LLM and ignore everything around it.
 
@@ -8154,6 +8644,11 @@ Schedule meeting See GTM in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+AI security CERT-In Ready Evidence Pipeline for Hybrid Cloud Open → AI security Stateful Prompt Firewall: A Guide to AI Guardrails Open → AI security 30 Day Shadow AI Discovery Sprint Plan Open →
+
 ---
 
 ## Top 50 Mutual Funds in India: Returns and SIP Calculator
@@ -8276,7 +8771,7 @@ Syed Hadi Nov 24, 2026 · GTM · Pipeline Notes
 
 Read your homepage headline out loud to a buyer who has never heard of you. If they cannot tell you who it is for, what it replaces and why it wins, your positioning is not on the page yet. Most homepages fail this in under five seconds, and the fix starts long before anyone opens a design file.
 
-### Why one line carries so much weight
+### Why does one line carry so much weight?
 
 When I became the first product marketer at AccuKnox, a Zero Trust CNAPP and AI security startup, we had a strong technical platform and no written positioning. Every rep told a different story. New product lines had no launch plan, and the field was crowded with well funded rivals.
 
@@ -8284,7 +8779,7 @@ The homepage was a symptom, not the disease. We fixed it in the order I still us
 
 Your hero line is the cheapest place to check whether that story exists at all.
 
-### What positioning actually is
+### What is positioning, actually?
 
 April Dunford's quickstart guide to positioning defines it as how your product leads at something a clearly defined group of customers cares deeply about. She breaks it into five components, and she wants you to work through them in this order.
 
@@ -8393,6 +8888,251 @@ GTM Fractional PMM in India: When It Works and How to Hire One Application secur
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+Series 30 Days of Search to Revenue: SEO, AEO and Funnel Open → Pipeline Notes How AI Search Put a CNAPP Vendor in the Answer Open → Pipeline Notes Partner Programs That Actually Ship Pipeline Open → Pipeline Notes 5 GTM Leaders Who Changed How I Work in 2026 Open →
+
+---
+
+## In Loving Memory of Baba and Muma | Syed Hadi
+
+URL: https://syedcreates.com/parents
+Summary: A tribute to Syed Mohamed Thaqi (1959 to 2020) and Tasneem Fathima (1968 to 2026), and a gentle push to love, thank and honour your own parents today.
+
+Home / Parents
+
+In loving memory
+
+## Baba and Muma. The fortress, and the heart that kept it warm.
+
+Syed Mohamed Thaqi 1959 to 2020
+
+Tasneem Fathima 1968 to 2026
+
+I lost both my parents within six years. Grief and gratitude now live side by side in me. This page is for them, and for you, so that whoever reads it calls their own parents a little sooner, and hugs them a little longer.
+
+Baba and Muma, 2018
+
+رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ
+
+Our Lord, forgive me and my parents and the believers the Day the account is established.
+
+Surah Ibrahim 14:41
+
+My parents never asked for recognition. They measured a life by duty, by humility and by how much they loved their children. Everything good in me began with them, and I thank Allah for every year I had with them.
+
+His resting place, Perambur, Chennai
+
+Baba
+
+### Syed Mohamed Thaqi
+
+1959 to 2020 · 61 years
+
+Baba lived by principle, discipline and devotion to his family. For 36 years he served Southern Railways in Chennai as a Chemical Metallurgist Analyst, Grade I. He treated his job as a trust, and his honesty earned him a respect from colleagues that outlived his working years.
+
+His last two months were spent in hospital. He carried that illness with sabr, without a word of complaint, trusting completely in what Allah had written. He returned to his Lord on 4 October 2020.
+
+- Integrity
+- Discipline
+- Patience
+- Quiet sacrifice
+
+His integrity is still the compass I check my own decisions against.
+
+His book
+
+### The Signs in the Holy Quran
+
+On 15 December 2011, Baba published a book he had compiled: a single reference to all 114 Surahs and the topics of their ayats, the signs.
+
+It grew out of the Quranic Study Circle that met under Jamat-e-Jafari, Chennai, every Sunday from 11 am to 1 pm. Each week one member gave a 45 minute lecture on 10 to 15 ayats, built on established tafsirs. Mirza Diyanath Ali, Mirza Sajjad Ali and Arabic professor Imtiaz Ali Baig helped him complete it, as Akbar Ali Sayeed, the circle's secretary, records in the preface.
+
+114 Surahs covered
+
+2011 Published 15 Dec
+
+Sundays 11 am to 1 pm, Chennai
+
+Download the book (PDF)
+Every reader of this book is a continuing charity for him. Share it with someone who would value it.
+
+If Baba was the fortress , Muma was the heart that kept it warm.
+
+Our drive together, 1 November 2026. Eight days later she was gone.
+
+Muma
+
+### Tasneem Fathima
+
+1968 to 2026 · 58 years
+
+Muma was a mother of three, a grandmother to three and a mother-in-law to three. She prayed for everyone and wanted the best for every person she met. Where Baba was strength, she was the warmth around it.
+
+For 21 years she lived with a long-term condition and daily medicines, yet she stayed active and kept herself out of hospital beds. On the morning of Sunday, 8 November 2026, she passed away peacefully in her sleep, at home.
+
+- Prayer
+- Warmth
+- Empathy
+- Reliance on Allah
+
+I still hear her prayers in every good thing that happens to me.
+
+Gratitude
+
+### Four blessings I thank Allah for
+Grief asks what you lost. Gratitude asks what you were given. These are the gifts I hold on to.
+
+- 01
+
+#### 27 years of her love
+Twenty seven years of Muma's love, her prayers and her quiet wisdom. Not one of them was owed to me.
+
+- 02
+
+#### Makkah and Madinah, side by side
+In January 2024 we performed Umrah together and prayed in both holy cities. I got to stand beside my mother in the places she had prayed toward her whole life.
+
+In ihram, Makkah
+
+Masjid an-Nabawi, Madinah
+
+- 03
+
+#### One roof in Bengaluru
+From May 2022 to November 2026 we lived together in Bengaluru. Shared meals, small talk, quiet laughter. Ordinary days I now know were extraordinary.
+
+- 04
+
+#### She was there for my Nikkah
+In January 2026 Muma witnessed my Nikkah and blessed it with her duas. Ten months later she was gone, but she saw it. Alhamdulillah.
+
+Their story in dates
+
+### A life, remembered
+
+- 1959 Baba is born.
+
+- 1968 Muma is born.
+
+- 15 Dec 2011 Baba publishes The Signs in the Holy Quran .
+
+- 4 Oct 2020 Baba returns to Allah after two patient months in hospital.
+
+- May 2022 Muma and I begin our years together in Bengaluru.
+
+- Jan 2024 Umrah together, Makkah and Madinah.
+
+- Jan 2026 Muma witnesses and blesses my Nikkah.
+
+- 1 Nov 2026 Our last drive together.
+
+- 8 Nov 2026 Muma passes peacefully in her sleep, at home.
+
+For you, the reader
+
+### What can you do for your parents this week?
+If your parents are still with you, you are holding something I would give anything to hold again. None of these take long. All of them last.
+
+#### Call without a reason
+Not to ask for anything. Just to hear their voice and let them hear yours.
+
+#### Eat one meal with them
+Phones face down. Let them talk as long as they want.
+
+#### Say thank you, specifically
+Name one sacrifice they made for you. They have waited years to hear it.
+
+#### Record their voice
+A story, a recipe, a dua. One day that recording will be priceless.
+
+#### Know their medicines
+Their doctors, their tablets, their check up dates. Carry some of that weight for them.
+
+#### Take them where they dream of going
+For my mother it was Makkah and Madinah. Ask yours, then plan it, now.
+
+Before it is too late
+
+### What should you ask them while you can?
+
+Once they are gone, the questions stay and the answers go with them. Ask these over chai this weekend.
+
+- What was your childhood home like?
+
+- How did the two of you meet?
+
+- What was the hardest year of your life, and how did you get through it?
+
+- What do you wish someone had told you at my age?
+
+- Which dua do you make for me most often?
+
+- What are you proudest of?
+
+- Is there anything you still want to do, or see?
+
+Do it now
+
+### Send them a message
+
+Pick one, make it yours, and send it before you close this page.
+
+Your message
+Thank you for everything you gave up so I could have more. I see it now, and I am grateful every day.
+
+Send on WhatsApp
+
+If they have already left
+
+### How do you keep honouring parents who have passed?
+Love does not end at the grave. It changes form. This is how I try to keep serving mine.
+
+#### Make dua, daily
+Name them in your prayers every day. It is the one gift that still reaches them.
+
+#### Continue their good
+Keep alive what they built. For Baba, that means sharing his book with everyone who would read it.
+
+#### Give in their name
+Feed someone, support a student, fund a well. Let their names keep doing good.
+
+#### Be kind to those they loved
+Their siblings, their friends, their neighbours. Honour them through the people they cared for.
+
+#### Live their values
+Baba's integrity at work. Muma's warmth with people. Be the proof of how they raised you.
+
+#### Visit, and tell their stories
+Visit where they rest. Tell your children who they were, so they are never just names.
+
+رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا
+
+My Lord, have mercy on them, as they raised me when I was small.
+
+Surah Al-Isra 17:24
+
+A dua for our parents
+
+### Ya Allah,
+
+- accept Baba and Muma into Your infinite mercy, and forgive their shortcomings.
+
+- fill their graves with light.
+
+- grant them the highest ranks of Jannatul Firdaus.
+
+- reward every sacrifice they made, every prayer they whispered and every kindness they showed.
+
+- and reunite our family with them in the gardens of peace.
+
+Ameen.
+
+If this page moved you, please say a short prayer for Syed Mohamed Thaqi and Tasneem Fathima, and for your own parents too.
+
+Read the original on Medium
+
 ---
 
 ## Partner Programs That Actually Ship Pipeline
@@ -8416,7 +9156,7 @@ Now the honest counterweight. Lenny Rachitsky's guide to scaling your B2B growth
 
 Both views are true. Partners influence a huge share of deals. A program only turns that influence into pipeline when you design for it on purpose.
 
-### Why most programs stall
+### Why do most partner programs stall?
 
 I see the same pattern again and again, and I wrote it up in how to build a SaaS partner program . A company signs 30 partners and puts the logos on a partner page. Six months later, two partners have registered a deal. Leadership decides partners do not work for them.
 
@@ -8456,7 +9196,7 @@ Crossbeam reports that partner influenced revenue at LeanData grew from 3% to 80
 
 Treat that as one vendor published customer story, not a benchmark. The lesson still travels. Overlap data drove pipeline because it lived inside the weekly sales rhythm, not inside a quarterly partner deck.
 
-### Measure pipeline, not partners
+### Why measure pipeline, not partners?
 
 Pick a small set of numbers and review them every month.
 
@@ -8508,6 +9248,11 @@ GTM Fractional PMM in India: When It Works and How to Hire One Application secur
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Pipeline Notes 5 GTM Leaders Who Changed How I Work in 2026 Open → Pipeline Notes Best GTM Consultants for Security Startups: How to Choose Open → Pipeline Notes 5 Years of Startup Life: 60 Months, 4 Roles, 1 Journey Open →
 
 ---
 
@@ -8592,7 +9337,7 @@ Team results at AccuKnox, a Zero Trust CNAPP and AI security startup, where Syed
 
 The situation
 
-### Where It Started
+### Where did it start?
 
 Enterprise security deals in India, MENA, Southeast Asia and other regions often run through distributors and resellers. Direct sales alone could not cover those markets.
 Signing partners was easy. Getting them to bring pipeline was not.
@@ -8619,7 +9364,7 @@ The same three phase shape runs inside Partner Revenue in a box .
 
 What changed
 
-### The Results
+### What were the results?
 
 - Partner programs in AI security and cloud security covering $35B of annual TAM.
 - Alliances across 7 regions and 40+ partner organisations.
@@ -8835,6 +9580,11 @@ Get the one pager by email · or write to ssyedhadi14@gmail.com
 
 Other boxes GTM in a box PMM in a box AEO/SEO Ranking in a box Content in a box GTM + PMM in a box Claude skills for marketers
 
+Keep exploring
+
+### Related on syedcreates.com
+Program Referral Partner Program Open → Pipeline Notes Partner Programs That Actually Ship Pipeline Open →
+
 ---
 
 ## B2B Marketing Playbook for 2026 | Syed Hadi
@@ -9028,6 +9778,14 @@ A LinkedIn presence that becomes an MQL funnel.
 #### See across the org
 Pattern recognition from every team.
 
+FAQ
+
+### Frequently asked questions
+
+What is the 2026 PMM playbook? It explains why the old B2B playbook is dead, six initiatives that drive revenue, and the AI tool stack and agent architecture a PMM lead runs in 2026.
+What does the agent layer do? Capture, act, record, surface. The agent layer does the busywork between those steps.
+Why do systems matter? Broken systems leak and good systems compound, so the page shows how to build systems that stop the leaks.
+
 Work with me
 
 ### Want this built for your team?
@@ -9061,7 +9819,7 @@ Team results at AccuKnox, a Zero Trust CNAPP and AI security startup, where Syed
 
 The situation
 
-### Where It Started
+### Where did it start?
 
 A technical CNAPP platform with no written positioning, no sales enablement and a crowded field of well funded rivals.
 Every rep told a different story, and new product lines had no launch plan.
@@ -9088,7 +9846,7 @@ The same three phase shape runs inside PMM in a box .
 
 What changed
 
-### The Results
+### What were the results?
 
 - Part of the growth team on the 0 to $10M hypergrowth journey.
 - A sharp rise in inbound leads from the new product lines.
@@ -9442,6 +10200,8 @@ Yes. Demand has grown with Indian SaaS selling globally, and the role builds ski
 
 Related tools Salary growth PMM jobs FIRE calculator
 
+See all free downloads →
+
 Work with me
 
 ### Want this built for your team?
@@ -9483,6 +10243,14 @@ Keep going
 
 Blog and guides Consulting guides, comparisons and the free tools. LinkedIn posts Posts, articles, events and videos in one searchable grid. Book a call Thirty minutes, no deck, your problem.
 
+FAQ
+
+### Frequently asked questions
+
+What is in the portfolio? Case studies with numbers, the GTM engine behind them, events, AI systems, recognition, the playbook, writing and the about page, all on one scroll.
+Where should I start? Start anywhere. The case studies show the numbers, the GTM engine explains how the work runs, and the events and recognition pages show the rooms and the awards.
+What are the headline results? Sessions up 240% in 90 days, 27.72% AI visibility, $2M of influenced pipeline a year and a 0 to $10M hypergrowth journey at a cloud security startup.
+
 Work with me
 
 ### Want this built for your team?
@@ -9501,12 +10269,17 @@ Schedule meeting See GTM in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+Hub Work: Product Marketing, Partnerships, GTM and AI Systems Open → Brand kit Brand Kit: Syed Hadi Logo, Fonts, Colours and Headshot Open → Off duty Adventure: Skydiving, Road Trips and Travel by Syed Hadi Open →
+
 ---
 
 ## LinkedIn Posts on AI Security and GTM | Syed Hadi
 
 URL: https://syedcreates.com/posts
-Summary: Posts, articles, events and videos from Syed Hadi's LinkedIn feed on AI security, CNAPP, GTM and community, collected in one searchable grid.
+Summary: Posts, articles, events and videos from Syed Hadi on LinkedIn about AI security, CNAPP, GTM and community, collected in one searchable grid.
 
 48 posts
 
@@ -9848,6 +10621,14 @@ Open on LinkedIn →
 
 See the full feed on LinkedIn →
 
+FAQ
+
+### Frequently asked questions
+
+What are these posts? Posts, articles, events and videos from Syed's LinkedIn feed, newest first, collected in one searchable grid.
+What topics do they cover? AI security, CNAPP, GTM and community, including non human identity, CERT-In reporting, AgentZ and events such as the GrowthX GTM Deep Dive.
+Can I read a post without leaving the page? Yes. Open any card to read the full post in place.
+
 Work with me
 
 ### Want this built for your team?
@@ -9865,6 +10646,183 @@ Schedule meeting See Content in a Box
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+---
+
+## Australia PR Points and Canada CRS Calculator 2026
+
+URL: https://syedcreates.com/pr-points-calculator
+Summary: Free Australia PR points calculator (189, 190, 491) and Canada CRS calculator with the 3 Nov 2026 rules. Get your best visa route and an emailed report.
+
+### How many Australian PR points do you have?
+The SkillSelect points test for the Skilled Independent (189), Skilled Nominated (190) and Skilled Work Regional (491) visas. Pass mark 65.
+
+Download your Australia PR report A4 PDF with your score, the recommended route, every factor and the official links. Made on your device, nothing is uploaded.
+
+### What is your Canada CRS score?
+The Express Entry Comprehensive Ranking System with the Labour Market Integration factor that started on 3 November 2026. Out of 1,200.
+
+Download your Canada CRS report A4 PDF with your score, the recommended route, every factor and the official links. Made on your device, nothing is uploaded.
+
+An estimate for planning, not migration advice. Rules and cut-offs change often. Check the official pages below, and speak to a registered migration agent (Australia) or a licensed immigration consultant (Canada) before you lodge.
+
+Watch before you apply
+
+### Short videos that explain the process
+Official IRCC and test-maker videos where they exist, plus recent explainers on the Australian points table. Videos load only when you press play.
+
+#### Australia: points table and the latest invitation round
+
+Your Migration Partner How to calculate points for Australia PR 2026 Walks through the official points table for subclass 189, 190 and 491: age, English, work, study and partner points.
+
+Nationwide Migration and Education 189 invitation round October 2026: 20,000 invited Points needed by occupation in the 15 October 2026 round, and next steps if you were or were not invited.
+
+#### Canada: Express Entry, CRS and category rounds
+
+Immigration, Refugees and Citizenship Canada IRCC Explains: What is Express Entry? Official IRCC explainer on how the Express Entry pool and the three federal programs fit together.
+
+Immigration, Refugees and Citizenship Canada IRCC Explains: How does the Express Entry points-based system work? How the CRS ranks you against everyone else in the pool. Recorded before the 3 November 2026 changes, the basics still apply.
+
+Immigration, Refugees and Citizenship Canada IRCC Explains: How do category-based rounds work? Why a French, STEM or health care match can get you invited with a lower score than general rounds.
+
+#### EN / FR Language tests: PTE Core and TEF Canada
+
+Pearson All you need to know about PTE Core Pearson's own walkthrough of the PTE Core format, the English test IRCC accepts alongside IELTS General and CELPIP.
+
+Le français des affaires, CCI Paris Ile-de-France TEF Canada presentation (English) The test maker explains the four TEF Canada sections. Scores now use the December 2023 NCLC tables.
+
+Preparing for the test itself? Read the PTE Academic, PTE Core and TEF Canada preparation guide .
+
+What changed in 2026
+
+### What is new for PR applicants this year?
+
+#### Australia: points test redesign announced, not yet law
+The May 2026 Budget confirmed a reform of the points test toward younger, higher-skilled migrants with stronger English, and a redesigned test was announced on 17 September 2026. No new table or start date is published, so the current table still applies. Ministerial Directions 121 and 122 have set processing priorities for skilled visas since 19 September 2026.
+
+#### Canada: Labour Market Integration factor from 3 November 2026
+Canadian work experience now earns up to 80 points (70 with a spouse) plus a 20, 40 or 70 point high-wage bonus, or a high-wage job offer earns 50, 70 or 100, whichever is higher, up to 150. Job offers no longer need an LMIA. Skill transferability is unchanged.
+
+#### Canada: ten Express Entry categories for 2026
+French, health care and social services, STEM, trades and education continue, now needing one year of experience. New: medical doctors, researchers and senior managers with Canadian work experience, transport occupations, and skilled military recruits.
+
+Resources
+
+### Where do you apply, and which official pages matter?
+Only government sources and the official regulators. Bookmark these before you lodge anything.
+
+#### Australia
+
+##### Apply and check your grant
+
+- ImmiAccount: lodge your visa application and see your grant
+- SkillSelect: lodge and update your Expression of Interest
+- VEVO: check your visa grant and conditions
+
+##### Official references
+
+- Points table for subclass 189, 190 and 491
+- Official Home Affairs points calculator
+- SkillSelect invitation rounds and cut-offs
+- Skilled occupation list (MLTSSL, STSOL, ROL)
+- Skills assessment and assessing authorities
+- Global visa processing times
+- Find a registered migration agent (MARA)
+
+##### Permanent residence pathways
+
+- 189 Skilled Independent Permanent, points-tested, no sponsor. MLTSSL occupations.
+- 190 Skilled Nominated Permanent, points-tested, state or territory nomination (+5).
+- 491 Skilled Work Regional (Provisional) 5 years, points-tested, state or family nomination (+15). Leads to PR.
+- 191 Permanent Residence (Skilled Regional) PR after 3 years on a 491 or 494 with regional income.
+- 186 Employer Nomination Scheme Permanent, employer sponsored. Direct Entry, Temporary Residence Transition and Labour Agreement streams.
+- 494 Skilled Employer Sponsored Regional 5 years, regional employer sponsored. Leads to 191.
+- 858 National Innovation Permanent, for internationally recognised talent. Replaced Global Talent in December 2024.
+- Family and partner visas Partner (820/801, 309/100) and parent visas. Not points-tested.
+
+##### Skilled occupation lists
+
+- MLTSSL Medium and Long-term Strategic Skills List. Open to 189, 190 and 491.
+
+- STSOL Short-term Skilled Occupation List. 190 and 491, not 189.
+
+- ROL Regional Occupation List. 491 only.
+
+- CSOL Core Skills Occupation List, used for employer sponsored visas (482 Skills in Demand Core Skills stream and 186 Direct Entry) since 7 December 2024.
+
+- State nomination lists Each state and territory publishes its own 190 and 491 list every program year.
+
+#### Canada
+
+##### Apply and check your status
+
+- IRCC secure account: create your Express Entry profile and apply
+- Check your application status
+- Express Entry: how it works
+
+##### Official references
+
+- CRS criteria (official points grid)
+- 2026 changes to Express Entry (3 Nov 2026)
+- High-wage occupations list
+- Official CRS tool
+- Express Entry rounds of invitations
+- Language test equivalency charts (CLB)
+- Provincial Nominee Program
+- Check processing times
+- Find a licensed immigration consultant (CICC)
+
+##### Permanent residence pathways
+
+- Federal Skilled Worker (FSW) Express Entry. Skilled work abroad or in Canada, CLB 7, 67/100 selection grid.
+- Canadian Experience Class (CEC) Express Entry. 1 year of skilled Canadian work in the last 3 years.
+- Federal Skilled Trades (FST) Express Entry. Trades with a certificate of qualification or a job offer.
+- Provincial Nominee Program (PNP) Enhanced streams (+600 CRS) and base streams run by each province.
+- Quebec skilled worker selection Quebec selects its own skilled workers, then IRCC grants PR.
+- Atlantic Immigration Program Employer-driven PR for Nova Scotia, New Brunswick, PEI and Newfoundland and Labrador.
+- Rural and Francophone community pilots Community recommended PR for smaller communities.
+- Caregiver pathways, Start-up Visa and family sponsorship Program specific rules. Check current intake status on canada.ca.
+
+##### Occupation lists
+
+- NOC 2021 and TEER Find your 5 digit NOC code. Express Entry skilled work means TEER 0, 1, 2 or 3.
+
+- High-wage occupations NOC codes whose median wage is at least 1.3 times the average. Needed for the new job offer and high-wage bonus points.
+
+- Category-based selection lists Eligible NOC codes for each of the ten 2026 categories, published by IRCC.
+
+- Provincial in-demand lists Each province publishes the occupations its PNP streams target.
+
+FAQ
+
+### Questions people ask about PR points
+
+#### How many points do I need for Australian PR in 2026?
+The pass mark for subclass 189, 190 and 491 is 65 points. That is the minimum to lodge an Expression of Interest, not the score that gets invited. In the 15 October 2026 round, the first of the 2026-27 program year, Home Affairs invited 20,000 people for subclass 189 across 159 occupations. Trades such as carpenters and electricians were invited from 65 points, while many professional occupations needed 80 or more.
+
+#### Which Australian visa subclass should I choose: 189, 190 or 491?
+Choose 189 if your occupation is on the MLTSSL and your score is competitive, since it is permanent with no sponsor. Add 190 for 5 extra points if a state nominates your occupation, and you are happy to live there for 2 years. Choose 491 if you need the 15 nomination points or your occupation is only on the Regional Occupation List; it leads to PR through subclass 191 after 3 years.
+
+#### Has the Australian points test changed in 2026?
+Not yet in law. The Government announced a redesigned points test on 17 September 2026, after confirming the reform in the May 2026 Budget, but no new points table or start date has been published. The current table, which this calculator uses, still applies.
+
+#### What changed in Express Entry on 3 November 2026?
+IRCC added a Labour Market Integration factor to the CRS. It gives either Canadian work experience points (up to 80, or 70 with a spouse) plus a 20, 40 or 70 point bonus for 12 months in a high-wage occupation, or 50, 70 or 100 points for a job offer in a high-wage occupation, whichever is higher, up to 150. An LMIA is no longer needed for a qualifying job offer.
+
+#### What is a good CRS score in December 2026?
+It depends on the draw. Reported November 2026 cut-offs were 547 for a STEM round, 401 for a French-language round and 673 for a provincial nominee round. Canadian Experience Class rounds ran roughly 508 to 519 in 2026 before the 3 November changes. Check the official rounds page for the latest numbers.
+
+#### What are the 2026 Express Entry categories?
+French-language proficiency, health care and social services, STEM, trades and education continue. New for 2026: medical doctors, researchers and senior managers with Canadian work experience, transport occupations, and skilled military recruits with a Canadian Armed Forces job offer. Renewed categories now need at least one year of eligible experience.
+
+#### Where do I find the skilled occupation lists?
+For Australia, the MLTSSL, STSOL and ROL on the Home Affairs skilled occupation list page decide which points-tested subclasses you can use, and each state publishes its own nomination list. The Core Skills Occupation List applies to employer sponsored visas. For Canada, look up your NOC 2021 code and TEER level, then check the category and high-wage occupation lists on canada.ca.
+
+#### Is this calculator official?
+No. It follows the published Australian points table and the CRS criteria in force from 3 November 2026, but it is an estimate for planning. Confirm with the official calculators linked on this page, and get advice from a registered migration agent (Australia) or a licensed consultant (Canada) before you lodge.
+
+Moving for a job, not just a visa? A strong offer can shape your visa route. I help people sharpen their positioning, interviews and salary story for roles abroad.
+Schedule meeting Interview prep Salary growth calculator
 
 ---
 
@@ -9939,6 +10897,345 @@ PMM in a Box. Positioning, messaging, battlecards and a launch your sellers actu
 Also: GTM in a Box · AEO and SEO in a Box · Content in a Box · Partner Revenue in a Box . Teams in Bengaluru , India and Dubai .
 
 Schedule meeting See PMM in a Box
+
+---
+
+## PTE Academic, PTE Core and TEF Canada Preparation Guide 2026
+
+URL: https://syedcreates.com/pte-tef-preparation-guide
+Summary: PTE Academic, PTE Core or TEF Canada? The exact scores for each Australia and Canada PR points level, test formats, fees in India and a study plan.
+
+PTE Academic, PTE Core and TEF Canada Preparation Guide 2026
+
+Skip to content
+
+Home / PR points calculator / PTE and TEF guide
+
+Updated 2 Dec 2026 Home Affairs scores from 7 Aug 2025 IRCC CLB and NCLC tables
+
+## PTE Academic, PTE Core and TEF Canada preparation guide
+
+Which test you need, the exact score for each points level, what is in each section, what it costs in India and how to prepare. Every score table on this page comes from Home Affairs, IRCC, Pearson or the TEF test maker.
+
+Start here
+
+### Which test do you need?
+The PTE tests are not interchangeable. Book the one the visa office accepts, or your score will not count.
+
+Australia PR PTE Academic Home Affairs accepts PTE Academic for skilled visas. English earns up to 20 points.
+
+Canada PR in English PTE Core IRCC accepts PTE Core, IELTS General Training or CELPIP. Not PTE Academic.
+
+Canada PR in French TEF Canada Or TCF Canada. French adds up to 50 CRS points and opens French-language draws.
+
+#### The three tests at a glance
+
+Swipe the table sideways to compare all three tests.
+
+PTE Academic PTE Core TEF Canada
+Use it for Australia skilled visas (189, 190, 491), study Canada PR in English: Express Entry, PNP, citizenship Canada PR in French, French bonus points, citizenship
+Who runs it Pearson Pearson Le français des affaires, CCI Paris Île-de-France
+Format Computer at a test centre, 3 parts, 22 question types Computer at a test centre, 3 parts, 19 question types 4 sections on the same day, on computer at Alliance Française centres in India
+Length About 2 hours About 2 hours About 2 hours 55 minutes
+Scores 10 to 90 per skill 10 to 90 per skill, mapped to CLB 0 to 699 per section, mapped to NCLC 1 to 12
+Results Usually 2 days, at most 5 Usually about 48 hours, sent to IRCC A few weeks, ask your centre
+Valid for 2 years (Pearson). Home Affairs: taken within 3 years before your invitation 2 years 2 years
+Fee in India INR 18,900 incl. GST INR 18,900 incl. GST INR 26,000 incl. GST for all 4 sections
+
+Fees as published for India in 2026: the PTE price is the same at every Indian test centre, and Alliance Française centres list INR 26,000 for TEF Canada from 1 January 2026. Prices change, so check at checkout.
+
+For Australia
+
+### PTE Academic
+A computer-based test of about two hours in three parts, scored by AI with human checks on some answers. Since 7 August 2025 it has two extra speaking tasks and new Home Affairs score requirements.
+
+#### Scores you need for the points test
+
+Your lowest skill decides your level. These apply to tests taken on or after 7 August 2025.
+
+English level Listening Reading Speaking Writing Points test
+Competent 47 48 54 51 0 (minimum to apply)
+Proficient 58 59 76 69 +10
+Superior 69 70 88 85 +20
+
+##### Taken your test before 7 August 2025?
+The old requirement was the same score in every skill. Home Affairs accepts these results until 6 August 2028, depending on the visa, as long as the test is within 3 years before your invitation.
+English level Each skill (test taken on or before 6 Aug 2025)
+Competent 50
+Proficient 65
+Superior 79
+
+##### What the points mean
+
+- Competent English is the minimum to apply and earns 0 points.
+- Proficient adds 10 points. Superior adds 20, the biggest single jump most applicants can still make.
+- Speaking (88) and writing (85) are usually what stop people reaching Superior, so plan your practice around them.
+- Not sure where you stand? Check your score in the Australia PR points calculator .
+
+#### What is in the test
+
+Part 1: Speaking and Writing The longest part
+- Personal introduction (not scored)
+- Read Aloud
+- Repeat Sentence
+- Describe Image
+- Re-tell Lecture
+- Answer Short Question
+- Summarize Group Discussion (new)
+- Respond to a Situation (new)
+- Summarize Written Text
+- Write Essay
+
+Part 2: Reading 5 question types
+- Reading and Writing: Fill in the Blanks
+- Multiple Choice, Multiple Answers
+- Re-order Paragraphs
+- Reading: Fill in the Blanks
+- Multiple Choice, Single Answer
+
+Part 3: Listening 8 question types
+- Summarize Spoken Text
+- Multiple Choice, Multiple Answers
+- Fill in the Blanks
+- Highlight Correct Summary
+- Multiple Choice, Single Answer
+- Select Missing Word
+- Highlight Incorrect Words
+- Write from Dictation
+
+How to prepare for PTE Academic
+- Learn the format first. Many tasks score more than one skill, so Read Aloud and Repeat Sentence feed your speaking and reading or listening scores.
+- Speak at an even pace without long pauses. The scorer rewards fluency and pronunciation over perfect content.
+- For Summarize Group Discussion, note each speaker's main point and where they disagree, then cover all three in your two minutes.
+- For Respond to a Situation, answer the situation directly in a polite, natural tone. Do not read out a memorised template.
+- Write from Dictation and Repeat Sentence are high value. Practise them daily.
+- Take at least one Pearson Scored Practice Test before booking. It is marked by the same scoring engine as the real test.
+
+For Canada, in English
+
+### PTE Core
+A two-hour general English test that IRCC has accepted for economic immigration and citizenship since early 2024. The content is everyday and workplace English, not academic. Scores are sent to IRCC automatically.
+
+#### PTE Core scores and CLB levels
+
+IRCC converts each skill on its own. Your overall score is not used.
+
+CLB Reading Writing Listening Speaking
+10 88-90 90 89-90 89-90
+9 78-87 88-89 82-88 84-88
+8 69-77 79-87 71-81 76-83
+7 60-68 69-78 60-70 68-75
+6 51-59 60-68 50-59 59-67
+5 42-50 51-59 39-49 51-58
+4 33-41 41-50 28-38 42-50
+
+##### What the levels mean for Express Entry
+
+- CLB 7 in all four skills is the minimum for the Federal Skilled Worker Program.
+- CLB 9 is the level to aim for. It earns far more first-language points and unlocks the full skill transferability points with your degree or foreign work.
+- See exactly what each level is worth in the Canada CRS calculator .
+
+##### What is in the test
+Speaking and Writing 50 to 65 minutes, 7 types
+- Personal introduction
+- Read Aloud
+- Repeat Sentence
+- Respond to a Situation
+- Answer Short Question
+- Summarize Written Text
+- Write Email
+
+Reading 27 to 37 minutes, 5 types
+- Reading and Writing: Fill in the Blanks
+- Multiple Choice, Multiple Answers
+- Re-order Paragraphs
+- Reading: Fill in the Blanks
+- Multiple Choice, Single Answer
+
+Listening 22 to 37 minutes, 7 types
+- Summarize Spoken Text
+- Multiple Choice, Multiple Answers
+- Fill in the Blanks
+- Multiple Choice, Single Answer
+- Select Missing Word
+- Highlight Incorrect Words
+- Write from Dictation
+
+How to prepare for PTE Core
+- Writing needs 88 for CLB 9, the highest bar of the four. Practise Write Email with a clear purpose, a polite tone and every point in the prompt covered.
+- Respond to a Situation is everyday speaking: a landlord, a colleague, a shop. Keep it natural and on topic.
+- Use Pearson's official PTE Core practice, not PTE Academic material. The tasks and topics are different.
+- Book when your practice scores sit comfortably above your target CLB in every skill, not just on average.
+
+For Canada, in French
+
+### TEF Canada
+The French test IRCC accepts, run by Le français des affaires of the Paris Chamber of Commerce and Industry. For immigration you take all four sections on the same day. TCF Canada is the other accepted French test.
+
+#### The four sections
+
+Section What you do Length
+Compréhension écrite (reading) 40 multiple choice questions 60 minutes
+Compréhension orale (listening) 40 multiple choice questions 40 minutes
+Expression écrite (writing) A: continue a news article, at least 80 words (25 min). B: give and defend your opinion, at least 200 words (35 min) 60 minutes
+Expression orale (speaking) A: ask questions to get information (5 min). B: argue to convince someone (10 min) 15 minutes
+
+Multiple choice answers score 1 point when right and 0 when wrong or blank, so never leave a question empty. Citizenship applicants take only listening and speaking.
+
+#### TEF Canada scores and NCLC levels
+
+For tests taken after 10 December 2023. Each section is scored from 0 to 699.
+
+NCLC Reading (CE) Writing (EE) Listening (CO) Speaking (EO)
+10 546-699 558-699 546-699 556-699
+9 503-545 512-557 503-545 518-555
+8 462-502 472-511 462-502 494-517
+7 434-461 428-471 434-461 456-493
+6 393-433 379-427 393-433 422-455
+5 352-392 330-378 352-392 387-421
+4 306-351 268-329 306-351 328-386
+
+##### What French is worth in Express Entry
+
+- NCLC 7 or higher in all four abilities adds 50 bonus CRS points if your English is CLB 5 or higher, or 25 points otherwise.
+- French can be your first official language for the core language points, with English as your second.
+- French-language proficiency is one of the 2026 Express Entry categories, and those rounds have had some of the lowest cut-offs.
+- NCLC 7 is also the minimum for the Federal Skilled Worker Program if French is your first language.
+
+##### One thing to get right in your profile
+IRCC tells Express Entry candidates to enter the "Équivalence ancien score" (previous score equivalency) shown on the TEF Canada certificate for each ability, whatever date you took the test. Entering the new 0 to 699 scores in the wrong fields is a common mistake that can lead to a refusal for incorrect language scores.
+
+How to prepare for TEF Canada
+- Be honest about your level. Most people need around B2 in French to reach NCLC 7 in every section. If you are not at B1 yet, build general French first and leave test practice for the last 2 to 3 months.
+- Listening is fast and played once. Practise with French radio and TV news daily, not only with test material.
+- In writing section A, keep the journalistic style of the article you continue. In section B, use a clear plan: opinion, two arguments with examples, conclusion.
+- In speaking section A, prepare about ten questions on the ad before you start. In section B, keep persuading even when the examiner disagrees.
+- Take a full timed mock on a computer. In India the test is computer-based at Alliance Française centres, and stamina matters across nearly three hours.
+
+Study plan
+
+### A realistic week by week plan
+For PTE, if you already use English at work. For TEF, if you are already around B1 in French.
+
+PTE Academic or PTE Core: 4 weeks
+
+- Week 1. Take a scored practice test to get a baseline. Learn every question type and its timing.
+
+- Week 2. Speaking every day: Read Aloud, Repeat Sentence and the two situation or discussion tasks. Record yourself and listen back.
+
+- Week 3. Writing and listening: essay or email, summaries, Write from Dictation. Fix spelling and grammar habits.
+
+- Week 4. Two full timed mocks. Book the test when you clear your target in every skill.
+
+TEF Canada: 12 weeks
+
+- Weeks 1 to 3. Diagnostic mock. Learn the four sections. Daily listening to French news.
+
+- Weeks 4 to 7. Writing: one section A and one section B every week, corrected by a teacher. Build a bank of connectors and argument phrases.
+
+- Weeks 8 to 10. Speaking role plays for sections A and B, three times a week, with a partner or tutor.
+
+- Weeks 11 and 12. Full timed mocks on computer, then book the earliest session you can.
+
+Watch
+
+### Videos from the test makers
+Pearson's own explainers for the newer PTE tasks and PTE Core, and TEF Canada material from Le français des affaires. Videos load only when you press play.
+
+Pearson Summarize Group Discussion: everything you need to know Pearson explains the newer PTE Academic speaking task: a three-person discussion, then a two-minute summary.
+
+Pearson PTE Academic speaking: Respond to a Situation The second task added on 7 August 2025, with what the scorer listens for.
+
+Pearson All you need to know about PTE Core Pearson's webinar on the PTE Core format, question types and CLB scoring for Canada.
+
+Le français des affaires, CCI Paris Île-de-France TEF Canada presentation (English) The test maker walks through the four TEF Canada sections. The NCLC score tables changed in December 2023.
+
+Le français des affaires, CCI Paris Île-de-France Préparer l'épreuve de Compréhension écrite du TEF Official workshop on the TEF reading section, in French, with strategies for each part.
+
+PrepMyFrench TEF Canada: full speaking test simulation A complete Expression orale simulation, sections A and B, made with Le français des affaires.
+
+Sources
+
+### Official pages behind every table
+Rules and fees change. Check these before you book or lodge anything.
+
+- Home Affairs: English language requirements (competent, proficient, superior)
+- Home Affairs: points table for subclass 189, 190 and 491
+- Pearson: PTE Academic updates from 7 August 2025
+- Pearson: new Home Affairs score requirements for PTE Academic
+- Pearson: PTE Core test format
+- Pearson: PTE Core scores and CLB levels
+- IRCC: language test equivalency charts
+- IRCC: Express Entry language test results
+- IRCC: CRS criteria
+- Le français des affaires: TEF Canada presentation
+- Le français des affaires: understand your TEF Canada results
+
+FAQ
+
+### Questions about PTE and TEF
+
+#### Can I use PTE Academic for Canada PR?
+No. For Express Entry and other permanent residence programs IRCC accepts PTE Core, IELTS General Training and CELPIP General for English. PTE Academic is for study and for Australian visas.
+
+#### Can I use PTE Core for Australia?
+No. Home Affairs accepts PTE Academic, not PTE Core. Book the version that matches the country you are applying to.
+
+#### What PTE Academic score do I need for 20 points in Australia?
+Superior English, which needs at least 69 in listening, 70 in reading, 88 in speaking and 85 in writing for a test taken on or after 7 August 2025. Proficient English (10 points) needs 58, 59, 76 and 69.
+
+#### Is my PTE result from before 7 August 2025 still valid for Australia?
+It can be. Home Affairs accepts results from tests taken on or before 6 August 2025 under the old scores (50, 65 and 79 in each skill) until 6 August 2028, depending on the visa. For the points test, the test must also be within 3 years before your invitation.
+
+#### What PTE Core score is CLB 9?
+Reading 78, writing 88, listening 82 and speaking 84 or higher. IRCC converts each skill on its own, so one weak skill sets your level for that ability only.
+
+#### What TEF Canada score is NCLC 7?
+For tests taken after 10 December 2023: reading 434, writing 428, listening 434 and speaking 456 or higher. NCLC 7 in all four abilities also unlocks the French bonus in the CRS.
+
+#### How many CRS points does French add?
+NCLC 7 or higher in all four French abilities adds 50 points if your English is CLB 5 or higher in all four, or 25 points if it is CLB 4 or lower or you have no English test. French skills can also make you eligible for French-language category draws, which have had much lower cut-offs.
+
+#### How long does it take to prepare?
+For PTE, most people who already use English at work need 3 to 6 weeks of focused practice on the format. For TEF Canada, someone starting from zero French usually needs many months of study to reach NCLC 7, so start early and take a mock test before you book.
+
+Know your target score? Check what it is worth. See how many points each English or French level adds, and which visa or Express Entry stream fits you best.
+PR points calculator Canada CRS calculator
+
+Syed Hadi
+GTM, Growth, Strategy and RevOps.
+
+Email
+LinkedIn
+Medium
+Substack
+Blog
+Free call
+KubeArmor
+
+© 2026 Syed Hadi.
+
+Links
+
+About Case Studies Experience Recommendations Resume Schedule meeting Adventure Parents 30 Days Brand Privacy
+
+Growth in a box
+
+GTM + PMM in a box GTM in a box PMM in a box AEO/SEO Ranking in a box Content in a box Partner Revenue in a box GTM Engine B2B Playbook
+
+Tools
+
+Interview Prep Tool Directory Claude Skills for Marketers AI and Agents Sales and Outbound SEO and AI Visibility Design and Creative Website and Hosting
+
+Resources
+Downloads Insights Blog Writing CNAPP, CSPM and CWPP explained Runtime vs agentless CNAPP AI SPM buyer questions MCP agent threat model Salary Growth Calculator PTE and TEF Prep Guide
+
+Guides
+Product marketing consultant, India GTM consultant, Bengaluru Growth consultant, Dubai Fractional CMO for Dubai SaaS Fractional PMM in India Fractional PMM vs agency vs hire GTM consultants for security startups How to build a SaaS partner program Referral partners
+
+Rooms I have filled →
+
+Made with love from Bangalore, India
 
 ---
 
@@ -10327,6 +11624,14 @@ AccuKnox won the #1 Startup Award at the Security BSides Bangalore annual confer
 Back to back wins. The 2027 target is the hattrick.
 Security BSides Bangalore
 
+FAQ
+
+### Frequently asked questions
+
+Which analysts have recognised AccuKnox? Gartner, Frost and Sullivan, KuppingerCole, Omdia and GigaOm.
+What were the 12 live moments? Webinars, offline events and an analyst session in a single quarter, supported end to end by the marketing team, with paid social and email running as one program around them.
+Which events does the page cover? Rooms and stages across 2026, including two years running at BSides Bangalore.
+
 Work with me
 
 ### Want this built for your team?
@@ -10409,6 +11714,11 @@ Schedule meeting See Partner Revenue in a Box
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Service Partner Revenue in a Box | Partner Led Growth Program Open → Guide How to Build a SaaS Partner Program That Brings Pipeline Open → Policy Privacy Policy and Support Open →
 
 ---
 
@@ -10806,105 +12116,7 @@ Total you put in - by that age
 
 Growth earned -
 
-How it works
-
-### The Math Behind the Projection
-
-The calculator is the spreadsheet I have used since my first job, turned into a page. Six rules drive every number on the screen.
-
-01 Salary compounds by your increment Year one is your in hand salary times 12. Every year after that multiplies the previous year by one plus your increment.
-
-02 Needs and wants grow separately Rent grows at its own rate, EMIs stay flat, the rest follows inflation. Each line item compounds on its own, so lifestyle creep shows up in the numbers.
-
-03 What is left gets invested Income minus needs minus wants is your yearly surplus. If spends ever cross income the surplus is zero for that year, never negative.
-
-04 PPF share equals your age At 27, 27% of the surplus goes to PPF and 73% to equity. The split moves one point a year toward safety. Switch to a fixed split if you prefer.
-
-05 Every year's money compounds on its own Each year's PPF and equity contribution grows from that year to the age you check. Equity gains are taxed at the LTCG rate, PPF is tax free.
-
-06 Then we remove inflation The corpus is divided by inflation compounded over the same years, which gives the value in today's prices, the number worth planning around.
-
-Income(y) = Salary × 12 × (1 + increment)^y
-Surplus(y) = max(0, Income(y) − Needs(y) − Wants(y))
-PPF(y) = Surplus(y) × share(y) Equity(y) = Surplus(y) − PPF(y)
-Corpus(T) = Σ PPF(y)(1+r_ppf)^(T−y) + Σ [ Equity(y)(1+r_eq)^(T−y) − tax × gains ]
-Real(T) = Corpus(T) ÷ (1 + inflation)^T
-
-Read this first
-
-### What the Numbers Can and Cannot Tell You
-
-A 10% increment is not a law of nature. Indian salaried professionals saw average hikes between 9% and 10% through 2024 and 2025, but the number falls in a slow year and jumps when you switch jobs. Run the calculator at 6% and at 14% and plan for the lower line.
-
-Lifestyle creep is the silent variable. The calculator grows your wants at 5% a year. In real life a bigger salary tends to pull wants up with it. If the surplus percentage in the result keeps dropping as the years pass, that is the warning sign.
-
-PPF has a ceiling. The scheme caps deposits at 1.5 lakh a year per account. Once your PPF share crosses that, the extra belongs in debt funds, EPF voluntary contributions or NPS. The projection treats it as one debt bucket at 8%.
-
-Equity returns arrive in lumps. 15% is close to the long run Nifty total return, but no year delivers exactly 15%. The order of good and bad years matters less while you are still investing every month, which is the whole point of a SIP.
-
-Today's money is the honest number. Celebrate the nominal crore when it comes, but plan rent, school fees and retirement with the inflation adjusted line. For a full retirement plan, including how long the money must last, use the FIRE calculator . To see what real funds returned over 5 to 20 years, open the mutual fund returns tracker .
-
-Earning more is the biggest lever. Expenses have a floor, salary does not have a ceiling. If you work in product marketing, check the India PMM salary benchmarks for 2026 and the growth and PMM job board .
-
-Common questions
-
-### Salary Growth Calculator FAQ
-
-How does the salary growth calculator work? It takes your current monthly in hand salary and grows it every year by your expected increment. Each year it subtracts your needs and wants, which grow at their own rates, and invests what is left. The investable amount is split between PPF and equity, compounded to the age you pick and then discounted by inflation so you also see the value in today's money.
-Why is the PPF share equal to my age? It follows the common thumb rule that the share of debt in a portfolio should roughly match your age. At 27 you put 27% of your monthly surplus in PPF and 73% in equity. The share rises by one point every year, so the plan gets safer as you get older. You can switch to a fixed split in the assumptions.
-What returns and tax does the calculator assume? By default PPF compounds at 8% a year with no tax, equity at 15% a year with 10% long term capital gains tax applied on the gains when you sell, and inflation runs at 5%. Every number is editable and none of them is a promise. Try lower returns to stress test the plan.
-What does the value in today's money mean? A corpus of 2 crore in 2040 does not buy what 2 crore buys today. The calculator divides the projected corpus by inflation compounded over the same years, so you can compare the future number with prices you understand now.
-Does the calculator store my salary? No. Everything runs in your browser. Nothing leaves the page unless you choose to email yourself the PDF, in which case the report and your email address are sent through the mail service once and are not stored in a database.
-Is this financial advice? No. It is a planning tool built from a spreadsheet that I use myself. Returns can be lower, increments can stop and life happens. Use it to see the shape of your plan, then speak to a SEBI registered adviser before you commit money.
-
-This calculator is for education and planning only and is not investment, tax or legal advice. Returns are assumptions you control, not predictions. PPF rates are set by the Government of India each quarter and equity returns are not guaranteed. Speak with a SEBI registered investment adviser before acting on any projection. Built by Syed Hadi in Bengaluru.
-
-Guide
-
-### How Do You Project Salary Growth Over Time?
-
-Quick answer Multiply your salary by (1 + yearly increment) for every year ahead. A ₹60,000 monthly in hand salary growing 10% a year becomes about ₹1.56 lakh a month in 10 years. The calculator does this for 45 years, subtracts growing expenses and invests the surplus.
-
-#### How to use it
-
-- Enter in hand salary Monthly take home pay after tax and deductions.
-- Enter needs and wants Monthly spends, each with its own yearly growth rate.
-- Set your increment The average yearly hike you expect. Use a realistic long term number.
-- Read the 45 year table Salary, savings and corpus each year, in future and today's money, with a PDF.
-
-#### The formula
-Salary in year t = salary today × (1 + increment)^t
-Surplus = salary − needs − wants
-Value in today's money = future value ÷ (1 + inflation)^t
-
-#### Worked example
-₹60,000 a month with a 10% yearly hike: 60,000 × 1.1^10 ≈ ₹1,55,625 a month in year 10. If spends grow at 6%, the gap between income and spends widens every year and that gap is what builds the corpus.
-
-#### More questions people ask
-
-##### What is a good salary hike in India?
-Average yearly increments in India have run around 9 to 10% in recent surveys. A job change often brings a larger one time jump.
-
-##### How do I calculate my salary after an increment?
-New salary = current salary × (1 + hike percentage ÷ 100). A 12% hike on ₹50,000 gives ₹56,000.
-
-##### How much of my salary should I save?
-A common rule is to save at least 20% of take home pay and raise it with every hike. The calculator shows what each extra point saved does to your corpus.
-
-##### What does corpus in today's money mean?
-It removes inflation so a future number can be compared with prices today. ₹2 crore in 25 years buys much less than ₹2 crore today.
-
-Related tools PMM salary benchmarks FIRE calculator SIP returns
-
-Work with me
-
-### Growing a B2B SaaS company?
-Growth in a Box. Six fixed scope engagements for B2B SaaS and security teams. Pick the one that fixes your stall.
-Also: GTM in a Box · PMM in a Box · AEO and SEO in a Box · Content in a Box . Teams in Bengaluru , India and Dubai .
-
-Schedule meeting See Growth in a Box
-
-“Syed is a top flight professional. Combining immense native intellect, great inter-personal skills, a positive “can do” attitude and immense commitment, Syed delivers incredible results.” Nat Natraj · Cofounder and Chief Client Advocate, AccuKnox
+· Cofounder and Chief Client Advocate, AccuKnox
 
 “Syed has a very pleasant demeanor and is extremely diligent. He is a delight to work with and someone you want on your team.” Ron Victor · Entrepreneur, managed Syed at AccuKnox
 
@@ -10913,6 +12125,11 @@ Schedule meeting See Growth in a Box
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Calculator Australia PR Points and Canada CRS Calculator 2026 Open → Money and career Your Salary in 2046 and What to Do About It Now Open → Money and career Software Jobs for Students: Find Your Top 3 Roles Open → Calculator Free Calculators India: EMI, SIP, FIRE, BMI, Mileage Open →
 
 ---
 
@@ -10973,7 +12190,7 @@ The gap between path 1 and path 3 is not luck. It is a few deliberate moves, mad
 
 Notice what happens to the "crore" too. Path 3 crosses ₹1 crore on paper, but it buys what about ₹41 lakh buys today. That is the number to plan rent, school fees and retirement around.
 
-### What the calculator does
+### What does the calculator do?
 
 The salary growth calculator runs six rules.
 
@@ -11047,6 +12264,11 @@ Schedule meeting See Growth in a Box
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Calculator Free Calculators India: EMI, SIP, FIRE, BMI, Mileage Open → Calculator BMI Calculator India: Asian Cut Offs and Healthy Habits Plan Open → Calculator FIRE Calculator India: Retire Early Number and SIP Needed Open →
 
 ---
 
@@ -11383,6 +12605,11 @@ Refunds? If a skill does not work as described, email me within 14 days and I wi
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Stack GTM and Marketing Tools I Actually Use Open → Policy Privacy Policy and Support Open → Service GTM in a Box | 90 Day GTM Consultant for B2B SaaS Open →
 
 ---
 
@@ -11765,7 +12992,7 @@ Ten quick questions about what you enjoy. No sign up, nothing leaves your browse
 
 Questions students ask
 
-### Before you pick
+### What should you know before you pick a role?
 
 Which software job is best for freshers in India? There is no single best job. Backend, full stack and data analyst roles have the most fresher openings. Security, cloud and AI roles are growing fastest. Sales development and customer success roles hire graduates from any stream. Pick the role whose daily work you would enjoy, then build one portfolio project for it.
 Can I get a software job without a computer science degree? Yes. Product, design, data analyst, sales, marketing, customer success, technical writing and IT support roles all hire graduates from commerce, arts and other engineering branches. Even engineering roles care more about a public portfolio and a coding test than about the degree name.
@@ -11953,6 +13180,11 @@ Schedule meeting See Growth in a Box
 
 Featured and Trusted by
 
+Keep exploring
+
+### Related on syedcreates.com
+AI security How to Threat Model an MCP Based AI Agent Open → AI security 30 Day Shadow AI Discovery Sprint Plan Open → Hub Insights on AI Security, CNAPP and GTM Open →
+
 ---
 
 ## GTM Systems, Apps and AI Agents | Syed Hadi
@@ -12091,6 +13323,14 @@ Refreshed without a manual export, at Mach 2 speed.
 
 Brevo email WordPress content mix YouTube LinkedIn page LinkedIn paid ads Website sessions
 
+FAQ
+
+### Frequently asked questions
+
+What systems has the marketing team built? Five apps that sales, finance and engineering now run on every week, including vibe coded apps, Slack agents and self driving dashboards.
+What is Mission Control? Mission Control is the one hub that brings every GTM tool together in one place.
+How much time do the systems save? Quotes that took days now take minutes.
+
 Work with me
 
 ### Want this built for your team?
@@ -12111,10 +13351,73 @@ Featured and Trusted by
 
 ---
 
+## 30 Days of Search to Revenue: SEO, AEO and Funnel
+
+URL: https://syedcreates.com/thirtydays
+Summary: A free 30 day series for December 2026: 10 days of SEO, 10 days of AEO for AI search, and 10 days turning traffic into leads, pipeline and revenue.
+
+Where we are
+
+### The series starts on 1 December
+Subscribe now and Day 1 lands in your inbox on the first morning of December.
+
+Read Day 1 0 of 30 tasks you have ticked off on this device
+
+- Dec 1 to 10: SEO
+- Dec 11 to 20: AEO
+- Dec 21 to 30: Revenue
+
+Dec 1 to 10
+
+### SEO: get found
+Search intent, keyword research, clusters, technical fixes, on page, links and measurement.
+
+Dec 1 SEO Starts With One Question: Who Is Searching, and Why? Before keywords, tools or tactics, B2B SEO starts with search intent: who your buyer is, what they type, and what they need to see. Day 1 · SEO Dec 2 Keyword Research When the Tools Say Zero: Mining Your Buyer's Own Words How B2B startups build a keyword list from sales calls, support tickets and communities when keyword tools show no volume. Day 2 · SEO Dec 3 Topic Clusters: How One Pillar Page and Eight Spokes Build Topical Authority How to organise content into topic clusters so Google and AI engines see your site as the authority on a subject. Day 3 · SEO Dec 4 The One Afternoon Technical SEO Checklist for Startup Websites A practical technical SEO checklist: crawling, indexing, sitemaps, canonicals, speed and mobile, in the order that matters. Day 4 · SEO Dec 5 The Anatomy of a Page That Ranks: On Page SEO From Title to Footer Title tags, meta descriptions, H1s, headings, URLs, images and copy: a top to bottom on page SEO guide with examples. Day 5 · SEO Dec 6 Internal Linking: The Free Ranking Lever Most Sites Ignore How to use internal links to spread authority, get new pages indexed faster and guide readers toward conversion. Day 6 · SEO Dec 7 Content That Ranks in 2026: Briefs, Depth, Original Insight and E-E-A-T Why generic content stopped ranking, what Google's E-E-A-T means in practice, and a content brief template that produces pages worth citing. Day 7 · SEO Dec 8 Programmatic SEO Without the Spam: Comparison, Integration and Use Case Pages at Scale How B2B startups use templates and real data to publish dozens of useful pages, and how to avoid thin content penalties. Day 8 · SEO Dec 9 Backlinks for Small Teams: Digital PR That Works Without an Agency Practical link building for B2B startups: linkable assets, data stories, partner links, podcasts and the tactics to avoid. Day 9 · SEO Dec 10 Measuring SEO Before Revenue Shows Up: The Dashboard and Leading Indicators How to track SEO progress with Search Console and analytics, which leading indicators matter, and what good looks like at 30, 90 and 180 days. Day 10 · SEO
+
+Dec 11 to 20
+
+### AEO: get quoted by AI
+How ChatGPT, Perplexity, Gemini and Google AI answers choose sources, and how to become one.
+
+Dec 11 What Is AEO? Answer Engine Optimisation and Why It Runs on SEO Answer engine optimisation explained: how ChatGPT, Perplexity, Gemini and Google AI answers change search, and why SEO is still the base. Day 11 · AEO Dec 12 How Answer Engines Choose Which Sources to Quote A plain English look at retrieval, passage selection and citations in AI search, and what it means for the pages you publish. Day 12 · AEO Dec 13 Answer First Writing: The 40 to 60 Word Block That Gets You Quoted How to structure pages so answer engines can lift clean, accurate answers: question headings, answer blocks, definitions, lists and tables. Day 13 · AEO Dec 14 Structured Data for AI Search: The Schema Markup That Matters The schema.org types that help search and answer engines understand B2B sites: Organization, Person, Article, Product, FAQ and Breadcrumb. Day 14 · AEO Dec 15 Entity SEO: Make Your Brand a Known Thing to Google and AI How to help search and answer engines recognise your brand as a clear entity with consistent descriptions, profiles and relationships. Day 15 · AEO Dec 16 llms.txt, robots.txt and AI Crawlers: Let the Right Bots In How to manage AI crawlers like GPTBot, OAI-SearchBot, PerplexityBot and ClaudeBot, what llms.txt is, and a sensible default for B2B sites. Day 16 · AEO Dec 17 Get Cited Where AI Looks: Reviews, Communities, Lists and Expert Mentions Answer engines trust what many credible sources agree on. How B2B brands earn mentions on review sites, communities, listicles and publications. Day 17 · AEO Dec 18 Comparison Pages That AI Quotes: Fair, Specific and Built for Decisions How to write "X vs Y" and alternatives pages that rank, get cited by answer engines, and earn buyer trust by being honest. Day 18 · AEO Dec 19 How to Track AI Visibility: Share of Answer, Citations and AI Referral Traffic A practical system for measuring AEO: a prompt panel, share of answer, citation tracking, answer accuracy and AI referral traffic in analytics. Day 19 · AEO Dec 20 The 25 Point AEO Audit: Is Your Site Ready to Be Quoted? A complete answer engine optimisation audit covering access, content structure, entity clarity, schema, corroboration and measurement. Day 20 · AEO
+
+Dec 21 to 30
+
+### Funnel: leads to revenue
+CTAs, lead magnets, landing pages, scoring, nurture, sales enablement, attribution and revenue math.
+
+Dec 21 Traffic Is Vanity, Pipeline Is Sanity: Mapping Content to the Funnel How to connect SEO and AEO content to funnel stages so every page has a job in moving buyers from first visit to revenue. Day 21 · Revenue Dec 22 Calls to Action That Match Intent: Stop Asking Readers to Book a Demo Too Early How to design CTAs for awareness, consideration and decision pages, with examples, placement rules and the micro conversions that build pipeline. Day 22 · Revenue Dec 23 Lead Magnets That Actually Convert: Tools, Templates and Benchmarks Over Ebooks Which B2B lead magnets work in 2026, how to build them quickly, and how to gate (or not gate) them without hurting SEO and AEO. Day 23 · Revenue Dec 24 The Anatomy of a B2B Landing Page That Converts Section by section: headline, proof, problem, solution, objections, CTA and form, plus the mistakes that quietly kill conversion. Day 24 · Revenue Dec 25 Lead Scoring That Sales Trusts: Fit, Intent and the End of Vanity MQLs A simple lead scoring model built on company fit and buying intent, how to set thresholds, and how to agree definitions with sales. Day 25 · Revenue Dec 26 Nurture That Converts: Turning Content Subscribers Into Sales Conversations How to build a five email nurture sequence for B2B content subscribers and lead magnet downloads, with examples and timing. Day 26 · Revenue Dec 27 Content Inside the Deal: Sales Enablement From Your SEO and AEO Library How to reuse your content to shorten sales cycles: follow up kits, champion packs, objection answers and buyer committee content. Day 27 · Revenue Dec 28 Attribution That Tells the Truth: Self Reported Attribution, UTMs and Pipeline Influence How to measure the revenue impact of SEO and AEO when buyers research in AI tools, using self reported attribution and clean UTM tracking. Day 28 · Revenue Dec 29 The Revenue Math of Organic: CAC, Payback and the Business Case for Search How to calculate organic customer acquisition cost, payback and pipeline targets, and build a business case leadership will fund. Day 29 · Revenue Dec 30 30 Days Later: The Complete Recap and Your 90 Day Plan for January A one page recap of the SEO, AEO and funnel series, plus a practical 90 day plan to turn it into pipeline in the new year. Day 30 · Revenue
+
+Why this order
+
+### Why does the series go SEO, then AEO, then revenue?
+
+Answer engines like ChatGPT, Perplexity and Google's AI answers mostly retrieve pages that are already crawlable, indexed and relevant. So SEO comes first: it is the ground AI visibility stands on. AEO then makes your pages easy to quote and your brand easy to trust. And none of it matters unless visibility turns into pipeline, which is why the last ten days are about conversion and revenue.
+
+If you would rather have this built than build it yourself, that is what AEO and SEO Ranking in a Box does, or schedule a meeting and we will look at your setup.
+
+FAQ
+
+### Questions about the series
+
+#### What is the 30 Days of Search to Revenue series?
+It is a free series of 30 practical posts published one a day through December 2026. Days 1 to 10 cover SEO, days 11 to 20 cover answer engine optimisation for AI search, and days 21 to 30 cover turning visibility into leads, pipeline and revenue. Every post ends with a task you can finish in under an hour.
+
+#### Who is this series for?
+Founders, marketers and growth leads at B2B companies, especially startups and SaaS or security vendors, who want search and AI visibility that produces pipeline rather than vanity traffic.
+
+#### Do I need to read the days in order?
+It helps, because each block builds on the one before: AEO depends on the SEO foundation, and the funnel block assumes you are getting found. Each post also stands alone, so you can jump to the day you need.
+
+#### How do I get each day by email?
+Subscribe free on Substack at syedhadi.substack.com. Each post lands in your inbox on its December date, and all 30 posts are collected on this page.
+
+---
+
 ## GTM and Marketing Tools I Actually Use | Syed Hadi
 
 URL: https://syedcreates.com/tools
-Summary: 30 tools behind a B2B security startup's GTM: Claude, Apollo, Factors.ai, Sales Navigator, Lovable, Brevo, LLMLabs, Figma and more, with how each is used.
+Summary: 30 tools behind the GTM of a B2B security startup: Claude, Apollo, Factors.ai, Sales Navigator, Lovable, Brevo, LLMLabs, Figma and more, with how each is used.
 
 All categories AI and Agents Sales and Outbound Email and Messaging SEO and AI Visibility Paid Media and PR Design and Creative Content and Video Website and Hosting Learning and Enablement
 
@@ -12245,6 +13548,14 @@ Send it over. If it survives a month of real GTM work, it goes on this page.
 
 Send me a tool
 
+FAQ
+
+### Frequently asked questions
+
+How many tools does the page cover? Thirty tools behind a B2B security startup's GTM.
+Which tools are included? Claude, Apollo, Factors.ai, Sales Navigator, Lovable, Brevo, LLMLabs, Figma and more.
+Does it explain how each tool is used? Yes. Each entry says how the tool is used in the GTM stack.
+
 Work with me
 
 ### Want this built for your team?
@@ -12262,6 +13573,11 @@ Schedule meeting See GTM in a Box
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Claude skills Claude Skills for Marketers | GTM, SEO and Content Pack Open → Hub Work: Product Marketing, Partnerships, GTM and AI Systems Open → Brand kit Brand Kit: Syed Hadi Logo, Fonts, Colours and Headshot Open →
 
 ---
 
@@ -12284,6 +13600,14 @@ Keep going
 
 Case studies Numbers behind each area, with what was tried and what moved. About Syed Five years from project management to leading product marketing and partnerships. Work with me Fractional, advisory or a fixed scope box.
 
+FAQ
+
+### Frequently asked questions
+
+What areas of work are covered? Product marketing, channel partnerships, GTM strategy, demand and pipeline, community and events, and AI systems for GTM.
+Where do the partner programs run? India, MENA, APAC, Japan, Europe, Africa and the US.
+How is the work measured? Pipeline is the only scoreboard, and every area links to the proof: case studies, playbooks and the rooms filled.
+
 Work with me
 
 ### Want this built for your team?
@@ -12301,6 +13625,11 @@ Schedule meeting See GTM in a Box
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Hub Portfolio: Case Studies, GTM Engine, Events and Writing Open → Stack GTM and Marketing Tools I Actually Use Open → Program Referral Partner Program Open →
 
 ---
 
@@ -12355,6 +13684,14 @@ The path from project manager in 2021 to leading seven marketers and a $100K ann
 
 Read the posts on LinkedIn
 
+FAQ
+
+### Frequently asked questions
+
+What has Syed written? Ten long form articles in under a hundred days, published on LinkedIn, on CNAPP, shadow AI, prompt firewalls, AI SOC, CERT-In reporting and non human identity.
+Has Syed been featured elsewhere? Yes. The page includes a profile by Humans of Marketing.
+Where can I read more? The blog collects every Medium post, and the insights page collects the buyer guides and playbooks.
+
 Work with me
 
 ### Want this built for your team?
@@ -12372,3 +13709,8 @@ Schedule meeting See Content in a Box
 1 /3 All recommendations →
 
 Featured and Trusted by
+
+Keep exploring
+
+### Related on syedcreates.com
+Hub Insights on AI Security, CNAPP and GTM Open → Off duty Adventure: Skydiving, Road Trips and Travel by Syed Hadi Open → Pipeline Notes 5 Years of Startup Life: 60 Months, 4 Roles, 1 Journey Open →

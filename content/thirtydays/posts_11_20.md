@@ -2,6 +2,7 @@
 slug: dec-11-what-is-aeo
 title: What Is AEO? Answer Engine Optimisation and Why It Runs on SEO
 desc: Day 11 of 30. Answer engine optimisation explained: how ChatGPT, Perplexity, Gemini and Google AI answers change search, and why SEO is still the base.
+lede: Answer engine optimisation explained: how ChatGPT, Perplexity, Gemini and Google AI answers change search, and why SEO is still the base. Today's task is to ask each of those engines five questions your buyers would ask and see what each one says.
 ---
 For ten days we built a search foundation. Today the second block begins: AEO, answer engine optimisation.
 
@@ -69,6 +70,7 @@ No. Answer engines rely on retrieving content, often through search indexes, so 
 slug: dec-12-how-answer-engines-choose-sources
 title: How Answer Engines Choose Which Sources to Quote
 desc: Day 12 of 30. A plain English look at retrieval, passage selection and citations in AI search, and what it means for the pages you publish.
+lede: A plain English look at retrieval, passage selection and citations in AI search, and what it means for the pages you publish. Today's task is to open each source cited in yesterday's answers and note why it was likely chosen: a definition, a table, a statistic or a clear comparison.
 ---
 To be quoted by an answer engine, it helps to understand roughly how it decides. The exact systems differ and change often, but the broad pattern is consistent enough to act on.
 
@@ -128,6 +130,7 @@ Not always, but it helps significantly. Many answer engines retrieve from search
 slug: dec-13-answer-first-content
 title: Answer First Writing: The 40 to 60 Word Block That Gets You Quoted
 desc: Day 13 of 30. How to structure pages so answer engines can lift clean, accurate answers: question headings, answer blocks, definitions, lists and tables.
+lede: How to structure pages so answer engines can lift clean, accurate answers: question headings, answer blocks, definitions, lists and tables. The core habit is a 40 to 60 word answer block at the top, and today's task is to apply it to your three most important pages.
 ---
 Answer engines love content that gets to the point. Good news: so do humans. Today is about one habit that changes how every page you write performs: **answer first.**
 
@@ -200,6 +203,7 @@ Roughly 40 to 60 words works well for definitions and direct questions: long eno
 slug: dec-14-structured-data-for-ai-search
 title: Structured Data for AI Search: The Schema Markup That Matters
 desc: Day 14 of 30. The schema.org types that help search and answer engines understand B2B sites: Organization, Person, Article, Product, FAQ and Breadcrumb.
+lede: The schema.org types that help search and answer engines understand B2B sites: Organization, Person, Article, Product, FAQ and Breadcrumb. Today's task is to validate your homepage, add Organization markup with sameAs links if it is missing, and add Article and BreadcrumbList markup to your blog template.
 ---
 Your page is written for humans. Structured data is a translation of the key facts for machines. It removes guesswork about who wrote something, what a product is, and how pages relate.
 
@@ -272,6 +276,7 @@ Start with Organization and WebSite on the homepage, Article and BreadcrumbList 
 slug: dec-15-entity-seo-brand-clarity
 title: Entity SEO: Make Your Brand a Known Thing to Google and AI
 desc: Day 15 of 30. How to help search and answer engines recognise your brand as a clear entity with consistent descriptions, profiles and relationships.
+lede: How to help search and answer engines recognise your brand as a clear entity with consistent descriptions, profiles and relationships. Today's task is to write a one sentence and a three sentence canonical description, audit your top ten profiles for inconsistencies and add or update your sameAs links.
 ---
 When someone asks an AI tool "what is [your company]?", the answer depends on what the engine believes your company is. That belief comes from everything it has seen about you. Entity SEO is the work of making that picture clear, consistent and correct.
 
@@ -345,6 +350,7 @@ Find where the wrong information comes from, usually outdated profiles, old pres
 slug: dec-16-llms-txt-robots-ai-crawlers
 title: llms.txt, robots.txt and AI Crawlers: Let the Right Bots In
 desc: Day 16 of 30. How to manage AI crawlers like GPTBot, OAI-SearchBot, PerplexityBot and ClaudeBot, what llms.txt is, and a sensible default for B2B sites.
+lede: How to manage AI crawlers like GPTBot, OAI-SearchBot, PerplexityBot and ClaudeBot, what llms.txt is, and a sensible default for B2B sites. Today's task is to read your robots.txt, check your CDN or firewall bot settings and search your logs for AI crawler visits from the past month.
 ---
 You cannot be quoted by an engine that cannot read you. Many sites are blocking AI crawlers without realising it, sometimes through a default setting in their CDN or security tool. Today we fix access.
 
@@ -413,6 +419,7 @@ There is no confirmed evidence that llms.txt directly improves rankings or citat
 slug: dec-17-earning-third-party-citations
 title: Get Cited Where AI Looks: Reviews, Communities, Lists and Expert Mentions
 desc: Day 17 of 30. Answer engines trust what many credible sources agree on. How B2B brands earn mentions on review sites, communities, listicles and publications.
+lede: Answer engines trust what many credible sources agree on. This is how B2B brands earn mentions on review sites, communities, listicles and publications. Today's task is to search for the best tools in your category and for competitor alternatives, list the top 15 results, mark where you are missing and pitch three of them.
 ---
 Your own website is only one voice. When answer engines decide what to say about your category, they also lean on what others say: review sites, community discussions, industry lists, analyst notes and articles. If you are absent from those places, you are often absent from the answer.
 
@@ -469,6 +476,7 @@ Yes. Review platforms are widely used as sources when engines answer "best tool"
 slug: dec-18-comparison-pages-ai-quotes
 title: Comparison Pages That AI Quotes: Fair, Specific and Built for Decisions
 desc: Day 18 of 30. How to write "X vs Y" and alternatives pages that rank, get cited by answer engines, and earn buyer trust by being honest.
+lede: How to write X vs Y and alternatives pages that rank, get cited by answer engines, and earn buyer trust by being honest. Today's task is to draft one comparison page for your most common competitor using the eight part structure, run the honesty test and have sales check every claim.
 ---
 "X vs Y" and "X alternatives" are among the highest intent queries in B2B. They are also exactly the questions buyers now ask AI tools. On Day 8 we talked about scaling these pages. Today is about making each one worth quoting.
 
@@ -521,6 +529,7 @@ Yes, when it helps buyers decide. Buyers already search for comparisons. A fair,
 slug: dec-19-tracking-ai-visibility
 title: How to Track AI Visibility: Share of Answer, Citations and AI Referral Traffic
 desc: Day 19 of 30. A practical system for measuring AEO: a prompt panel, share of answer, citation tracking, answer accuracy and AI referral traffic in analytics.
+lede: A practical system for measuring AEO: a prompt panel, share of answer, citation tracking, answer accuracy and AI referral traffic in analytics. Today's task is to write a 20 prompt panel for your category, run it across three engines and calculate your share of answer against two competitors.
 ---
 AEO without measurement is guesswork. The tools are still young, but you can build a useful tracking system today with a spreadsheet and an hour a month.
 
@@ -587,6 +596,7 @@ Share of answer is the percentage of relevant prompts in which an AI engine ment
 slug: dec-20-aeo-audit-25-checks
 title: The 25 Point AEO Audit: Is Your Site Ready to Be Quoted?
 desc: Day 20 of 30. A complete answer engine optimisation audit covering access, content structure, entity clarity, schema, corroboration and measurement.
+lede: A complete answer engine optimisation audit covering access, content structure, entity clarity, schema, corroboration and measurement. Today's task is to run all 25 checks, score each one as done, partial or missing, and put the missing items into a 30 day plan.
 ---
 Ten days of AEO, one checklist. Run this on your site today. Score each item as done, partial or missing, then fix the missing ones in order.
 

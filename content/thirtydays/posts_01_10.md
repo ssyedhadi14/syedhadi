@@ -2,6 +2,7 @@
 slug: dec-01-seo-starts-with-search-intent
 title: SEO Starts With One Question: Who Is Searching, and Why?
 desc: Day 1 of 30. Before keywords, tools or tactics, B2B SEO starts with search intent: who your buyer is, what they type, and what they need to see.
+lede: Before keywords, tools or tactics, B2B SEO starts with search intent: who your buyer is, what they type, and what they need to see. Today's task is a one page search persona for your best customer, with the triggers, the exact words and the intent behind each phrase.
 ---
 Welcome to 30 days of search and revenue. For the next month I will publish one post a day, every day of December. The plan is simple:
 
@@ -72,6 +73,7 @@ Usually not. High volume terms are competitive and often early stage. Startups g
 slug: dec-02-keyword-research-zero-volume
 title: Keyword Research When the Tools Say Zero: Mining Your Buyer's Own Words
 desc: Day 2 of 30. How B2B startups build a keyword list from sales calls, support tickets and communities when keyword tools show no volume.
+lede: How B2B startups build a keyword list from sales calls, support tickets and communities when keyword tools show no volume. Today's task is to pull five recent sales call notes and five support tickets, copy every problem phrase in the customer's words and add 20 more from Google autocomplete.
 ---
 Yesterday you wrote a search persona. Today we turn it into a keyword list.
 
@@ -134,6 +136,7 @@ Any mainstream tool works for variations and rough difficulty. The tool matters 
 slug: dec-03-topic-clusters-pillar-pages
 title: Topic Clusters: How One Pillar Page and Eight Spokes Build Topical Authority
 desc: Day 3 of 30. How to organise content into topic clusters so Google and AI engines see your site as the authority on a subject.
+lede: How to organise content into topic clusters so Google and AI engines see your site as the authority on a subject. Today's task is to choose one topic, write the pillar outline, list 6 to 12 spokes and map every keyword group from Day 2 to one of those pages.
 ---
 You now have 15 to 25 keyword groups. If you publish them as random blog posts, Google sees a scattered site. If you organise them into clusters, Google sees an expert.
 
@@ -196,6 +199,7 @@ Most effective clusters have one pillar and six to twelve spokes. Fewer than fiv
 slug: dec-04-technical-seo-checklist
 title: The One Afternoon Technical SEO Checklist for Startup Websites
 desc: Day 4 of 30. A practical technical SEO checklist: crawling, indexing, sitemaps, canonicals, speed and mobile, in the order that matters.
+lede: A practical technical SEO checklist: crawling, indexing, sitemaps, canonicals, speed and mobile, in the order that matters. Today's task is to run the first four checks, which take about an hour and catch the problems that stop ranking entirely, then schedule the speed and mobile fixes.
 ---
 Great content on a broken site does not rank. Technical SEO sounds intimidating, but for most startup websites the essentials fit into one afternoon. Here is the checklist I run first on every site, in order of impact.
 
@@ -260,6 +264,7 @@ Yes, as part of Google's page experience signals, though relevance still matters
 slug: dec-05-on-page-seo-anatomy
 title: The Anatomy of a Page That Ranks: On Page SEO From Title to Footer
 desc: Day 5 of 30. Title tags, meta descriptions, H1s, headings, URLs, images and copy: a top to bottom on page SEO guide with examples.
+lede: Title tags, meta descriptions, H1s, headings, URLs, images and copy: a top to bottom on page SEO guide with examples. Today's task is to audit your three most important existing pages against that list, from the title and meta description to the first 100 words, images and internal links.
 ---
 Technical SEO lets Google in the door. On page SEO tells it what the room is about. Let us walk through a page from top to bottom.
 
@@ -332,6 +337,7 @@ No. Use the main phrase in the title, H1 and early copy, then write naturally. C
 slug: dec-06-internal-linking-strategy
 title: Internal Linking: The Free Ranking Lever Most Sites Ignore
 desc: Day 6 of 30. How to use internal links to spread authority, get new pages indexed faster and guide readers toward conversion.
+lede: How to use internal links to spread authority, get new pages indexed faster and guide readers toward conversion. Today's task is to find every page with fewer than two internal links pointing at it and add two contextual links to each from related, stronger pages.
 ---
 Backlinks get all the attention, but you cannot control who links to you. You fully control how your own pages link to each other. Internal links are free, instant, and on most sites badly neglected.
 
@@ -386,6 +392,7 @@ Yes. They help search engines discover and understand pages, distribute authorit
 slug: dec-07-content-that-ranks-eeat
 title: Content That Ranks in 2026: Briefs, Depth, Original Insight and E-E-A-T
 desc: Day 7 of 30. Why generic content stopped ranking, what Google's E-E-A-T means in practice, and a content brief template that produces pages worth citing.
+lede: Why generic content stopped ranking, what Google's E-E-A-T means in practice, and a content brief template that produces pages worth citing. Today's task is to write a full brief for the pillar page you outlined on Day 3, then write the pillar itself.
 ---
 Search results are flooded with content that says the same thing in slightly different words. AI made producing that content nearly free, so it is no longer worth much. What still ranks, and what AI engines prefer to quote, is content with something only you could have written.
 
@@ -451,6 +458,7 @@ Google's position is that it rewards helpful content regardless of how it is pro
 slug: dec-08-programmatic-seo-without-spam
 title: Programmatic SEO Without the Spam: Comparison, Integration and Use Case Pages at Scale
 desc: Day 8 of 30. How B2B startups use templates and real data to publish dozens of useful pages, and how to avoid thin content penalties.
+lede: How B2B startups use templates and real data to publish dozens of useful pages, and how to avoid thin content penalties. Today's task is to list your top five competitors and top ten integrations, build the dataset for one page type and write the first three pages by hand.
 ---
 Programmatic SEO means creating many pages from one template plus a dataset. Done well, it captures hundreds of specific, high intent searches. Done badly, it creates thousands of thin pages that drag your whole site down.
 
@@ -513,6 +521,7 @@ It is risky when pages are thin, duplicated or created for searches nobody makes
 slug: dec-09-backlinks-digital-pr-small-teams
 title: Backlinks for Small Teams: Digital PR That Works Without an Agency
 desc: Day 9 of 30. Practical link building for B2B startups: linkable assets, data stories, partner links, podcasts and the tactics to avoid.
+lede: Practical link building for B2B startups: linkable assets, data stories, partner links, podcasts and the tactics to avoid. Today's task is to list every partner, integration, customer and community you belong to, find pages that could mention you and send five polite requests.
 ---
 Links from other websites are still a strong signal that your site is worth trusting. They are also the hardest part of SEO for small teams. The good news: you do not need hundreds. A handful of relevant, credible links can move a young site meaningfully.
 
@@ -571,6 +580,7 @@ Yes. They remain one of the clearest signals of trust and authority. Quality and
 slug: dec-10-measuring-seo-leading-indicators
 title: Measuring SEO Before Revenue Shows Up: The Dashboard and Leading Indicators
 desc: Day 10 of 30. How to track SEO progress with Search Console and analytics, which leading indicators matter, and what good looks like at 30, 90 and 180 days.
+lede: How to track SEO progress with Search Console and analytics, which leading indicators matter, and what good looks like at 30, 90 and 180 days. Today's task is to set up the dashboard with the ten numbers, group your pages by cluster and intent, and record today's baseline.
 ---
 SEO takes time. That is exactly why measurement matters: without leading indicators, teams give up just before the results arrive. Today closes the SEO block with a simple dashboard you can build in an hour.
 
