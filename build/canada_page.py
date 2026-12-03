@@ -20,7 +20,7 @@ SITE = os.path.join(ROOT, "site")
 URL = "https://syedcreates.com/canada"
 DATE = "2026-12-03"
 DATE_H = "3 Dec 2026"
-V = "20261203a"
+V = "20261203b"
 TITLE = "Canada Map for IT Careers: Jobs, Pros and Cons"
 DESC = ("Animated map of Canada with every province, territory and tech city. See what makes "
         "Canada unique, IT careers and pay, and the pros and cons in 2026.")
@@ -199,6 +199,19 @@ NO_WAGE = ["Business systems specialists (21221)", "Database analysts and data a
            "Computer network and web technicians (22220)", "User support technicians (22221)",
            "Information systems testing technicians (22222)"]
 
+ROLES = [  # title, NOC mapping, what it does, hourly (None = none published), note on where/how
+    ("Product marketing (PMM)", "NOC 10022 marketing managers", 55.29,
+     "Owns positioning, messaging, launches and sales enablement for a software product, sitting between product, sales and customers. Job Bank has no separate PMM code, so I map it to marketing managers."),
+    ("Channel partnerships", "NOC 41402 and 60010 (my mapping)", 45.13,
+     "Recruits and grows resellers, distributors, MSPs and integrators who sell the product, and runs partner programs, margins and enablement. There is no dedicated NOC code, so the nearest groups are business development (41402) and sales management (60010)."),
+    ("Alliances and technology partnerships", "NOC 41402 and 10022 (my mapping)", 45.13,
+     "Builds joint go-to-market with cloud marketplaces, platform vendors and integrators, such as co-sell motions, integrations and co-marketing. Also no dedicated NOC, so I use business development as the closest wage proxy."),
+    ("Go-to-market (GTM) and revenue operations", "NOC 10022 and 60010 (my mapping)", 60.10,
+     "Joins pricing, segmentation, launch plans, pipeline analytics and sales process across teams. Senior GTM leads usually sit in sales or marketing management, so the sales-manager median is the closest proxy and is likely to overstate junior roles."),
+    ("Tech sales (account executives, technical sales)", "NOC 62100 technical sales", 37.07,
+     "Sells software, cloud and telecom products to businesses. Job Bank's median is for base wages of technical sales specialists, so commission and bonuses can lift real earnings above it. Sales managers (NOC 60010) have a higher median of CA$60.10."),
+]
+
 HUBS = [
     (3, "Toronto", "Ontario", "Added 75,000 tech jobs from 2022 to 2025, the most in North America, and ranks 5th for AI employment."),
     (9, "Vancouver", "British Columbia", "Second-highest concentration of tech talent in North America after the SF Bay Area."),
@@ -238,6 +251,8 @@ FAQ = [
      "CompTIA counts 1,512,901 net tech workers in 2025 and projects about 1.54 million in 2026, or 7.1% of the national workforce. Employers posted 297,702 active tech jobs in 2025. The ICTC uses a broader definition and counts about 2.7 million digital workers as of June 2026."),
     ("How much do IT professionals earn in Canada?",
      "Job Bank medians per hour are CA$66.67 for computer and information systems managers, CA$56.49 for software engineers and CA$48.08 for software developers. Cybersecurity specialists earn CA$49.52 and data scientists CA$46.15. At 1,950 hours a year, a software developer median is about CA$94,000."),
+    ("What tech business jobs exist in Canada besides engineering?",
+     "Tech companies also hire for product marketing, channel partnerships, alliances, go-to-market and sales. Job Bank medians per hour are CA$55.29 for marketing managers, CA$45.13 for business development, CA$37.07 for technical sales and CA$60.10 for corporate sales managers. Hiring clusters in Toronto, Vancouver, Waterloo Region, Montreal and Ottawa."),
     ("Which province pays software developers the most?",
      "British Columbia has the highest Job Bank median for software developers at CA$52.40 an hour, about CA$102,000 a year. Alberta and Ontario follow at CA$48.08, and Saskatchewan at CA$48.07. Prince Edward Island is lowest of the ten provinces at CA$38.46. The territories do not publish a figure."),
     ("What are the main pros and cons of Canada for IT workers?",
@@ -252,6 +267,7 @@ SOURCES = [
     ("CompTIA, State of the Tech Workforce: Canada 2026", "https://www.comptia.org/"),
     ("CBRE, Scoring Tech Talent 2026", "https://www.cbre.com/"),
     ("Job Bank (Government of Canada), median wages by NOC 2021 occupation and province", "https://www.jobbank.gc.ca/"),
+    ("Job Bank wage reports for NOC 10022, 41402, 60010 and 62100 (marketing, business development, corporate sales, technical sales)", "https://www.jobbank.gc.ca/"),
     ("IRCC, Immigration Levels Plan 2026 to 2028", "https://www.canada.ca/en/immigration-refugees-citizenship.html"),
     ("ICTC digital workforce estimate, as reported by HR Reporter (8 Oct 2026)", "https://www.hrreporter.com/"),
     ("CREA national home sales, October 2026, as reported by The Canadian Press", "https://www.crea.ca/"),
@@ -383,6 +399,10 @@ mx = max(v for _, v in BARS)
 bars = "".join(
     f'<li><span class="ca-bl">{esc(n)}</span><span class="ca-bt"><i style="--w:{v / mx * 100:.1f}%"></i></span><b>+{v:,}</b></li>'
     for n, v in BARS)
+role_cards = "".join(
+    f'<article class="ca-role reveal"><span class="ca-rn">{esc(noc)}</span><h4>{esc(t)}</h4><p>{esc(b)}</p>'
+    f'<div class="ca-rw"><b>CA${h:.2f}</b><span>an hour, about CA${per_year(h):,} a year</span></div></article>'
+    for t, noc, h, b in ROLES)
 career_rows = "".join(
     f'<tr><th scope="row">{esc(n)}</th><td>{noc}</td><td>CA${h:.2f}</td><td>about CA${per_year(h):,}</td><td>{b or "See Job Bank"}</td></tr>'
     for n, noc, h, b in CAREERS)
@@ -411,6 +431,11 @@ careers_sec = f"""<section class="bx-sec ca-sec" id="careers"><div class="wrap">
   <thead><tr><th scope="col">Rank</th><th scope="col">City</th><th scope="col">Province</th><th scope="col">Why it stands out</th></tr></thead>
   <tbody>{hub_rows}</tbody></table></div>
   <p class="ca-note">Ontario holds about 48.8% of projected net tech employment, with Quebec and British Columbia next. Halifax is an emerging ocean tech centre but is not in the ranking cited here.</p>
+  <h3 class="ca-h3" id="business-roles">Tech business roles: PMM, partnerships, alliances, GTM and sales</h3>
+  <p class="ca-sub">Not every tech career is engineering. Software companies in Toronto, Vancouver, Waterloo Region, Montreal, Ottawa and Calgary also hire for these five business-side roles.</p>
+  <div class="ca-roles">{role_cards}</div>
+  <p class="ca-note">Job Bank medians are national hourly wages, last updated November 2025 or November 2026 depending on the group. Yearly figures are my estimate: hourly wage times 1,950 hours, rounded to the nearest CA$1,000. Job Bank does not publish dedicated codes for partnerships, alliances, PMM or GTM, so the NOC groups above are my closest mapping, not official titles. Job titles and pay in tech companies vary widely, and equity or commission is not included.</p>
+  <p class="ca-note">For PR purposes, these roles sit in TEER 0 (managers), TEER 1 (business development) and TEER 2 (technical sales), which matters for Express Entry eligibility, so check the exact NOC duties against your own job offer or experience letter.</p>
 </div></section>
 """
 
