@@ -144,3 +144,10 @@
 .pr-vmore a{color:var(--accent);font-weight:600}
 @media (max-width:1024px){.pr-vgrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.pr-vgrid{grid-template-columns:1fr}}
+
+/* Link to the /canada page, added 2026-12-03 */
+.pr-canada-link{margin:16px 0 0!important}
+.pr-canada-link a{display:inline-flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:14px;border:1px dashed rgba(255,255,255,.4);color:#fff;font-size:15px;transition:background .2s,transform .2s}
+.pr-canada-link a:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.pr-canada-link b{font-weight:700}
+.pr-canada-link .pr-flag{width:40px;height:20px}

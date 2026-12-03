@@ -3959,6 +3959,237 @@ Calculator BMI Calculator India: Asian Cut Offs and Healthy Habits Plan Open →
 
 ---
 
+## Canada Map for IT Careers: Jobs, Pros and Cons
+
+URL: https://syedcreates.com/canada
+Summary: Animated map of Canada with every province, territory and tech city. See what makes Canada unique, IT careers and pay, and the pros and cons in 2026.
+
+The map
+
+### Where are Canada's provinces, territories and tech cities ?
+
+Hover, tap or use the keyboard to pick a province or territory. Filled pulsing dots are the cities on CBRE's 2026 tech talent list. Hollow dots are capitals.
+
+Tech hub (CBRE rank) Capital
+
+Outlines are simplified. Political map reference: Map of Canada, Atlas of Maps (CC BY 4.0).
+
+Canada
+
+#### All of Canada
+
+Pick a province or territory on the map to see its capital, tech cities, software developer pay and what stands out. Canada has 10 provinces, 3 territories, one national capital (Ottawa) and about 41.8 million people.
+
+Capital Ottawa (national)
+Tech cities Toronto, Vancouver, Waterloo Region, Montreal, Ottawa, Calgary, Quebec City, Edmonton
+Software developer median CA$48.08 an hour nationally, about CA$94,000 a year
+
+Provinces and territories at a glance. Wage is the Job Bank median for software developers (NOC 21232).
+Name Type Capital Tech cities (CBRE rank) Median per hour About per year
+
+British Columbia Province Victoria Vancouver (#9) CA$52.40 about CA$102,000
+Alberta Province Edmonton Calgary (#15), Edmonton (#42) CA$48.08 about CA$94,000
+Saskatchewan Province Regina None in the CBRE top 50 CA$48.07 about CA$94,000
+Manitoba Province Winnipeg None in the CBRE top 50 CA$41.03 about CA$80,000
+Ontario Province Toronto Toronto (#3), Waterloo Region (#10), Ottawa (#14) CA$48.08 about CA$94,000
+Quebec Province Quebec City Montreal (#11), Quebec City (#37) CA$45.67 about CA$89,000
+New Brunswick Province Fredericton None in the CBRE top 50 CA$45.67 about CA$89,000
+Nova Scotia Province Halifax None in the CBRE top 50 CA$40.87 about CA$80,000
+Prince Edward Island Province Charlottetown None in the CBRE top 50 CA$38.46 about CA$75,000
+Newfoundland and Labrador Province St. John's None in the CBRE top 50 CA$43.75 about CA$85,000
+Yukon Territory Whitehorse None in the CBRE top 50 Not published Not published
+Northwest Territories Territory Yellowknife None in the CBRE top 50 Not published Not published
+Nunavut Territory Iqaluit None in the CBRE top 50 Not published Not published
+
+Uniqueness
+
+### What makes Canada unique ?
+Eight things that set Canada apart, from geography to how immigration works.
+
+01
+
+#### Second-largest country, six time zones
+Canada covers 9,984,670 km² and spans six time zones. Its 10 provinces and 3 territories run from the Pacific to the Atlantic and north to the Arctic. The capital is Ottawa.
+
+02
+
+#### The longest coastline on Earth
+Canada's coastline is 243,042 km long and touches three oceans, the longest in the world. It also counts 52,455 islands, and Baffin Island alone covers 507,451 km².
+
+03
+
+#### About two million lakes
+Fresh water is part of daily geography here. Canada has around two million lakes, which is why so much of the country is shaped by water, from the Great Lakes to the northern shield.
+
+04
+
+#### Two official languages
+English and French are both official. Quebec runs largely in French, and Express Entry keeps a French-language category, so French can lift a PR profile as well as widen the job market.
+
+05
+
+#### Selection by points, with Quebec on its own
+Express Entry ranks candidates by CRS points. Quebec selects its own economic immigrants under the Canada-Quebec Accord, and the Atlantic Immigration Program covers Nova Scotia, New Brunswick, PEI and Newfoundland and Labrador.
+
+06
+
+#### One of the lowest population densities
+About 41.8 million people share the second-largest country, so most live in a belt close to the southern border. Population grew 0.5% in the year to 1 July 2026, the slowest rate on record in the series cited.
+
+07
+
+#### A top-tier tech talent market
+On CBRE's 2026 ranking Toronto is 3rd, Vancouver 9th, Waterloo Region 10th and Montreal 11th. Vancouver has the second-highest concentration of tech talent in North America.
+
+08
+
+#### AI talent in three cities
+Toronto, Montreal and Vancouver hold about 60% of Canada's AI talent, and Toronto ranks 5th in North America for AI employment. Nearly 111,600 tech postings in 2025 required AI skills.
+
+IT careers
+
+### How many IT careers are there in Canada?
+
+About 1.5 million people work in tech in Canada, across 14 core IT occupation groups.
+
+1.54M projected net tech jobs in 2026, up 1.8% (CompTIA). It was 1,512,901 in 2025, or 7.1% of the workforce.
+
+297,702 active tech job postings in 2025, of which 111,581 asked for AI skills.
+
++307,580 net tech jobs added since 2020.
+
+14 core IT occupation groups in NOC 2021 (codes 21xxx and 22xxx). This grouping is my own.
+
+#### Where the growth came from, 2020 to 2025
+
+- Software developers +83,367
+- IT managers +78,294
+- Software engineers +62,829
+- User support technicians +36,932
+- Data scientists +28,762
+
+Data science grew about 150% over the period. The ICTC uses a broader definition and counts roughly 2.7 million digital workers as of June 2026.
+
+#### What the main IT careers pay
+
+Job Bank national median wages, NOC 2021. Yearly figures are my estimate: hourly wage times 1,950 hours, rounded to the nearest CA$1,000.
+Occupation NOC Median per hour About per year Non-wage benefits
+
+Computer and information systems managers 20012 CA$66.67 about CA$130,000 98.2%
+Software engineers and designers 21231 CA$56.49 about CA$110,000 97.1%
+Cybersecurity specialists 21220 CA$49.52 about CA$97,000 96.2%
+Software developers and programmers 21232 CA$48.08 about CA$94,000 See Job Bank
+Information systems specialists 21222 CA$48.08 about CA$94,000 See Job Bank
+Data scientists 21211 CA$46.15 about CA$90,000 94.2%
+Web developers and programmers 21234 CA$38.46 about CA$75,000 See Job Bank
+
+The other seven core groups have no verified wage in my notes, so see Job Bank for them: Business systems specialists (21221); Database analysts and data administrators (21223); Computer systems developers and programmers (21230); Web designers (21233); Computer network and web technicians (22220); User support technicians (22221); Information systems testing technicians (22222).
+
+#### Which cities hire most
+
+CBRE Scoring Tech Talent 2026 rank among North American markets, with what stands out.
+Rank City Province Why it stands out
+
+#3 Toronto Ontario Added 75,000 tech jobs from 2022 to 2025, the most in North America, and ranks 5th for AI employment.
+#9 Vancouver British Columbia Second-highest concentration of tech talent in North America after the SF Bay Area.
+#10 Waterloo Region Ontario One of three Ontario markets in the top 15.
+#11 Montreal Quebec Tech talent pool of 176,900, up 4.3% since 2022. Known for gaming tech.
+#14 Ottawa Ontario The national capital. An earlier CBRE report noted more tech workers in government than in the tech industry.
+#15 Calgary Alberta The energy capital, with AI research institutions.
+#37 Quebec City Quebec Known for gaming tech.
+#42 Edmonton Alberta Known for AI.
+
+Ontario holds about 48.8% of projected net tech employment, with Quebec and British Columbia next. Halifax is an emerging ocean tech centre but is not in the ranking cited here.
+
+Pros and cons
+
+### What are the pros and cons of Canada for IT professionals?
+
+Seven of each, with the numbers behind them.
+
+#### 7 Pros
+
+##### PR route open for skilled workers
+IRCC's 2026 to 2028 plan holds permanent resident admissions at 380,000 a year, with 63% to 64% in the economic class. Skilled IT workers sit squarely in that stream.
+
+##### A large, growing IT market
+CompTIA projects 1.54 million net tech jobs in 2026 and growth at more than twice the overall pace over five years. There were 297,702 active tech postings in 2025.
+
+##### Good pay and benefits
+The Job Bank median for software engineers is CA$56.49 an hour, about CA$110,000 a year, and 97.1% have non-wage benefits such as health coverage or a pension.
+
+##### Many tech hubs, not one
+Four Canadian markets sit in CBRE's global top 11: Toronto, Vancouver, Waterloo Region and Montreal. You can choose a city by lifestyle as well as by employer.
+
+##### Public health care
+Provinces and territories run public health insurance. Check the waiting period in your province, because some make new arrivals wait before cover starts.
+
+##### English and French
+Two official languages mean two job markets. Strong French can open Quebec and the French-language Express Entry category, where a recent cut-off was far lower than other rounds.
+
+##### Space and nature
+With 9.98 million km² and about two million lakes, wilderness is close even to large cities. Many tech hubs have quick access to mountains, lakes or coast.
+
+#### 7 Cons
+
+##### Housing costs
+The national average home sale price was CA$678,584 in October 2026, down 1.6% on a year earlier. Prices still vary sharply by city, so budget for rent or a deposit before you move.
+
+##### A softer job market right now
+Unemployment was 6.7% in October 2026, after employment fell by 68,300 in September and by 4,700 in October. A job search can take longer than the headline tech numbers suggest.
+
+##### Tighter immigration and CRS competition
+PR admissions are flat at 380,000, and new temporary resident arrivals fall from 673,650 to 385,000 in 2026. Reported November 2026 cut-offs ran from 401 to 673 depending on the round.
+
+##### Points now reward Canadian experience
+From 3 November 2026 the Labour Market Integration factor adds up to 150 points for Canadian work experience or a high-wage job offer. Applicants with no Canadian experience start behind.
+
+##### Hiring is concentrated
+Ontario holds about 48.8% of projected net tech employment, and Toronto, Montreal and Vancouver hold about 60% of AI talent. Outside a handful of cities, options narrow fast.
+
+##### Long winters and big distances
+Six time zones and 9.98 million km² mean flights and drives are long, and winters in most regions are cold. Plan for the climate as well as the job.
+
+##### Credential and assessment steps
+Foreign degrees need an Educational Credential Assessment for Express Entry, and regulated roles may need more. These steps take time and money before you can claim the points.
+
+My read Canada still suits an IT professional with strong English, a few years of experience and a plan for the first 12 months. The market is large and the pay is good, but the 2026 rules reward Canadian experience and the job market is soft. Treat the move as a plan with a budget and a fallback, not a bet on one draw. This is my opinion, not immigration advice.
+
+### Ready to see where you stand?
+
+Run the free Canada CRS calculator with the 3 November 2026 rules and get a report by email.
+
+Open the CRS calculator
+
+FAQ
+
+### Frequently asked questions
+
+How many provinces and territories does Canada have? Canada has 10 provinces and 3 territories, and its capital is Ottawa. Statistics Canada put the population at 41,798,407 on 1 July 2026, up 0.5% in a year. Non-permanent residents made up 2,779,774 of that total, or 6.7%. English and French are both official languages.
+Which Canadian cities are best for IT jobs? On CBRE's Scoring Tech Talent 2026 ranking, Toronto is 3rd, Vancouver 9th, Waterloo Region 10th, Montreal 11th, Ottawa 14th and Calgary 15th. Quebec City is 37th and Edmonton 42nd. Toronto added the most tech jobs in North America from 2022 to 2025, while Vancouver has the second-highest tech talent concentration.
+How many IT jobs are there in Canada? CompTIA counts 1,512,901 net tech workers in 2025 and projects about 1.54 million in 2026, or 7.1% of the national workforce. Employers posted 297,702 active tech jobs in 2025. The ICTC uses a broader definition and counts about 2.7 million digital workers as of June 2026.
+How much do IT professionals earn in Canada? Job Bank medians per hour are CA$66.67 for computer and information systems managers, CA$56.49 for software engineers and CA$48.08 for software developers. Cybersecurity specialists earn CA$49.52 and data scientists CA$46.15. At 1,950 hours a year, a software developer median is about CA$94,000.
+Which province pays software developers the most? British Columbia has the highest Job Bank median for software developers at CA$52.40 an hour, about CA$102,000 a year. Alberta and Ontario follow at CA$48.08, and Saskatchewan at CA$48.07. Prince Edward Island is lowest of the ten provinces at CA$38.46. The territories do not publish a figure.
+What are the main pros and cons of Canada for IT workers? The pros are an open skilled-worker PR route, a large and growing tech market, solid pay and several strong hubs. The cons are high housing costs, a softer job market in late 2026, tougher CRS competition, points favouring Canadian experience, and hiring concentrated in Ontario, Quebec and British Columbia.
+Is Canada still a good move for immigrants in 2026? It can be, for the right profile. IRCC plans 380,000 permanent residents a year for 2026 to 2028, with 63% to 64% in the economic class. But temporary arrivals are being cut and the 3 November 2026 CRS change favours Canadian experience. Run your own score before you plan around it.
+
+Sources
+
+### Where does this data come from?
+
+- Statistics Canada, population estimates (23 Sep 2026) and Labour Force Survey (6 Nov 2026)
+- Statistics Canada and Government of Canada, geography overview (area, coastline, islands, time zones)
+- CompTIA, State of the Tech Workforce: Canada 2026
+- CBRE, Scoring Tech Talent 2026
+- Job Bank (Government of Canada), median wages by NOC 2021 occupation and province
+- IRCC, Immigration Levels Plan 2026 to 2028
+- ICTC digital workforce estimate, as reported by HR Reporter (8 Oct 2026)
+- CREA national home sales, October 2026, as reported by The Canadian Press
+- Political map reference: Map of Canada, Atlas of Maps (atlasofmaps.com), CC BY 4.0
+Links go to each publisher. Search the report title there for the exact page. Job Bank wages were mostly last updated in November 2025. The province map is a simplified drawing, not a survey-accurate boundary.
+
+---
+
 ## Car Mileage Calculator India: Fuel Cost Per Month and Per Km
 
 URL: https://syedcreates.com/car-mileage-calculator

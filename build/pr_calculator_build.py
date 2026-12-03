@@ -396,6 +396,7 @@ def build():
       <button type="button" role="tab" class="pr-tab" data-pr-tab="australia" aria-controls="pr-au" aria-selected="true">{FLAG_AU}<span><b>Australia PR points</b><small>Subclass 189, 190, 491</small></span></button>
       <button type="button" role="tab" class="pr-tab" data-pr-tab="canada" aria-controls="pr-ca" aria-selected="false">{FLAG_CA}<span><b>Canada CRS score</b><small>Express Entry, Nov 2026 rules</small></span></button>
     </div>
+    <p class="pr-canada-link"><a href="/canada">{FLAG_CA}<span><b>Moving to Canada for IT?</b> Explore the Canada map, tech cities, careers, pros and cons<i aria-hidden="true"> &rarr;</i></span></a></p>
   </div>
 </header>
 <main id="main">
