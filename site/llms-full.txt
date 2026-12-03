@@ -243,7 +243,7 @@ Credentials
 
 ### Education and Certifications
 
-The short version. The full detail lives in the resume on the about page.
+The short version.
 
 #### Education
 
@@ -414,7 +414,7 @@ I lead product marketing and channel partnerships at AccuKnox, a Zero Trust CNAP
 
 I work best with security and SaaS teams past the zero to one stage who need a sharp story, a partner motion and an inbound engine that compounds into ARR. I completed an MBA at BITS Pilani alongside the day job.
 
-LinkedIn Medium Substack Resume
+LinkedIn Medium Substack
 
 Services
 
@@ -562,14 +562,6 @@ Tie every motion to influenced pipeline and ARR. Keep what compounds, cut what d
 
 See the results this process produced.
 Read the case studies India PMM salary guide
-
-Resume
-
-### The full story on one page
-
-Roles, outcomes, education and certifications from 2020 to date. One PDF, ready to share with your team.
-
-View Resume (PDF)
 
 On the record
 
@@ -10465,7 +10457,7 @@ Open → AI AI Systems The agents, skills and scorecards that automate reporting
 Open → Awards Recognition Awards, features and the moments that marked the journey, Humans of Marketing included.
 Open → Playbook B2B Playbook The frameworks behind the work: positioning, partner programs, launch plans and pipeline math.
 Open → Essays Writing Long form on CNAPP, shadow AI, prompt firewalls, AI SOC and non human identity.
-Open → Story About The five year story, the resume and what I am building next.
+Open → Story About The five year story and what I am building next.
 Open →
 
 Keep going
@@ -11448,7 +11440,7 @@ KubeArmor
 
 Links
 
-About Case Studies Experience Recommendations Resume Schedule meeting Adventure Parents 30 Days Brand Privacy
+About Case Studies Experience Recommendations Schedule meeting Adventure Parents 30 Days Brand Privacy
 
 Growth in a box
 

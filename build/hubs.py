@@ -65,7 +65,7 @@ HUBS = {
             dict(href="/recognition", img=uns("1579389083078-4e7018379f7e"), alt="Trophy on a table under warm light", title="Recognition", text="Awards, features and the moments that marked the journey, Humans of Marketing included.", tag="Awards"),
             dict(href="/playbook", img=uns("1456513080510-7bf3a84b82f8"), alt="Open notebook with handwritten plans", title="B2B Playbook", text="The frameworks behind the work: positioning, partner programs, launch plans and pipeline math.", tag="Playbook"),
             dict(href="/writing", img=uns("1455390582262-044cdead277a"), alt="Writing on a laptop with a coffee nearby", title="Writing", text="Long form on CNAPP, shadow AI, prompt firewalls, AI SOC and non human identity.", tag="Essays"),
-            dict(href="/about", img=uns("1522202176988-66273c2fd55f"), alt="Three colleagues comparing notes at a laptop", title="About", text="The five year story, the resume and what I am building next.", tag="Story"),
+            dict(href="/about", img=uns("1522202176988-66273c2fd55f"), alt="Three colleagues comparing notes at a laptop", title="About", text="The five year story and what I am building next.", tag="Story"),
         ],
         more=[("/blog", "Blog and guides", "Consulting guides, comparisons and the free tools."), ("/posts", "LinkedIn posts", "Posts, articles, events and videos in one searchable grid."), ("/schedule-meeting", "Book a call", "Thirty minutes, no deck, your problem.")],
     ),

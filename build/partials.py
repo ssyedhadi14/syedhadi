@@ -59,10 +59,9 @@ def strip():
     return f'''<div class="proof-strip">
   <div class="wrap">
     <div class="proof-in">
-      <div class="lbl"><span class="dot"></span><span>Product Marketing Workproof, May 2024 to date<small>The full deck behind every number on this site, plus the resume.</small></span></div>
+      <div class="lbl"><span class="dot"></span><span>Product Marketing Workproof, May 2024 to date<small>The full deck behind every number on this site.</small></span></div>
       <div class="proof-links">
         <a class="solid" href="{DECK}" target="_blank" rel="noopener">{ICON_DECK}Open the Workproof Deck</a>
-        <a href="{RESUME}" target="_blank" rel="noopener">{ICON_DOC}View Resume</a>
       </div>
     </div>
     <div class="proof-pages">{pages}</div>
@@ -74,7 +73,7 @@ def footer():
     return f'''<footer>
   <div class="wrap foot">
     <span>&copy; <span id="yr">2026</span> Syed Hadi. Bengaluru, India.</span>
-    <span><a href="{DECK}" target="_blank" rel="noopener">Workproof Deck</a> &nbsp;&middot;&nbsp; <a href="{RESUME}" target="_blank" rel="noopener">Resume</a> &nbsp;&middot;&nbsp; <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span><a href="{DECK}" target="_blank" rel="noopener">Workproof Deck</a> &nbsp;&middot;&nbsp; <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>'''
 

@@ -40,7 +40,7 @@ Both tools degrade gracefully: without the functions the salary page downloads t
 
 ## URLs
 
-Clean URLs are canonical (`/about`, not `/about.html`). `site/_redirects` sends every `.html` URL to its clean version with a 301 and holds the short links (`/book`, `/resume`, `/deck`, `/linkedin`, `/medium`, `/substack`, `/whatsapp`, `/fire`, `/mf`, `/salary`, `/skills`, `/cases`).
+Clean URLs are canonical (`/about`, not `/about.html`). `site/_redirects` sends every `.html` URL to its clean version with a 301 and holds the short links (`/book`, `/deck`, `/linkedin`, `/medium`, `/substack`, `/whatsapp`, `/fire`, `/mf`, `/salary`, `/skills`, `/cases`).
 
 ## Short history
 

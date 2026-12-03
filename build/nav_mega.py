@@ -159,14 +159,12 @@ def mega_nav(RESUME, DECK, CALENDLY, LINKEDIN):
         <div class="mm-simple"><a href="tools.html">Tool Directory</a><a href="{DECK}" target="_blank" rel="noopener">Workproof Deck</a></div>
       </div>
       <a href="writing.html" data-p="writing">Writing</a>
-      <a class="m-only" href="{RESUME}" target="_blank" rel="noopener">Resume</a>
     </div>
     <div class="nav-right">
       {theme}
       <div class="dd small hide-sm">
         <button class="btn btn-ghost dd-btn" aria-haspopup="true" aria-expanded="false">Resume {chev}</button>
         <div class="dd-menu mm-small">
-          <a href="{RESUME}" target="_blank" rel="noopener">{ico("doc")}Resume, PDF</a>
           <a href="{DECK}" target="_blank" rel="noopener">{ico("deck")}Workproof Deck</a>
           <a href="{LINKEDIN}" target="_blank" rel="noopener">{ico("in")}LinkedIn Profile</a>
         </div>

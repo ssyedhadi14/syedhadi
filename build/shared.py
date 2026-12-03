@@ -330,7 +330,6 @@ REDIRECTS_HEAD = '''# syedcreates.com redirects. Netlify processes these top to 
 /book              /schedule-meeting                                                                                   301
 /free-call         /schedule-meeting                                                                                   301
 /calendly          /schedule-meeting                                                                                   301
-/resume            https://drive.google.com/file/d/1YU9wvSdp2u5JmpGMzv2FoJk_xfd6Izmu/view?usp=drive_link               302
 /deck              https://docs.google.com/presentation/d/11ro9a8Xxxv5hLKMMLTbSyHsYfrtDDCxWhrt7NwQqV-8/edit?usp=sharing  302
 /qums-calculator   /qums                                                                                               301
 /khums             /qums                                                                                               301
