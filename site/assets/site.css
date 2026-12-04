@@ -2936,3 +2936,22 @@ iframe[src*="youtube"],iframe[src*="youtube-nocookie"]{aspect-ratio:16/9;height:
   .nav-in{gap:10px}.nav-right{gap:8px}.nav-right .btn{padding:11px 16px;font-size:14px}
   .brand .bt-name{font-size:16px}
 }
+
+/* 2026-12-04 Navbar: hover-driven dropdowns (state set by common.js hover intent, class html.js-nav) with a smoother drop-in.
+   CSS :hover / :focus-within no longer open menus on desktop, so menus never stack and a click never leaves one stuck open. */
+@media (min-width:901px){
+  html.js-nav .dd.mega .dd-menu,html.js-nav .dd.small .dd-menu{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px) scale(.985);transform-origin:50% 0;
+    transition:opacity .18s ease,transform .22s cubic-bezier(.4,0,.2,1),visibility 0s linear .22s;will-change:opacity,transform}
+  html.js-nav .dd.mega.open .dd-menu,html.js-nav .dd.small.open .dd-menu{opacity:1;visibility:visible;pointer-events:auto;transform:none;
+    transition:opacity .24s ease,transform .38s cubic-bezier(.16,1,.3,1),visibility 0s}
+  html.js-nav .dd.open .dd-menu::before{top:-26px;height:26px}
+  html.js-nav .dd.open .dd-menu>*{animation:ddFadeUp .42s cubic-bezier(.16,1,.3,1) .05s both}
+  html.js-nav .nav-links.dd-swap .dd-menu{transition:none!important}
+  html.js-nav .dd .chev,html.js-nav .dd:hover .chev{transform:none;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+  html.js-nav .dd.open .chev{transform:rotate(180deg)}
+  html.js-nav .dd:not(.open):focus-within>.dd-btn:not(.gx-btn):not(:hover):not(:focus-visible){background:none;color:var(--ink-2)}
+  html.js-nav .dd.open>.dd-btn:not(.gx-btn){background:var(--bg-soft);color:var(--ink)}
+  html.js-nav .dd-btn{transition:background .2s ease,color .2s ease}
+}
+@keyframes ddFadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.js-nav .dd.open .dd-menu>*{animation:none}}

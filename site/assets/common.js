@@ -19,11 +19,56 @@
   // dropdown + mobile menu
   var mb=document.getElementById('menuBtn'), nl=document.getElementById('navLinks');
   if(mb&&nl) mb.addEventListener('click',function(){var o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
-  document.querySelectorAll('.dd-btn').forEach(function(b){
-    b.addEventListener('click',function(e){e.stopPropagation();var d=b.parentElement;document.querySelectorAll('.dd.open').forEach(function(x){if(x!==d){x.classList.remove('open');var xb=x.querySelector('.dd-btn');if(xb)xb.setAttribute('aria-expanded','false');}});var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);});
-  });
-  document.addEventListener('click',function(e){document.querySelectorAll('.dd.open').forEach(function(d){if(!d.contains(e.target)){d.classList.remove('open');d.querySelector('.dd-btn').setAttribute('aria-expanded','false');}});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.dd.open').forEach(function(d){d.classList.remove('open')});if(nl)nl.classList.remove('open');}});
+  // dropdowns: hover-intent on desktop (no click needed), tap/click toggle on mobile, keyboard friendly
+  (function(){
+    var dds=[].slice.call(document.querySelectorAll('.nav-links .dd'));
+    if(!dds.length) return;
+    root.classList.add('js-nav');
+    var desk=window.matchMedia('(min-width:901px) and (hover:hover) and (pointer:fine)');
+    var cur=null, tOpen=0, tClose=0, OPEN_DELAY=60, CLOSE_DELAY=240;
+    function btnOf(d){return d.querySelector('.dd-btn')}
+    function shut(d){if(!d)return;d.classList.remove('open');var b=btnOf(d);if(b)b.setAttribute('aria-expanded','false');if(cur===d)cur=null;}
+    function show(d){
+      clearTimeout(tOpen);clearTimeout(tClose);
+      if(cur===d)return;
+      if(cur&&nl&&desk.matches){nl.classList.add('dd-swap');shut(cur);d.classList.add('open');void d.offsetWidth;nl.classList.remove('dd-swap');}
+      else{shut(cur);d.classList.add('open');}
+      var b=btnOf(d);if(b)b.setAttribute('aria-expanded','true');cur=d;
+    }
+    function shutAll(){clearTimeout(tOpen);clearTimeout(tClose);dds.forEach(shut);}
+    dds.forEach(function(d){
+      var b=btnOf(d); if(!b) return;
+      var ptr='';
+      d.addEventListener('pointerenter',function(e){
+        if(e.pointerType==='touch'||!desk.matches) return;
+        clearTimeout(tClose);clearTimeout(tOpen);
+        if(cur&&cur!==d) show(d);            // already browsing the menu bar: switch instantly
+        else if(cur!==d) tOpen=setTimeout(function(){show(d)},OPEN_DELAY);
+      });
+      d.addEventListener('pointerleave',function(e){
+        if(e.pointerType==='touch'||!desk.matches) return;
+        clearTimeout(tOpen);
+        if(cur===d) tClose=setTimeout(function(){shut(d)},CLOSE_DELAY);
+      });
+      b.addEventListener('pointerdown',function(e){ptr=e.pointerType});
+      b.addEventListener('click',function(e){
+        e.stopPropagation();
+        var mouse=e.detail>0&&ptr!=='touch'&&desk.matches; ptr='';
+        if(mouse){show(d);return;}           // desktop mouse: hover already opened it, a click never closes it
+        if(cur===d) shut(d); else show(d);   // keyboard, touch and mobile menu: toggle
+      });
+      d.addEventListener('focusout',function(e){if(cur===d&&e.relatedTarget&&!d.contains(e.relatedTarget)) shut(d);});
+    });
+    document.addEventListener('click',function(e){if(cur&&!cur.contains(e.target)) shut(cur);});
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Escape') return;
+      if(cur){var d=cur,f=d.contains(document.activeElement);shut(d);if(f){var b=btnOf(d);if(b)b.focus();}}
+      if(nl)nl.classList.remove('open');
+    });
+    var mq=function(){shutAll()};
+    if(desk.addEventListener) desk.addEventListener('change',mq); else if(desk.addListener) desk.addListener(mq);
+    window.addEventListener('pageshow',shutAll);
+  })();
   
 
   // work mega: hover a service to swap the detail panel

@@ -340,7 +340,7 @@ head = (
     + '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=7">\n<link rel="shortcut icon" href="/favicon.ico?v=7">\n'
     + '<link rel="preload" href="/assets/fonts/web/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
     + '<link rel="preload" href="/assets/fonts/web/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>'
-    + '<link rel="stylesheet" href="/assets/site.css?v=20261201a">\n'
+    + '<link rel="stylesheet" href="/assets/site.css?v=20261204a">\n'
     + f'<link rel="stylesheet" href="/assets/canada.css?v={V}">\n'
     + f'<script type="application/ld+json">{ld}</script>\n</head>\n'
 )
@@ -481,7 +481,7 @@ src_sec = ('<section class="bx-sec ca-sec" id="sources"><div class="wrap">'
 
 page = (head + '<body data-page="canada">\n' + nav + hero + '<main id="main">\n'
         + map_sec + unique_sec + careers_sec + pc_sec + cta_sec + faq_sec + src_sec + "</main>\n" + foot + "\n"
-        + '<script src="/assets/common.js?v=20261103b"></script>\n'
+        + '<script src="/assets/common.js?v=20261204a"></script>\n'
         + '<script src="/assets/search.js?v=20261106b" defer></script>\n'
         + f'<script src="/assets/canada.js?v={V}" defer></script>\n</body>\n</html>\n')
 
