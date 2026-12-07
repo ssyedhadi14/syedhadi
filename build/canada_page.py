@@ -340,7 +340,7 @@ head = (
     + '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=7">\n<link rel="shortcut icon" href="/favicon.ico?v=7">\n'
     + '<link rel="preload" href="/assets/fonts/web/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
     + '<link rel="preload" href="/assets/fonts/web/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>'
-    + '<link rel="stylesheet" href="/assets/site.css?v=20261201a">\n'
+    + '<link rel="stylesheet" href="/assets/site.css?v=20261207a">\n'
     + f'<link rel="stylesheet" href="/assets/canada.css?v={V}">\n'
     + f'<script type="application/ld+json">{ld}</script>\n</head>\n'
 )

@@ -2936,3 +2936,9 @@ iframe[src*="youtube"],iframe[src*="youtube-nocookie"]{aspect-ratio:16/9;height:
   .nav-in{gap:10px}.nav-right{gap:8px}.nav-right .btn{padding:11px 16px;font-size:14px}
   .brand .bt-name{font-size:16px}
 }
+
+/* 2026-12-07 Brand name: solid text in both themes. The gradient text (background-clip:text) was dropped by Safari when
+   switching themes, painting the gradient as a white box over the name in dark mode. Pure white in dark, ink in light. */
+.brand .brand-t,.brand .bt-name{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important}
+.brand .bt-name{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+:root[data-theme="dark"] .brand .brand-t,:root[data-theme="dark"] .brand .bt-name{color:#fff;-webkit-text-fill-color:#fff}
