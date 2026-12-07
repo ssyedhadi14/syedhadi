@@ -1,5 +1,8 @@
 # syedcreates.com redirects. Netlify processes these top to bottom.
 # Short links
+/llm.txt           /llms.txt                                                                                           301
+/llm-full.txt      /llms-full.txt                                                                                      301
+/llms              /llms.txt                                                                                           301
 /home              /                                                                                                   301
 /book              /schedule-meeting                                                                                   301
 /free-call         /schedule-meeting                                                                                   301

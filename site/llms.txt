@@ -4,159 +4,167 @@
 
 Engagements come in three sizes. Small projects run 30 days (phase one of the roadmap), medium projects run 45 days, and long term work is scoped on a call. Pricing is shared by email on request. Every call ends with a draft 90 day plan.
 
-## Growth in a box
-- [GTM + PMM in a box](https://syedcreates.com/gtm-pmm-in-a-box): GTM and PMM as one 90 day program. Positioning, ICP, outbound, partners, launch and a pipeline dashboard, with Syed as fractional growth lead.
-- [GTM in a box](https://syedcreates.com/gtm-in-a-box): 90 day go to market program for B2B SaaS and security startups. ICP, outbound, partner program and a pipeline dashboard.
-- [PMM in a box](https://syedcreates.com/pmm-in-a-box): 90 day product marketing program. Positioning, messaging, battlecards, sales enablement and a launch.
-- [AEO/SEO Ranking in a box](https://syedcreates.com/aeo-seo-in-a-box): 90 day program to rank in Google and get cited by ChatGPT, Gemini and Perplexity. Audit, technical fixes, buyer pages and AI visibility tracking.
-- [Content in a box](https://syedcreates.com/content-in-a-box): 90 day B2B content program. Strategy, calendar, long form articles, a gated asset, founder LinkedIn posts and distribution.
-- [Partner Revenue in a box](https://syedcreates.com/partner-revenue-in-a-box): 90 day partner led growth program. Partner mapping, recruitment, seller enablement, joint campaigns and joint pipeline reviews.
-- [Schedule a meeting](https://syedcreates.com/schedule-meeting): free call on GTM, product marketing, AEO and SEO or content.
+Last updated: 2026-12-07. Every public page of the site is listed below with its own summary. Full page text: https://syedcreates.com/llms-full.txt
+
+## Growth in a box (services)
+- [PMM in a Box | 90 Day Product Marketing Consultant](https://syedcreates.com/pmm-in-a-box): A 90 day product marketing program: positioning, messaging, battlecards, sales enablement and a launch. Built for technical B2B products by Syed Hadi.
+- [Partner Revenue in a Box | Partner Led Growth Program](https://syedcreates.com/partner-revenue-in-a-box): A 90 day partner led growth program for B2B SaaS and security companies. Partner mapping, recruitment, enablement and joint pipeline you can trace.
+- [GTM and PMM in a Box | 90 Day Fractional Growth Lead](https://syedcreates.com/gtm-pmm-in-a-box): GTM in a box and PMM in a box as one 90 day program. Positioning, ICP, outbound, partners, launch and a pipeline dashboard, led by Syed Hadi.
+- [GTM in a Box | 90 Day GTM Consultant for B2B SaaS](https://syedcreates.com/gtm-in-a-box): A 90 day go to market program for B2B SaaS and security startups. ICP, outbound, partners and a pipeline dashboard, built with your team by Syed Hadi.
+- [Growth in a Box: Fixed Scope GTM, PMM, SEO and Partner Work](https://syedcreates.com/growth-in-a-box): Six fixed scope growth engagements for B2B SaaS and security: GTM, PMM, AEO/SEO, content and partner revenue, each with a 30 to 90 day plan.
+- [Content in a Box | 90 Day B2B Content Marketing Program](https://syedcreates.com/content-in-a-box): A 90 day B2B content program: strategy, a content calendar, long form articles, a gated asset, founder LinkedIn posts and distribution, by Syed Hadi.
+- [AEO and SEO Ranking in a Box | 90 Day AI Search Program](https://syedcreates.com/aeo-seo-in-a-box): A 90 day AEO and SEO program to rank in Google and get cited by ChatGPT, Gemini and Perplexity. Audit, fixes, buyer pages and AI visibility tracking.
 
 ## Consulting by location and comparison
-- [Product marketing consultant, India](https://syedcreates.com/product-marketing-consultant-india)
-- [GTM consultant, Bengaluru](https://syedcreates.com/gtm-consultant-bengaluru)
-- [Growth and partner GTM consultant, Dubai and GCC](https://syedcreates.com/growth-marketing-consultant-dubai)
-- [Fractional PMM vs agency vs full time hire](https://syedcreates.com/fractional-pmm-vs-agency-vs-full-time-hire)
-- Free website and GTM audit: request on any service page at #free-audit
+- [Fractional PMM in India: When It Works and How to Hire One](https://syedcreates.com/fractional-pmm-india): When a fractional product marketing lead makes sense for an Indian B2B SaaS startup, what the first 90 days should deliver and the questions to ask before you h
+- [Referral Partner Program](https://syedcreates.com/referral-partners): Refer GTM, product marketing, AEO/SEO, content or partner program work to Syed Hadi and earn a referral fee agreed before the intro.
+- [Product Marketing Consultant in India](https://syedcreates.com/product-marketing-consultant-india): Product marketing consultant for Indian B2B SaaS and security companies. Positioning, launches, partner programs and pipeline, run hands on with your team.
+- [GTM Consultant in Bengaluru](https://syedcreates.com/gtm-consultant-bengaluru): Go to market consultant in Bengaluru for B2B SaaS startups. ICP, outbound, partner programs and launches with in person workshops and pipeline reporting.
+- [Growth and Partner GTM Consultant for Dubai SaaS](https://syedcreates.com/growth-marketing-consultant-dubai): Partner programs, event GTM and positioning for SaaS and security companies selling into the UAE and GCC, from a lead who has worked GISEC Dubai.
+- [Fractional PMM vs Agency vs Full Time Hire](https://syedcreates.com/fractional-pmm-vs-agency-vs-full-time-hire): Fractional product marketing lead, agency or full time hire? Compare speed to start, ownership, depth and commitment, and see when each one fits.
+- [Fractional CMO for Dubai SaaS Companies](https://syedcreates.com/fractional-cmo-dubai-saas): Fractional CMO and GTM lead for Dubai and GCC SaaS and security companies. Positioning, partner programs, events and pipeline in 30, 45 or 90 days.
+- [Best GTM Consultants for Security Startups: How to Choose](https://syedcreates.com/best-gtm-consultants-for-security-startups): How to choose a GTM consultant for a cybersecurity startup. A six point scorecard, four types of GTM help, red flags and questions to ask.
 
-## Claude Skill Pack
-- [Claude Skills for Marketers](https://syedcreates.com/skill-pack): 8 tested Claude skills for GTM teams. Prompt Polisher, Humanizer, Caveman Mode, Company Intel Dossier, UX Competitive Teardown, SEO Blog Grader, Content Calendar Studio and Webinar Calendar Link. Works in Claude.ai, the Claude desktop app and Claude Code.
-- [How to install Claude skills](https://syedcreates.com/skill-pack#install): upload the zip in Claude settings, or copy the folder to ~/.claude/skills for Claude Code.
+## Case studies and proof of work
+- [PMM Case Study: Founding PMM on a 0 to $10M Hypergrowth Run](https://syedcreates.com/pmm-case-study): How a founding product marketer helped a cloud security startup go from 0 to $10M with positioning, personas, enablement and launches.
+- [Partner Program Case Study: Programs Across $35B of TAM](https://syedcreates.com/partner-revenue-case-study): How a cloud and AI security startup built partner programs with distributors, MSSPs and resellers across regions, covering $35B of annual TAM.
+- [GTM and PMM Case Study: Positioning Plus Pipeline](https://syedcreates.com/gtm-pmm-case-study): How positioning, inbound GTM and partner programs worked together: revenue went 0 to $10M, sessions grew 240% and AI visibility hit 27.72%.
+- [GTM Case Study: +240% Sessions and $2M Influenced Pipeline](https://syedcreates.com/gtm-case-study): How a security startup built an inbound GTM engine that grew sessions 240% in 90 days and supports $2M in influenced pipeline a year on a lean budget.
+- [B2B Content Case Study: 23 Content Types and 12 Live Moments](https://syedcreates.com/content-case-study): How a lean team ran a 23 type content matrix and 12 live moments in one quarter, growing sessions 240% in 90 days for a security startup.
+- [AEO and SEO Case Study: 27.72% AI Visibility](https://syedcreates.com/aeo-seo-case-study): How a cloud security startup reached 27.72% AI visibility, 12K AI answer mentions and the #1 Google answer slot for CNAPP vendors.
+- [GTM Systems, Apps and AI Agents](https://syedcreates.com/systems): Vibe coded apps, Slack agents and self driving dashboards built by the AccuKnox marketing team. Quotes that took days now take minutes.
+- [Campaigns and Analyst Recognition](https://syedcreates.com/recognition): AccuKnox campaigns, 12 live moments in a quarter and analyst recognition from Gartner, Frost and Sullivan, KuppingerCole, Omdia and GigaOm.
+- [AI Native GTM Engine and AI Search Growth](https://syedcreates.com/gtm-engine): How an AI native GTM engine put AccuKnox ahead of Sysdig in AI visibility, grew website sessions 240% in 90 days and ranked for CNAPP vendors.
+- [Events, Talks and Meetups in 2026](https://syedcreates.com/events): Photos and notes from KubeCon India, BSides Bangalore, the CNCF day at NetApp, GrowthX GTM Deep Dive and Marketing After Hours.
+- [GTM and Product Marketing Case Studies](https://syedcreates.com/case-studies): Case studies in AI search visibility, a 240% traffic jump, 0 to $10M hypergrowth, systems, community and partner programs at a security startup.
 
-## Proof of work
-- [Case studies](https://syedcreates.com/case-studies): AI search visibility, 240% traffic growth, 0 to $10M hypergrowth, systems, community and partner programs at a security startup.
-- [GTM engine](https://syedcreates.com/gtm-engine): how an AI native GTM engine put AccuKnox ahead of Sysdig in AI visibility, grew website sessions 240% in 90 days and ranked for CNAPP vendors.
-- [GTM systems, apps and AI agents](https://syedcreates.com/systems): vibe coded apps, Slack agents and self driving dashboards built by the AccuKnox marketing team.
-- [Recognition](https://syedcreates.com/recognition): AccuKnox campaigns, 12 live moments in a quarter and analyst recognition from Gartner, Frost and Sullivan, KuppingerCole, Omdia and GigaOm.
-- [Events](https://syedcreates.com/events): KubeCon India, BSides Bangalore, the CNCF day at NetApp, GrowthX GTM Deep Dive and Marketing After Hours.
-
-## Case studies by service
-- [GTM case study](https://syedcreates.com/gtm-case-study): an inbound GTM engine that grew sessions 240% in 90 days and supports $2M in influenced pipeline a year.
-- [PMM case study](https://syedcreates.com/pmm-case-study): founding product marketing work on a 0 to $10M hypergrowth journey.
-- [AEO/SEO case study](https://syedcreates.com/aeo-seo-case-study): 27.72% AI visibility, 12K of 42K tracked AI answers and the #1 Google answer slot for CNAPP vendors.
-- [Content case study](https://syedcreates.com/content-case-study): a 23 type content matrix and 12 live moments in one quarter.
-- [Partner revenue case study](https://syedcreates.com/partner-revenue-case-study): partner programs with distributors, MSSPs and resellers across India, MENA, APAC, Japan, Europe, Africa and the US.
-- [GTM + PMM case study](https://syedcreates.com/gtm-pmm-case-study): positioning, inbound and partners run as one growth system.
-
-## Free calculators and scorecards
-- [Calculators hub](https://syedcreates.com/calculator): every free calculator and GTM scorecard on one page, each with a high fidelity PDF report.
-- [Loan EMI and Prepay Planner](https://syedcreates.com/loan-calculator): EMI, total interest and a year by year schedule for home, car and personal loans; four strategies to close the loan in half the tenure (higher EMI, one lump sum a year, yearly EMI step up, 13 EMIs a year) with interest saved for each; and a prepay versus invest planner that spends the same cash on both paths, counts Section 24(b) and 80C benefits and taxes investment gains at 12.5% LTCG. Free PDF plan.
-- [BMI Calculator and Healthy Habits Tracker](https://syedcreates.com/bmi-calculator): BMI scored on Asian Indian cut offs (healthy 18.5 to 22.9, overweight 23 to 24.9, obesity 25+) with the WHO category alongside, healthy weight range for your height, waist to height ratio, optional blood pressure, fasting glucose, HbA1c and SGPT checks, a personalised table of what to start doing and what to stop doing, and a 7 day habits tracker saved on the device. Free PDF plan with a printable tracker. Education only, not medical advice.
-- [Car Mileage and Running Cost Calculator](https://syedcreates.com/car-mileage-calculator): monthly kilometres, mileage and petrol price in; litres per month, fuel cost compared across Delhi, Bengaluru and Hyderabad, cost per km, full tank range, fill ups per month and a yearly running cost with service and wear reserve out. Pre filled for a Maruti Suzuki Fronx (1,000 km a month at 15 km/L). Free PDF report.
-- [Salary Growth Calculator India](https://syedcreates.com/salary-calculator): enter in hand salary, monthly needs and wants and the yearly increment to see salary, investable surplus and the PPF plus equity corpus for the next 45 years, in rupees and in today's money, with crorepati milestone ages, a vector PDF report and an emailed copy. Model: salary compounds by the increment, needs and wants grow at their own rates, PPF share equals age, PPF 8% tax free, equity 15% with 10% LTCG on gains, inflation 5%.
-- [Australia PR points and Canada CRS calculator](https://syedcreates.com/pr-points-calculator): free calculators for the Australian skilled migration points test (subclass 189, 190, 491) and the Canadian Express Entry CRS with the rules in force from 3 November 2026. Recommends a subclass or stream, lists the fastest ways to add points and emails the report. Includes official application, grant and reference links, PR pathways and occupation lists.
-- [Canada for IT careers: map, jobs, pros and cons](https://syedcreates.com/canada): animated map of every province, territory and tech city, what makes Canada unique, IT job numbers and median pay, and seven pros and seven cons for IT professionals in 2026.
-- [PTE Academic, PTE Core and TEF Canada preparation guide](https://syedcreates.com/pte-tef-preparation-guide): which language test Australia and Canada accept for PR, the Home Affairs PTE Academic scores from 7 August 2025 (Competent 47/48/54/51, Proficient 58/59/76/69, Superior 69/70/88/85 for listening, reading, speaking, writing), IRCC PTE Core to CLB and TEF Canada to NCLC tables, test formats, fees in India, a study plan and official videos.
-- [SEO and AEO Score Checker](https://syedcreates.com/seo-aeo-score): paste a URL and get an SEO score out of 60 (16 technical and on page checks), an AEO score out of 40 (structured data, entity schema, FAQ schema, llms.txt, AI crawler access, question led headings, direct answers, author and dates), Domain Rating with backlinks and referring domains from OpenSEO, and a prioritised action list.
-- [Company Research Tool](https://syedcreates.com/company-research): paste a company homepage URL and a Firecrawl research agent returns market cap or valuation, headquarters, employee count, total customers, ARR, top 5 competitors, unique differentiators, why customers choose them, growth pain points (must fix and nice to fix) and missed revenue opportunities with fixes, each figure with a source and a HIGH, MEDIUM or UNVERIFIED confidence label, plus a one page PDF.
-- [Qums Calculator (Shia)](https://syedcreates.com/qums): free Khums (Qums) calculator. Adds savings, removes exempt money and shows the 20% Khums with Sahm e Imam and Sahm e Sadat, with notes for followers of Ayatollah Sistani and Ayatollah Khamenei.
-- [Mutual Fund Returns Tracker](https://syedcreates.com/mutual-fund-returns-calculator): 1, 3, 5, 10, 15 and 20 year returns of 50 popular Indian mutual funds across large, mid and small cap, index, flexi cap, ELSS, hybrid, debt, liquid and gold, with a SIP and lumpsum projector for 5, 10, 15 and 20 years.
-- [FIRE Calculator India](https://syedcreates.com/fire-calculator): free financial independence and early retirement calculator for Indian investors in mutual funds and NSE or BSE stocks. FIRE number, SIP needed, earliest retirement age, Lean, Fat and Coast FIRE.
-- [AI Visibility Checker](https://syedcreates.com/ai-visibility-checker): 10 question score for how likely ChatGPT, Gemini, Perplexity and AI Overviews are to cite a brand.
-- [Partner Program Readiness Score](https://syedcreates.com/partner-readiness-score): 10 question score for whether a SaaS partner program is ready to bring pipeline.
-- [GTM Health Check](https://syedcreates.com/gtm-health-check): 10 question go to market health score for B2B SaaS and security startups.
-
-
-## Pipeline Notes
-- [The 6 GTM Plays Behind a 0 to $10M Security Startup](https://syedcreates.com/gtm-plays-behind-0-to-10m): Six GTM plays behind the AccuKnox 0 to $10M run, from positioning and community to AI search and partners, each tied to real numbers you can check.
-- [How AI Search Put a CNAPP Vendor in the Answer](https://syedcreates.com/ai-search-cnapp-240-percent): How AccuKnox reached 27.72% AI visibility and the top Google answer for CNAPP vendors, plus the engine that grew sessions 240% in 90 days.
-- [FIRE Math for Indian Salaried Employees, EPF to NPS](https://syedcreates.com/fire-math-epf-ppf-nps): The FIRE math Indian salaried employees skip. How EPF, PPF and NPS change your FIRE number, why 25x needs an inflation check, and a worked example.
-- [The One Line Positioning Test Most Homepages Fail](https://syedcreates.com/one-line-positioning-test): A one line test for your homepage hero, built on April Dunford's positioning framework and MKT1 messaging advice, with a real repositioning example.
-- [Partner Programs That Actually Ship Pipeline](https://syedcreates.com/partner-programs-that-ship-pipeline): Why most SaaS partner programs stall at the logo wall, what Jay McBain and Crossbeam data show, and the cadence that turns partners into pipeline.
-- [How to Build $2M of Pipeline on a $100K Marketing Budget](https://syedcreates.com/2m-pipeline-100k-budget): The pipeline math behind $2M of influenced pipeline a year on a $100K budget, plus what Kyle Poyar's 2026 data and Atlassian teach about lean B2B demand.
-- [23 B2B Content Types and the 5 I Would Keep](https://syedcreates.com/23-content-types-5-that-sold): We ran a 23 type content matrix and 12 live moments in one quarter. Here are the 5 formats I would keep with a small team, and why each earns its place.
-- [Your Salary in 2046 and What to Do About It Now](https://syedcreates.com/salary-in-2046): Where your salary lands in 2046 with 9% raises, job switches and 5% inflation. A worked Indian example, in rupees and today's money, plus what to do now.
-- [5 GTM Leaders Who Changed How I Work in 2026](https://syedcreates.com/gtm-lessons-from-leaders-2026): Five ideas from April Dunford, Kyle Poyar, Emily Kramer, Ethan Smith and Elena Verna, and how I would apply each one at a security startup.
+## Pipeline Notes (weekly GTM newsletter posts)
 - [0 to $10M, 10 GTM Lessons From 2026](https://syedcreates.com/0-to-10m-10-lessons): Ten year end GTM lessons from a 0 to $10M hypergrowth run at a cloud security startup, each tied to real work, numbers and outside research.
+- [5 GTM Leaders Who Changed How I Work in 2026](https://syedcreates.com/gtm-lessons-from-leaders-2026): Five ideas from April Dunford, Kyle Poyar, Emily Kramer, Ethan Smith and Elena Verna, and how I would apply each one at a security startup.
+- [Your Salary in 2046 and What to Do About It Now](https://syedcreates.com/salary-in-2046): Where your salary lands in 2046 with 9% raises, job switches and 5% inflation. A worked Indian example, in rupees and today's money, plus what to do now.
+- [23 B2B Content Types and the 5 I Would Keep](https://syedcreates.com/23-content-types-5-that-sold): We ran a 23 type content matrix and 12 live moments in one quarter. Here are the 5 formats I would keep with a small team, and why each earns its place.
+- [How to Build $2M of Pipeline on a $100K Marketing Budget](https://syedcreates.com/2m-pipeline-100k-budget): The pipeline math behind $2M of influenced pipeline a year on a $100K budget, plus what Kyle Poyar's 2026 data and Atlassian teach about lean B2B demand.
+- [Partner Programs That Actually Ship Pipeline](https://syedcreates.com/partner-programs-that-ship-pipeline): Why most SaaS partner programs stall at the logo wall, what Jay McBain and Crossbeam data show, and the cadence that turns partners into pipeline.
+- [The One Line Positioning Test Most Homepages Fail](https://syedcreates.com/one-line-positioning-test): A one line test for your homepage hero, built on April Dunford's positioning framework and MKT1 messaging advice, with a real repositioning example.
+- [FIRE Math for Indian Salaried Employees, EPF to NPS](https://syedcreates.com/fire-math-epf-ppf-nps): The FIRE math Indian salaried employees skip. How EPF, PPF and NPS change your FIRE number, why 25x needs an inflation check, and a worked example.
+- [How AI Search Put a CNAPP Vendor in the Answer](https://syedcreates.com/ai-search-cnapp-240-percent): How AccuKnox reached 27.72% AI visibility and the top Google answer for CNAPP vendors, plus the engine that grew sessions 240% in 90 days.
+- [The 6 GTM Plays Behind a 0 to $10M Security Startup](https://syedcreates.com/gtm-plays-behind-0-to-10m): Six GTM plays behind the AccuKnox 0 to $10M run, from positioning and community to AI search and partners, each tied to real numbers you can check.
 
-## 30 Days of Search to Revenue (December 2026 series)
+## 30 Days of Search to Revenue: SEO (Dec 1 to 10, 2026)
+- [Dec 1: SEO Starts With Search Intent, Not Keywords](https://syedcreates.com/thirtydays/dec-01-seo-starts-with-search-intent): Day 1 of 30. Before keywords, tools or tactics, B2B SEO starts with search intent: who your buyer is, what they type, and what they need to see.
+- [Dec 2: Keyword Research When Tools Show Zero Volume](https://syedcreates.com/thirtydays/dec-02-keyword-research-zero-volume): Day 2 of 30. How B2B startups build a keyword list from sales calls, support tickets and communities when keyword tools show no volume.
+- [Dec 3: Topic Clusters and Pillar Pages for B2B SEO](https://syedcreates.com/thirtydays/dec-03-topic-clusters-pillar-pages): Day 3 of 30. How to organise content into topic clusters so Google and AI engines see your site as the authority on a subject.
+- [Dec 4: The One Afternoon Technical SEO Checklist](https://syedcreates.com/thirtydays/dec-04-technical-seo-checklist): Day 4 of 30. A practical technical SEO checklist: crawling, indexing, sitemaps, canonicals, speed and mobile, in the order that matters.
+- [Dec 5: On Page SEO: Anatomy of a Page That Ranks](https://syedcreates.com/thirtydays/dec-05-on-page-seo-anatomy): Day 5 of 30. Title tags, meta descriptions, H1s, headings, URLs, images and copy: a top to bottom on page SEO guide with examples.
+- [Dec 6: Internal Linking, the Free SEO Ranking Lever](https://syedcreates.com/thirtydays/dec-06-internal-linking-strategy): Day 6 of 30. How to use internal links to spread authority, get new pages indexed faster and guide readers toward conversion.
+- [Dec 7: Content That Ranks in 2026: E-E-A-T and Briefs](https://syedcreates.com/thirtydays/dec-07-content-that-ranks-eeat): Day 7 of 30. Why generic content stopped ranking, what Google's E-E-A-T means in practice, and a content brief template that produces pages worth citing.
+- [Dec 8: Programmatic SEO Without the Spam](https://syedcreates.com/thirtydays/dec-08-programmatic-seo-without-spam): Day 8 of 30. How B2B startups use templates and real data to publish dozens of useful pages, and how to avoid thin content penalties.
+- [Dec 9: Backlinks and Digital PR for Small B2B Teams](https://syedcreates.com/thirtydays/dec-09-backlinks-digital-pr-small-teams): Day 9 of 30. Practical link building for B2B startups: linkable assets, data stories, partner links, podcasts and the tactics to avoid.
+- [Dec 10: Measuring SEO Before Revenue Shows Up](https://syedcreates.com/thirtydays/dec-10-measuring-seo-leading-indicators): Day 10 of 30. How to track SEO progress with Search Console and analytics, which leading indicators matter, and what good looks like at 30, 90 and 180 days.
 
-- [30 Days of Search to Revenue](https://syedcreates.com/thirtydays): free daily series, Dec 1 to 30, 2026. Days 1 to 10 SEO, days 11 to 20 AEO (answer engine optimisation for AI search), days 21 to 30 turning traffic into leads, pipeline and revenue.
-- [Dec 1: SEO Starts With One Question: Who Is Searching, and Why?](https://syedcreates.com/thirtydays/dec-01-seo-starts-with-search-intent): Before keywords, tools or tactics, B2B SEO starts with search intent: who your buyer is, what they type, and what they need to see.
-- [Dec 2: Keyword Research When the Tools Say Zero: Mining Your Buyer's Own Words](https://syedcreates.com/thirtydays/dec-02-keyword-research-zero-volume): How B2B startups build a keyword list from sales calls, support tickets and communities when keyword tools show no volume.
-- [Dec 3: Topic Clusters: How One Pillar Page and Eight Spokes Build Topical Authority](https://syedcreates.com/thirtydays/dec-03-topic-clusters-pillar-pages): How to organise content into topic clusters so Google and AI engines see your site as the authority on a subject.
-- [Dec 4: The One Afternoon Technical SEO Checklist for Startup Websites](https://syedcreates.com/thirtydays/dec-04-technical-seo-checklist): A practical technical SEO checklist: crawling, indexing, sitemaps, canonicals, speed and mobile, in the order that matters.
-- [Dec 5: The Anatomy of a Page That Ranks: On Page SEO From Title to Footer](https://syedcreates.com/thirtydays/dec-05-on-page-seo-anatomy): Title tags, meta descriptions, H1s, headings, URLs, images and copy: a top to bottom on page SEO guide with examples.
-- [Dec 6: Internal Linking: The Free Ranking Lever Most Sites Ignore](https://syedcreates.com/thirtydays/dec-06-internal-linking-strategy): How to use internal links to spread authority, get new pages indexed faster and guide readers toward conversion.
-- [Dec 7: Content That Ranks in 2026: Briefs, Depth, Original Insight and E-E-A-T](https://syedcreates.com/thirtydays/dec-07-content-that-ranks-eeat): Why generic content stopped ranking, what Google's E-E-A-T means in practice, and a content brief template that produces pages worth citing.
-- [Dec 8: Programmatic SEO Without the Spam: Comparison, Integration and Use Case Pages at Scale](https://syedcreates.com/thirtydays/dec-08-programmatic-seo-without-spam): How B2B startups use templates and real data to publish dozens of useful pages, and how to avoid thin content penalties.
-- [Dec 9: Backlinks for Small Teams: Digital PR That Works Without an Agency](https://syedcreates.com/thirtydays/dec-09-backlinks-digital-pr-small-teams): Practical link building for B2B startups: linkable assets, data stories, partner links, podcasts and the tactics to avoid.
-- [Dec 10: Measuring SEO Before Revenue Shows Up: The Dashboard and Leading Indicators](https://syedcreates.com/thirtydays/dec-10-measuring-seo-leading-indicators): How to track SEO progress with Search Console and analytics, which leading indicators matter, and what good looks like at 30, 90 and 180 days.
-- [Dec 11: What Is AEO? Answer Engine Optimisation and Why It Runs on SEO](https://syedcreates.com/thirtydays/dec-11-what-is-aeo): Answer engine optimisation explained: how ChatGPT, Perplexity, Gemini and Google AI answers change search, and why SEO is still the base.
-- [Dec 12: How Answer Engines Choose Which Sources to Quote](https://syedcreates.com/thirtydays/dec-12-how-answer-engines-choose-sources): A plain English look at retrieval, passage selection and citations in AI search, and what it means for the pages you publish.
-- [Dec 13: Answer First Writing: The 40 to 60 Word Block That Gets You Quoted](https://syedcreates.com/thirtydays/dec-13-answer-first-content): How to structure pages so answer engines can lift clean, accurate answers: question headings, answer blocks, definitions, lists and tables.
-- [Dec 14: Structured Data for AI Search: The Schema Markup That Matters](https://syedcreates.com/thirtydays/dec-14-structured-data-for-ai-search): Which schema.org types help search and answer engines understand B2B sites: Organization, Person, Article, Product, FAQ, Breadcrumb, and how to add them.
-- [Dec 15: Entity SEO: Make Your Brand a Known Thing to Google and AI](https://syedcreates.com/thirtydays/dec-15-entity-seo-brand-clarity): How to help search and answer engines recognise your brand as a clear entity with consistent descriptions, profiles and relationships.
-- [Dec 16: llms.txt, robots.txt and AI Crawlers: Let the Right Bots In](https://syedcreates.com/thirtydays/dec-16-llms-txt-robots-ai-crawlers): How to manage AI crawlers like GPTBot, OAI-SearchBot, PerplexityBot and ClaudeBot, what llms.txt is, and a sensible default for B2B sites.
-- [Dec 17: Get Cited Where AI Looks: Reviews, Communities, Lists and Expert Mentions](https://syedcreates.com/thirtydays/dec-17-earning-third-party-citations): Answer engines trust what many credible sources agree on. How B2B brands earn mentions on review sites, communities, listicles and publications.
-- [Dec 18: Comparison Pages That AI Quotes: Fair, Specific and Built for Decisions](https://syedcreates.com/thirtydays/dec-18-comparison-pages-ai-quotes): How to write "X vs Y" and alternatives pages that rank, get cited by answer engines, and earn buyer trust by being honest.
-- [Dec 19: How to Track AI Visibility: Share of Answer, Citations and AI Referral Traffic](https://syedcreates.com/thirtydays/dec-19-tracking-ai-visibility): A practical system for measuring AEO: a prompt panel, share of answer, citation tracking, answer accuracy and AI referral traffic in analytics.
-- [Dec 20: The 25 Point AEO Audit: Is Your Site Ready to Be Quoted?](https://syedcreates.com/thirtydays/dec-20-aeo-audit-25-checks): A complete answer engine optimisation audit covering access, content structure, entity clarity, schema, corroboration and measurement.
-- [Dec 21: Traffic Is Vanity, Pipeline Is Sanity: Mapping Content to the Funnel](https://syedcreates.com/thirtydays/dec-21-traffic-to-pipeline-funnel-map): How to connect SEO and AEO content to funnel stages so every page has a job in moving buyers from first visit to revenue.
-- [Dec 22: Calls to Action That Match Intent: Stop Asking Readers to Book a Demo Too Early](https://syedcreates.com/thirtydays/dec-22-calls-to-action-by-intent): How to design CTAs for awareness, consideration and decision pages, with examples, placement rules and the micro conversions that build pipeline.
-- [Dec 23: Lead Magnets That Actually Convert: Tools, Templates and Benchmarks Over Ebooks](https://syedcreates.com/thirtydays/dec-23-lead-magnets-that-convert): Which B2B lead magnets work in 2026, how to build them quickly, and how to gate (or not gate) them without hurting SEO and AEO.
-- [Dec 24: The Anatomy of a B2B Landing Page That Converts](https://syedcreates.com/thirtydays/dec-24-landing-page-anatomy): Section by section: headline, proof, problem, solution, objections, CTA and form, plus the mistakes that quietly kill conversion.
-- [Dec 25: Lead Scoring That Sales Trusts: Fit, Intent and the End of Vanity MQLs](https://syedcreates.com/thirtydays/dec-25-lead-scoring-fit-and-intent): A simple lead scoring model built on company fit and buying intent, how to set thresholds, and how to agree definitions with sales.
-- [Dec 26: Nurture That Converts: Turning Content Subscribers Into Sales Conversations](https://syedcreates.com/thirtydays/dec-26-nurture-email-sequences): How to build a five email nurture sequence for B2B content subscribers and lead magnet downloads, with examples and timing.
-- [Dec 27: Content Inside the Deal: Sales Enablement From Your SEO and AEO Library](https://syedcreates.com/thirtydays/dec-27-content-in-the-sales-process): How to reuse your content to shorten sales cycles: follow up kits, champion packs, objection answers and buyer committee content.
-- [Dec 28: Attribution That Tells the Truth: Self Reported Attribution, UTMs and Pipeline Influence](https://syedcreates.com/thirtydays/dec-28-attribution-self-reported): How to measure the revenue impact of SEO and AEO when buyers research in AI tools and dark social, using self reported attribution and clean tracking.
-- [Dec 29: The Revenue Math of Organic: CAC, Payback and the Business Case for Search](https://syedcreates.com/thirtydays/dec-29-organic-revenue-math): How to calculate organic customer acquisition cost, payback and pipeline targets, and build a business case leadership will fund.
-- [Dec 30: 30 Days Later: The Complete Recap and Your 90 Day Plan for January](https://syedcreates.com/thirtydays/dec-30-recap-and-90-day-plan): A one page recap of the SEO, AEO and funnel series, plus a practical 90 day plan to turn it into pipeline in the new year.
+## 30 Days of Search to Revenue: AEO (Dec 11 to 20, 2026)
+- [Dec 11: What Is AEO? Answer Engine Optimisation](https://syedcreates.com/thirtydays/dec-11-what-is-aeo): Day 11 of 30. Answer engine optimisation explained: how ChatGPT, Perplexity, Gemini and Google AI answers change search, and why SEO is still the base.
+- [Dec 12: How AI Answer Engines Choose Sources to Cite](https://syedcreates.com/thirtydays/dec-12-how-answer-engines-choose-sources): Day 12 of 30. A plain English look at retrieval, passage selection and citations in AI search, and what it means for the pages you publish.
+- [Dec 13: Answer First Writing That Gets You Quoted](https://syedcreates.com/thirtydays/dec-13-answer-first-content): Day 13 of 30. How to structure pages so answer engines can lift clean, accurate answers: question headings, answer blocks, definitions, lists and tables.
+- [Dec 14: Structured Data and Schema for AI Search](https://syedcreates.com/thirtydays/dec-14-structured-data-for-ai-search): Day 14 of 30. The schema.org types that help search and answer engines understand B2B sites: Organization, Person, Article, Product, FAQ and Breadcrumb.
+- [Dec 15: Entity SEO: Make Your Brand Known to AI](https://syedcreates.com/thirtydays/dec-15-entity-seo-brand-clarity): Day 15 of 30. How to help search and answer engines recognise your brand as a clear entity with consistent descriptions, profiles and relationships.
+- [Dec 16: llms.txt, robots.txt and AI Crawlers Explained](https://syedcreates.com/thirtydays/dec-16-llms-txt-robots-ai-crawlers): Day 16 of 30. How to manage AI crawlers like GPTBot, OAI-SearchBot, PerplexityBot and ClaudeBot, what llms.txt is, and a sensible default for B2B sites.
+- [Dec 17: Get Cited by AI: Reviews, Lists, Communities](https://syedcreates.com/thirtydays/dec-17-earning-third-party-citations): Day 17 of 30. Answer engines trust what many credible sources agree on. How B2B brands earn mentions on review sites, communities, listicles and publications.
+- [Dec 18: Comparison Pages That AI Engines Quote](https://syedcreates.com/thirtydays/dec-18-comparison-pages-ai-quotes): Day 18 of 30. How to write "X vs Y" and alternatives pages that rank, get cited by answer engines, and earn buyer trust by being honest.
+- [Dec 19: How to Track AI Visibility and Share of Answer](https://syedcreates.com/thirtydays/dec-19-tracking-ai-visibility): Day 19 of 30. A practical system for measuring AEO: a prompt panel, share of answer, citation tracking, answer accuracy and AI referral traffic in analytics.
+- [Dec 20: The 25 Point AEO Audit for Your Website](https://syedcreates.com/thirtydays/dec-20-aeo-audit-25-checks): Day 20 of 30. A complete answer engine optimisation audit covering access, content structure, entity clarity, schema, corroboration and measurement.
 
-## Insights
-- [Insights](https://syedcreates.com/insights): buyer guides on CNAPP, ASPM, AI-SPM and AI agent security, plus GTM and partner program playbooks.
-- [Fractional PMM in India: When It Works and How to Hire One](https://syedcreates.com/fractional-pmm-india)
-- [How to Build a Partner Program for SaaS That Brings Pipeline, Not Logos](https://syedcreates.com/how-to-build-a-saas-partner-program)
-- [How I’d Evaluate an ASPM Platform If My Real Goal Was Cutting False Positives](https://syedcreates.com/aspm-evaluation-cutting-false-positives)
-- [How I Evaluate an AI SOC Tool for Regulated Environments Without Falling for the Demo](https://syedcreates.com/ai-soc-tool-evaluation-regulated)
-- [Runtime CNAPP vs Agentless CNAPP: Which One Actually Fits Your Team?](https://syedcreates.com/runtime-cnapp-vs-agentless-cnapp)
-- [Is Your Prompt Firewall Stateless? A Guide to Stateful AI Guardrails](https://syedcreates.com/stateful-prompt-firewall)
-- [How I’d Build a CERT-In-Ready Evidence Pipeline for AWS, Azure, GCP, and On-Prem](https://syedcreates.com/cert-in-evidence-pipeline-hybrid-cloud)
-- [I Wouldn’t Buy an AI-SPM Tool Until It Answers These 7 Runtime Security Questions](https://syedcreates.com/ai-spm-7-runtime-security-questions)
-- [The CNAPP Comparison Checklist Enterprise Buyers Actually Need (With Scoring)](https://syedcreates.com/cnapp-comparison-checklist-with-scoring)
-- [How I Explain CNAPP, CSPM, and CWPP to Buyers in 15 Minutes Without Using Vendor Jargon](https://syedcreates.com/cnapp-cspm-cwpp-explained-for-buyers)
-- [How I’d Threat-Model an MCP-Based AI Agent Before It Touches Production Data](https://syedcreates.com/mcp-ai-agent-threat-model)
-- [How I’d Run a 30-Day Shadow AI Discovery Sprint Inside a Mid-Market Enterprise](https://syedcreates.com/30-day-shadow-ai-discovery-sprint)
-- [5 Years of Startup Life: 60 Months, 4 Roles, 1 Journey](https://syedcreates.com/5-years-of-startup-life)
-- [Best GTM consultants for security startups](https://syedcreates.com/best-gtm-consultants-for-security-startups): a scorecard for choosing GTM help for a cybersecurity startup.
-- [Fractional CMO for Dubai SaaS](https://syedcreates.com/fractional-cmo-dubai-saas): fractional marketing leadership for Dubai and GCC SaaS and security companies.
-- [Referral partner program](https://syedcreates.com/referral-partners): referral fees for agencies, fractional CMOs and consultants who send GTM work.
+## 30 Days of Search to Revenue: search to pipeline (Dec 21 to 30, 2026)
+- [Dec 21: Map SEO Content to the Funnel and Pipeline](https://syedcreates.com/thirtydays/dec-21-traffic-to-pipeline-funnel-map): Day 21 of 30. How to connect SEO and AEO content to funnel stages so every page has a job in moving buyers from first visit to revenue.
+- [Dec 22: B2B Calls to Action That Match Search Intent](https://syedcreates.com/thirtydays/dec-22-calls-to-action-by-intent): Day 22 of 30. How to design CTAs for awareness, consideration and decision pages, with examples, placement rules and the micro conversions that build pipeline.
+- [Dec 23: B2B Lead Magnets That Actually Convert](https://syedcreates.com/thirtydays/dec-23-lead-magnets-that-convert): Day 23 of 30. Which B2B lead magnets work in 2026, how to build them quickly, and how to gate (or not gate) them without hurting SEO and AEO.
+- [Dec 24: Anatomy of a B2B Landing Page That Converts](https://syedcreates.com/thirtydays/dec-24-landing-page-anatomy): Day 24 of 30. Section by section: headline, proof, problem, solution, objections, CTA and form, plus the mistakes that quietly kill conversion.
+- [Dec 25: Lead Scoring on Fit and Intent That Sales Trusts](https://syedcreates.com/thirtydays/dec-25-lead-scoring-fit-and-intent): Day 25 of 30. A simple lead scoring model built on company fit and buying intent, how to set thresholds, and how to agree definitions with sales.
+- [Dec 26: B2B Nurture Emails That Start Sales Calls](https://syedcreates.com/thirtydays/dec-26-nurture-email-sequences): Day 26 of 30. How to build a five email nurture sequence for B2B content subscribers and lead magnet downloads, with examples and timing.
+- [Dec 27: Using SEO Content Inside the Sales Process](https://syedcreates.com/thirtydays/dec-27-content-in-the-sales-process): Day 27 of 30. How to reuse your content to shorten sales cycles: follow up kits, champion packs, objection answers and buyer committee content.
+- [Dec 28: Self Reported Attribution for SEO and AEO](https://syedcreates.com/thirtydays/dec-28-attribution-self-reported): Day 28 of 30. How to measure the revenue impact of SEO and AEO when buyers research in AI tools, using self reported attribution and clean UTM tracking.
+- [Dec 29: Organic CAC, Payback and the SEO Business Case](https://syedcreates.com/thirtydays/dec-29-organic-revenue-math): Day 29 of 30. How to calculate organic customer acquisition cost, payback and pipeline targets, and build a business case leadership will fund.
+- [Dec 30: SEO and AEO Recap Plus a 90 Day Plan](https://syedcreates.com/thirtydays/dec-30-recap-and-90-day-plan): Day 30 of 30. A one page recap of the SEO, AEO and funnel series, plus a practical 90 day plan to turn it into pipeline in the new year.
 
-## Writing and resources
-- [The 2026 PMM playbook](https://syedcreates.com/playbook): why the old B2B playbook is dead, six initiatives that drive revenue, and the AI tool stack and agent architecture a PMM lead runs.
-- [Articles on AI security and GTM](https://syedcreates.com/writing): long form articles on CNAPP, shadow AI, prompt firewalls, AI SOC, CERT-In reporting and non human identity.
-- [Blog](https://syedcreates.com/blog): every Medium post. CNAPP, ASPM and AI security buyer guides, GTM lessons, career notes and travel writing.
-- [Posts](https://syedcreates.com/posts): LinkedIn posts, articles, events and videos on AI security, CNAPP, GTM and community.
-- [India PMM Salary 2026](https://syedcreates.com/pmm-salary-2026): product marketing salaries in India by title, experience and city, a free calculator and a PDF guide.
-- [GTM tool directory](https://syedcreates.com/tools): 30 tools behind a B2B security startup's GTM, including Claude, Apollo, Factors.ai, Sales Navigator, Lovable, Brevo and Figma.
-- [Interview prep, Bengaluru](https://syedcreates.com/interview-prep): free interview prep for PMM, partnerships and sales roles in Bengaluru. AI mock interview coach, 30 questions with what interviewers test and how to answer, short videos, and a resume and cover letter builder with PDF export.
-- [AI Job Search Agent](https://syedcreates.com/ai-job-search): setup guide for the open source AI job search framework on Claude Code, which finds roles, tailors CVs and cover letters, and preps interviews
-- [Job board](https://syedcreates.com/jobs): live product marketing, growth and product manager jobs from company career pages, with filters for role, location and seniority.
-- [About](https://syedcreates.com/about): services, GTM journey since 2021 and how Syed builds strategy with AI.
-- [Brand kit](https://syedcreates.com/brand): official logo files (SVG and PNG), fonts (Plus Jakarta Sans, Instrument Serif, Inter, JetBrains Mono), colour palette, approved headshot, short and medium bios, and a PDF brand kit for event organisers and press.
-- [Adventure](https://syedcreates.com/adventure): skydiving over Dubai, the Bengaluru to Ooty road trip, the walk from Najaf to Karbala and travel essays.
-- [In loving memory of Baba and Muma](https://syedcreates.com/parents): tribute to Syed's parents, Syed Mohamed Thaqi (1959 to 2020) and Tasneem Fathima (1968 to 2026), his father's book The Signs in the Holy Quran, and practical ways to honour your own parents.
-- [Newsletter, Pipeline Notes](https://syedhadi.substack.com): one GTM play that moved pipeline, the numbers behind it and the template, every Tuesday.
+## Cloud security buyer guides
+- [ASPM Evaluation Guide: Cut False Positives](https://syedcreates.com/aspm-evaluation-cutting-false-positives): The seven things I would score in any ASPM evaluation when the real goal is fewer, better findings and faster remediation, plus the demo questions to ask.
+- [Runtime CNAPP vs Agentless CNAPP: Which Fits Your Team](https://syedcreates.com/runtime-cnapp-vs-agentless-cnapp): Agentless CNAPP helps you see, runtime CNAPP helps you stop. A practical way to pick the operating model that fits how your team defends cloud workloads.
+- [CERT-In Ready Evidence Pipeline for Hybrid Cloud](https://syedcreates.com/cert-in-evidence-pipeline-hybrid-cloud): A CERT-In ready evidence pipeline for hybrid estates. Log sources per cloud, time discipline, a normalized schema, retention tiers and incident export packs.
+- [CNAPP Comparison Checklist With Scoring](https://syedcreates.com/cnapp-comparison-checklist-with-scoring): A copyable 0 to 5 CNAPP evaluation worksheet with weighted categories, buyer questions, proof artifacts and a two week proof of value plan.
+- [CNAPP vs CSPM vs CWPP Explained for Buyers](https://syedcreates.com/cnapp-cspm-cwpp-explained-for-buyers): CNAPP vs CSPM vs CWPP in plain English. The 15 minute diagnostic I run with buyers to decide which category actually closes their gap.
 
-## Calculator menu
-All calculators sit under the Calculator item in the site navigation: Salary Growth Calculator, Loan EMI and Prepay Planner, BMI and Healthy Habits, Car Mileage and Running Cost, FIRE Calculator India, Mutual Fund Returns, PMM Salary Calculator, Qums Calculator, plus the SEO and AEO Score, AI Visibility Checker, GTM Health Check and Partner Readiness Score.
+## AI security buyer guides
+- [How to Evaluate an AI SOC Tool in Regulated Firms](https://syedcreates.com/ai-soc-tool-evaluation-regulated): Seven tests and a 30 day proof of value for AI SOC tools in banks, healthcare and government, built around evidence, approvals, air gapped deployment and preven
+- [Stateful Prompt Firewall: A Guide to AI Guardrails](https://syedcreates.com/stateful-prompt-firewall): Multi turn attacks beat per prompt guardrails. Why the unit of inspection has to move from the prompt to the session, and what a stateful prompt firewall tracks
+- [7 Runtime Security Questions Before Buying AI-SPM](https://syedcreates.com/ai-spm-7-runtime-security-questions): Seven runtime security questions that separate AI-SPM platforms that stop threats from ones that only report them, covering agents, Kubernetes and air gapped de
+- [How to Threat Model an MCP Based AI Agent](https://syedcreates.com/mcp-ai-agent-threat-model): An MCP security threat model for AI agents. Trust boundaries, five failure classes and the one page worksheet I would use before granting production access.
+- [30 Day Shadow AI Discovery Sprint Plan](https://syedcreates.com/30-day-shadow-ai-discovery-sprint): A 30 day shadow AI risk audit playbook. Discover AI usage, classify data flows, build a risk register and add guardrails without slowing the business down.
+
+## GTM, product marketing and partner playbooks
+- [How to Build a SaaS Partner Program That Brings Pipeline](https://syedcreates.com/how-to-build-a-saas-partner-program): A practical guide to building a SaaS partner program. Pick the right partner types, recruit fewer and better partners, enable them and run joint pipeline you ca
+
+## Free GTM, SEO and AEO tools
+- [GTM and Marketing Tools I Actually Use](https://syedcreates.com/tools): 30 tools behind the GTM of a B2B security startup: Claude, Apollo, Factors.ai, Sales Navigator, Lovable, Brevo, LLMLabs, Figma and more, with how each is used.
+- [Claude Skills for Marketers | GTM, SEO and Content Pack](https://syedcreates.com/skill-pack): Claude skills for marketers and GTM teams: prompt polisher, humanizer, company research, SEO blog grader and content calendar. Install in Claude or Claude Code.
+- [SEO and AEO Score Checker: Free Website Audit With DR](https://syedcreates.com/seo-aeo-score): Paste a URL and get an SEO score, an AEO score for AI answer engines, your Domain Rating from OpenSEO and a prioritised list of fixes. Free, no sign up.
+- [Partner Program Readiness Score for B2B SaaS](https://syedcreates.com/partner-readiness-score): Free partner program readiness score for SaaS and security companies. Answer 10 questions and see if your partner program is ready to bring pipeline.
+- [GTM Health Check: A 2 Minute Go To Market Quiz](https://syedcreates.com/gtm-health-check): Free GTM health check for B2B SaaS and security startups. Answer 10 questions about ICP, positioning, pipeline and tracking and get your score.
+- [Company Research Tool: ARR, Competitors and Gaps](https://syedcreates.com/company-research): Paste a company homepage and get market cap, HQ, headcount, customers, ARR, competitors, pain points and missed revenue on one page, with a PDF.
+- [AI Visibility Checker: Will ChatGPT and Gemini Cite You?](https://syedcreates.com/ai-visibility-checker): Free AI visibility checker for B2B brands. Answer 10 questions and get a score for how likely ChatGPT, Gemini, Perplexity and AI Overviews are to cite you.
+
+## Free calculators (India)
+- [Salary Growth Calculator India: Hike, Savings and Corpus](https://syedcreates.com/salary-calculator): Free salary growth calculator for India. Enter in hand salary, spends and increment to see salary, savings and corpus over 45 years, then get the PDF by email.
+- [Khums Calculator (Qums) for Shia Muslims: Free and Easy](https://syedcreates.com/qums): Free Shia Qums (Khums) calculator. Add your savings, remove exempt money and see the 20% Qums, Sahm e Imam and Sahm e Sadat in seconds.
+- [Top 50 Mutual Funds in India: Returns and SIP Calculator](https://syedcreates.com/mutual-fund-returns-calculator): Track 5, 10, 15 and 20 year returns of 50 popular Indian mutual funds across large, mid, small cap, index, hybrid and debt, and project your SIP.
+- [EMI Calculator India: Home and Car Loan Prepayment Planner](https://syedcreates.com/loan-calculator): EMI calculator for home, car and personal loans in India. See EMI, total interest and how prepayments or a higher EMI close the loan years earlier.
+- [FIRE Calculator India: Retire Early Number and SIP Needed](https://syedcreates.com/fire-calculator): Free FIRE calculator for India. Find your FIRE number, the SIP you need and the age you can retire early with mutual funds and NSE or BSE stocks.
+- [Car Mileage Calculator India: Fuel Cost Per Month and Per Km](https://syedcreates.com/car-mileage-calculator): Car mileage calculator for India. Enter km per month, km per litre and petrol price to get litres, fuel cost per month, cost per km and yearly running cost.
+- [Free Calculators India: EMI, SIP, FIRE, BMI, Mileage](https://syedcreates.com/calculator): Free India calculators in one place: loan EMI and prepayment, SIP and mutual fund returns, FIRE, salary growth, BMI, car mileage, Khums and GTM scorecards.
+- [BMI Calculator India: Asian Cut Offs and Healthy Habits Plan](https://syedcreates.com/bmi-calculator): BMI with Indian cut offs, waist to height ratio, optional BP, sugar and SGPT checks, a start and stop doing plan and a 7 day habits tracker. Free PDF.
+
+## Careers, jobs and migration
+- [Canada Map for IT Careers: Jobs, Pros and Cons](https://syedcreates.com/canada): Animated map of Canada with every province, territory and tech city. See what makes Canada unique, IT careers and pay, and the pros and cons in 2026.
+- [PTE, IELTS General and TEF Canada Preparation Guide 2026](https://syedcreates.com/pte-tef-preparation-guide): PTE, IELTS General or TEF Canada? Exact scores for each Australia and Canada PR points level, formats, fees in India, band 9 tips, free mock tests and videos.
+- [Australia PR Points and Canada CRS Calculator 2026](https://syedcreates.com/pr-points-calculator): Free Australia PR points calculator (189, 190, 491) and Canada CRS calculator with the 3 Nov 2026 rules. Get your best visa route and an emailed report.
+- [Software Jobs for Students: Find Your Top 3 Roles](https://syedcreates.com/software-careers-for-students): Free career quiz for college students. Explore 28 software roles, from engineering and AI to sales and design, and get your top 3 matches.
+- [India PMM Salary 2026 Benchmarks and Calculator](https://syedcreates.com/pmm-salary-2026): Product marketing salaries in India for 2026 by title, experience and city, a free PMM salary calculator and a downloadable PDF guide.
+- [Growth, PMM and Product Manager Jobs | Live Job Board](https://syedcreates.com/jobs): Live product marketing, growth and product manager jobs in India and remote, with filters for location, seniority and salary. Apply on the employer site.
+- [Interview Prep: PMM, Partnerships and Sales Jobs, Bengaluru](https://syedcreates.com/interview-prep): Free interview prep for PMM, partnerships and sales roles in Bengaluru: AI mock interview coach, 30 questions with answers, short videos and a resume builder.
+- [Free Career and Interview PDFs to Download](https://syedcreates.com/downloads): Free PDFs from Syed Hadi: 30 interview questions with answers, the interview and offer playbook, the India PMM salary guide and the AI job search setup guide.
+- [AI Job Search Agent on Claude Code | Open Source Guide](https://syedcreates.com/ai-job-search): Open source AI job search agent on Claude Code. It finds roles, scores fit, tailors your CV and cover letter, and preps interviews. Setup guide inside.
+
+## Hubs and indexes
+- [30 Days of Search to Revenue: SEO, AEO and Funnel](https://syedcreates.com/thirtydays): A free 30 day series for December 2026: 10 days of SEO, 10 days of AEO for AI search, and 10 days turning traffic into leads, pipeline and revenue.
+- [Articles on AI Security and GTM](https://syedcreates.com/writing): Ten long form articles on CNAPP, shadow AI, prompt firewalls, AI SOC, CERT-In reporting and non human identity, written through a GTM lens.
+- [Work: Product Marketing, Partnerships, GTM and AI Systems](https://syedcreates.com/work): What Syed Hadi does and the outcomes behind it: product marketing, channel partnerships, GTM strategy, pipeline, events and AI systems for GTM.
+- [LinkedIn Posts on AI Security and GTM](https://syedcreates.com/posts): Posts, articles, events and videos from Syed Hadi on LinkedIn about AI security, CNAPP, GTM and community, collected in one searchable grid.
+- [Portfolio: Case Studies, GTM Engine, Events and Writing](https://syedcreates.com/portfolio): Everything Syed Hadi has shipped: case studies, the GTM engine, events and talks, AI systems, recognition, the B2B playbook and long form writing.
+- [B2B Marketing Playbook for 2026](https://syedcreates.com/playbook): Why the old B2B playbook is dead, six initiatives that drive revenue, the AI tool stack and agent architecture a PMM lead runs in 2026.
+- [Insights on AI Security, CNAPP and GTM](https://syedcreates.com/insights): Buyer guides on CNAPP, ASPM, AI-SPM and AI agent security, plus GTM, product marketing and partner program playbooks by Syed Hadi.
+- [Blog on AI Security, GTM and Career](https://syedcreates.com/blog): Every Medium post by Syed Hadi: CNAPP, ASPM and AI security buyer guides, GTM lessons, career notes and travel writing, updated as new posts go live.
+
+## About Syed
+- [In Loving Memory of Baba and Muma](https://syedcreates.com/parents): A tribute to Syed Mohamed Thaqi (1959 to 2020) and Tasneem Fathima (1968 to 2026), and a gentle push to love, thank and honour your own parents today.
+- [5 Years of Startup Life: 60 Months, 4 Roles, 1 Journey](https://syedcreates.com/5-years-of-startup-life): From QA engineer to product marketing lead in five years at startups. The roles, the pivots and the lessons for anyone early in a B2B tech career.
+- [Schedule a Meeting with Syed Hadi | Get Your GTM Plan](https://syedcreates.com/schedule-meeting): Schedule a free call with Syed Hadi on GTM, product marketing, AEO and SEO or content. Leave with a draft 90 day plan, whether we work together or not.
+- [Privacy Policy and Support](https://syedcreates.com/privacy): How syedcreates.com and the Just Calculate app handle your data. Calculators run on your device, with no accounts, ads or tracking in the app.
+- [Brand Kit: Syed Hadi Logo, Fonts, Colours and Headshot](https://syedcreates.com/brand): Syed Hadi brand kit: logo files in SVG and PNG, fonts, colour palette, approved headshot, bio and a PDF kit for event organisers and press.
+- [Adventure: Skydiving, Road Trips and Travel by Syed Hadi](https://syedcreates.com/adventure): Freefall over Dubai, a drive from Bengaluru to Ooty, a 100 km walk from Najaf to Karbala and essays from Iran, Mecca and Medina. Syed Hadi off duty.
+- [About Syed Hadi, Product Marketing Lead](https://syedcreates.com/about): Syed Hadi leads product marketing and channel partnerships at AccuKnox. Services, GTM journey since 2021 and how he builds strategy with AI.
+- [Syed Hadi | GTM and Growth Consultant for B2B SaaS](https://syedcreates.com/): GTM, growth, product marketing and partner programs for B2B SaaS and security startups. Fixed scope 30, 45 or 90 day builds. Book a free 30 minute call.
+
+## Good to know
+- Free website and GTM audit: request it on any service page at #free-audit. A short Loom walkthrough with the three changes to make first, usually within two working days.
+- Claude skills install: upload the zip in Claude settings, or copy the folder to ~/.claude/skills for Claude Code. Details at https://syedcreates.com/skill-pack#install
+- Calculators: every calculator sits under the Calculator item in the site navigation and on https://syedcreates.com/calculator, each with a free PDF report.
+- Short links: /book (schedule a call), /fire, /emi, /salary, /mf, /skills, /cases, /linkedin, /substack.
 
 ## Contact
-- Email: ssyedhadi14@gmail.com
 - Book a call: https://syedcreates.com/schedule-meeting
-- Sitemap: https://syedcreates.com/sitemap.xml
+- Email: ssyedhadi14@gmail.com
 - LinkedIn: https://www.linkedin.com/in/syedhadii/
-- [Privacy policy and support](https://syedcreates.com/privacy): what the site collects, how the free tools handle data, and how to get support.
-
-## Section hubs
-- [Growth in a box](https://syedcreates.com/growth-in-a-box): the six fixed scope engagements (GTM + PMM, GTM, PMM, AEO/SEO, content, partner revenue).
-- [Work](https://syedcreates.com/work): product marketing, channel partnerships, GTM strategy, demand and pipeline, community and events, AI systems for GTM.
-- [Portfolio](https://syedcreates.com/portfolio): case studies, GTM engine, events, AI systems, recognition, playbook, writing, about.
-
-## For students
-- [Software careers for students](https://syedcreates.com/software-careers-for-students): 28 software industry roles explained for college students (engineering, data and AI, security, product, design, sales, marketing, operations) with skills, first job titles, a 30 day starter project each, and a 10 question quiz that returns the top 3 matching roles.
+- Newsletter, Pipeline Notes: https://syedhadi.substack.com
+- Sitemap: https://syedcreates.com/sitemap.xml
 
 ## Full text
 - [llms-full.txt](https://syedcreates.com/llms-full.txt): every public page of the site as plain text, for AI assistants.
-- [Downloads](https://syedcreates.com/downloads): four free PDFs: the India PMM salary guide 2026, the AI job search setup guide, 30 interview questions with answers and the interview loop and offer playbook
