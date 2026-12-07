@@ -181,6 +181,8 @@ KW = {
                    ["PR points", "CRS score", "Express Entry", "points test", "skilled migration", "CRS"]),
     "pte-tef-preparation-guide": ("PTE preparation", ["TEF Canada preparation", "IELTS General Training", "PTE score for PR"], "career",
                    ["PTE Academic", "PTE Core", "TEF Canada", "IELTS General", "IELTS", "PTE"]),
+    "ielts": ("free IELTS General Training course", ["IELTS mock test free", "IELTS General practice test", "IELTS band score"], "career",
+                   ["IELTS mock test", "IELTS practice test", "free IELTS course"]),
     "canada": ("Canada IT jobs", ["tech jobs in Canada", "move to Canada for IT", "Canada provinces for tech"], "career",
                    ["Canada", "IT jobs in Canada", "tech jobs in Canada"]),
     "interview-prep": ("interview preparation", ["PMM interview questions", "AI mock interview", "resume builder"], "career",
