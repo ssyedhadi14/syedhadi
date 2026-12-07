@@ -12,7 +12,7 @@ import os
 import re
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site")
-NEWV = "20261207a"
+NEWV = "20261207b"
 
 IC = {
     "coins": '<circle cx="9" cy="9" r="5"/><path d="M14.5 9.5A5 5 0 1 1 9.5 15"/>',

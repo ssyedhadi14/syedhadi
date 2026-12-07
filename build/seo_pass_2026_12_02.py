@@ -148,7 +148,7 @@ FAQS = {
         ("Where was the work done?", "At AccuKnox, a cloud and AI security startup, where Syed leads product marketing and channel partnerships."),
     ],
     "/events": [
-        ("Which events are on the page?", "KubeCon India, BSides Bangalore, the CNCF day at NetApp, the GrowthX GTM Deep Dive, Marketing After Hours and Black Hat India, with photos and notes from each."),
+        ("Which events are on the page?", "The LinkedIn Sales Navigator workshop, Black Hat India, KubeCon India, BSides Bangalore, the CNCF day at NetApp, the GrowthX GTM Deep Dive and Marketing After Hours, with photos and notes from each."),
         ("What happened at Black Hat India?", "Black Hat landed in India for the first time. Team AccuKnox was there, with a keynote by Nathan Hamiel, Frost and Sullivan analysts Heena Juneja and Pranav on stage, and the Semperis India screening of Midnight in the War Room."),
         ("Where can I see what is coming next?", "The Next on the calendar section lists the upcoming rooms and meetups."),
     ],

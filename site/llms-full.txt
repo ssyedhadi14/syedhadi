@@ -2573,11 +2573,15 @@ Summary: Photos and notes from KubeCon India, BSides Bangalore, the CNCF day at 
 
 # Events, Talks and Meetups in 2026 Stages, booths and full rooms.
 
-Stages, booths, meetups and community days from 2026. The 2026 list has seven events, including KubeCon India, BSides Bangalore, the CNCF day at NetApp, the GrowthX GTM Deep Dive and Marketing After Hours, with photos and notes from each room and what is next on the calendar.
+Stages, booths, meetups and community days from 2026. The 2026 list has nine events, including the LinkedIn Sales Navigator workshop, KubeCon India, BSides Bangalore, the CNCF day at NetApp, the GrowthX GTM Deep Dive and Marketing After Hours, with photos and notes from each room and what is next on the calendar.
 
-## Seven events, talks and meetups in 2026
+## Nine events, talks and meetups in 2026
 
 From a stage at Marketing After Hours to hosting the GrowthX community.
+
+### LinkedIn Sales Navigator workshop
+
+4 Dec 2026, LinkedIn office, Bengaluru. An exclusive Sales Navigator workshop at the LinkedIn Bengaluru office. Since 2023, most of AccuKnox's outbound revenue has come from LinkedIn outreach, so this one was about levelling up the outbound playbook with the LinkedIn team.
 
 ### Black Hat India, first edition
 
@@ -2623,7 +2627,7 @@ AccuKnox and DXR Cyber on mapping pen test findings to ASPM, CWPP and runtime en
 
 Q: Which events are on the page?
 
-KubeCon India, BSides Bangalore, the CNCF day at NetApp, the GrowthX GTM Deep Dive, Marketing After Hours and Black Hat India, with photos and notes from each.
+The LinkedIn Sales Navigator workshop, Black Hat India, KubeCon India, BSides Bangalore, the CNCF day at NetApp, the GrowthX GTM Deep Dive and Marketing After Hours, with photos and notes from each.
 
 Q: What happened at Black Hat India?
 
@@ -16178,6 +16182,10 @@ Syed has been one of the smartest individuals I have led inside an organisation 
 ## Rooms I Have Filled
 
 Less theory, more hands on. Meetups, labs and simulations with practitioners and founders.
+
+### LinkedIn Sales Navigator Workshop
+
+An exclusive Sales Navigator workshop at the LinkedIn Bengaluru office on levelling up the AccuKnox outbound playbook. 4 Dec 2026.
 
 ### Black Hat India, First Edition
 
