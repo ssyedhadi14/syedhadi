@@ -9,11 +9,11 @@ const SCHEDULE = {
   "fire-math-epf-ppf-nps": "2026-11-19T03:30:00Z",
   "one-line-positioning-test": "2026-11-24T03:30:00Z",
   "partner-programs-that-ship-pipeline": "2026-12-01T03:30:00Z",
-  "2m-pipeline-100k-budget": "2026-12-08T03:30:00Z",
-  "23-content-types-5-that-sold": "2026-12-15T03:30:00Z",
-  "salary-in-2046": "2026-12-17T03:30:00Z",
-  "gtm-lessons-from-leaders-2026": "2026-12-22T03:30:00Z",
-  "0-to-10m-10-lessons": "2026-12-29T03:30:00Z"
+  "2m-pipeline-100k-budget": "2026-12-06T18:30:00Z",
+  "23-content-types-5-that-sold": "2026-12-06T18:30:00Z",
+  "salary-in-2046": "2026-12-06T18:30:00Z",
+  "gtm-lessons-from-leaders-2026": "2026-12-06T18:30:00Z",
+  "0-to-10m-10-lessons": "2026-12-06T18:30:00Z"
 };
 
 function futureSlugs(now) {
