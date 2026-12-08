@@ -17,6 +17,9 @@ SKILLS = [
       ("tU7VNrgCJdU", "15 Listening Tips & Tricks for IELTS Band 9", "E2 IELTS"),
       ("jWxeXGyP7-g", "IELTS Listening Practice: What You NEED to Know", "IELTS Advantage"),
       ("q7xCHfDRdug", "The ONLY IELTS Listening Course You Need", "IELTS Advantage"),
+      ("DhgxUk9gWxI", "IELTS Listening Tips and Tricks: How I got a band 9", "Fastrack IELTS"),
+      ("SYHWCn0GqCw", "How Do I Get Band 9 in IELTS Listening?", "IELTS Advantage"),
+      ("6WzzD-qGN2k", "I Got Band 9 in 3 Weeks: IELTS Listening tips", "Rachel Joy"),
     ],
     "tips": [
       "Use every pause to read ahead. Underline the key word in each question and predict the answer type: a number, a name, a noun, a plural.",
@@ -47,6 +50,9 @@ SKILLS = [
       ("KadZ3KYzM0I", "15 Reading Tips for IELTS Academic & IELTS General", "E2 IELTS"),
       ("MytFO2fFiXY", "Reading IELTS Tips and Tricks (Academic & General Training)", "Complete Test Success"),
       ("cNA8KkttaEY", "IELTS Reading Tips and Common Questions", "Fastrack IELTS"),
+      ("apOCnYpR-9g", "This Band 9 IELTS Reading Strategy Changes Everything", "IELTS Advantage"),
+      ("OtmUQwPVLko", "The Only IELTS Reading Course You Need", "IELTS Advantage"),
+      ("eWwbUhQCzMc", "IELTS Reading: 12 Tips and Tricks to Score 9 Bands", "Yash Mittra, YMGrad"),
     ],
     "tips": [
       "Split your hour: about 15 minutes for Section 1, 20 for Section 2 and 25 for Section 3, the longest text.",
@@ -79,6 +85,9 @@ SKILLS = [
       ("XjWZozpvyKk", "IELTS Writing Task 1: Start Your Letter the Right Way", "IELTS Advantage"),
       ("EOBD9iNjeCU", "7 Things My Band 7+ IELTS Writing Students Have In Common", "IELTS Advantage"),
       ("NgfuqjTK-Ws", "The Most Common Reason People Fail IELTS Writing", "IELTS Advantage"),
+      ("5o_oph2vhGM", "Band 9 IELTS Writing Sample: Exam Tips and Tricks", "E2 IELTS"),
+      ("zdZ_pq6Uy0o", "How to Write a Band 9 Essay (Task 2)", "TED-IELTS"),
+      ("eE-K6Jg1a4E", "IELTS Writing Task 2 Band 9 Sample Essay", "IELTS with Ralph"),
     ],
     "tips": [
       "Do Task 2 first if you tend to run out of time. It is worth twice as many marks as Task 1.",
@@ -110,6 +119,9 @@ SKILLS = [
       ("TnPsrlxITmI", "Don't Make THIS Mistake in IELTS Speaking", "IELTS Advantage"),
       ("EbfM8XClyoU", "IELTS Speaking Part 2 Strategy", "IELTS Advantage"),
       ("WVkeEFs1hUo", "Band 9 IELTS Speaking test sample: Part 3", "IELTS by IDP"),
+      ("9gWxx1ntHTs", "IELTS Speaking Band 9 Sample Test", "Oxford Online English"),
+      ("gfKS-p7thDU", "Band 9.0 IELTS Practice Speaking Exam", "IELTS Advantage"),
+      ("RPwsAmKlY0Y", "IELTS Speaking Band 9 Computer-based Mock Exam", "GeneralEnglishHelp"),
     ],
     "tips": [
       "Part 1: answer, then add one reason or example. Two or three sentences is ideal; one word is too short.",
@@ -158,6 +170,7 @@ def panel(s, first):
     return f'''
       <div class="ix-res-panel" id="res-{s["id"]}" role="tabpanel" aria-labelledby="res-tab-{s["id"]}"{hidden}>
         <p class="ix-res-intro"><span class="ix-tag">{e(s["meta"])}</span> {e(s["intro"])}</p>
+        <a class="ix-cheat" href="/downloads/ielts/ielts-{s["id"]}-cheat-sheet.pdf" download data-track="ielts_cheatsheet_{s["id"]}"><span class="ix-cheat-ic" aria-hidden="true">PDF</span><span><b>{e(s["name"])} cheat sheet</b><small>One page: format, band scores, band 9 tips, traps and a 7 day plan</small></span><span class="ix-cheat-dl">Download</span></a>
         <h3>Watch</h3>
         <div class="ix-yt-grid">{vids}</div>
         <div class="ix-res-cols">
@@ -176,7 +189,7 @@ def build():
     return f'''<!-- RESOURCES:START -->
 <section class="bx-sec ix-sec" id="resources">
   <div class="wrap">
-    <div class="ix-sec-h"><p class="eyebrow">Resources</p><h2>Videos, band 9 tips and an action plan for each skill</h2><p>Pick a skill. Each one has hand-picked free videos, the tips that matter most at band 8 and 9, a few smart tricks, and a short action plan that links straight to the lessons, drills and tests on this page.</p></div>
+    <div class="ix-sec-h"><p class="eyebrow">Resources</p><h2>Cheat sheets, videos, band 9 tips and an action plan for each skill</h2><p>Pick a skill. Each one has a one page PDF cheat sheet, the most watched band 9 videos, the tips that matter most at band 8 and 9, a few smart tricks, and a short action plan that links straight to the lessons, drills and tests on this page.</p></div>
     <div class="ix-res-tabs" role="tablist" aria-label="Choose a skill">{tabs}</div>{panels}
     <p class="ix-note">Videos are from independent IELTS teachers and IDP, shown with their channel name and played from YouTube only when you press play. No trick replaces practice: the fastest route to a higher band is timed tests plus careful review.</p>
   </div>

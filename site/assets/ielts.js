@@ -19,7 +19,7 @@
     if (mem) return mem;
     try { mem = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { mem = {}; }
     mem.lessons = mem.lessons || {}; mem.plan = mem.plan || {}; mem.results = mem.results || []; mem.drills = mem.drills || {};
-    mem.track = mem.track || null; mem.trackStart = mem.trackStart || {}; mem.target = mem.target || null;
+    mem.track = D.tracks[mem.track] ? mem.track : null; mem.trackStart = mem.trackStart || {}; mem.target = mem.target || null;
     return mem;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} if (window.IX_CLOUD) window.IX_CLOUD.queue(); }
@@ -134,6 +134,7 @@
     el.innerHTML = head + '<div class="ix-days">' + days + '</div><div class="ix-track-other" hidden>' + chooser + "</div>";
   }
   function setTrack(k) {
+    if (!D.tracks[k]) return;
     var m = load(); m.track = k; if (!m.trackStart[k]) m.trackStart[k] = Date.now();
     save(); renderTracks(); renderDash(); track("ielts_track", { track: k });
   }
@@ -456,7 +457,14 @@
       body.innerHTML = aiLoading("Marking your writing", "The AI examiner is reading your letter and essay against the four official criteria. This usually takes 20 to 40 seconds.");
       body.scrollTop = 0;
       var payload = { task1: { prompt: cur[1].prompt, bullets: cur[1].bullets, tone: cur[1].tone, text: txt1 }, task2: { prompt: cur[2].prompt, text: txt2 } };
+      var send = function () {
+      body.innerHTML = aiLoading("Marking your writing", "The AI examiner is reading your letter and essay against the four official criteria. This usually takes 20 to 40 seconds.");
       c.api("assess/writing", { method: "POST", body: JSON.stringify(payload) }).then(function (j) {
+        if (j._status === 401) {
+          body.innerHTML = '<div class="ix-result"><p class="ix-warn">Your session ended before we could mark this. Sign in again and it will be marked straight away; your letter and essay are kept.</p><button type="button" class="btn ix-btn-main" id="ix-resend">Sign in and mark my writing</button></div>';
+          $("#ix-resend").onclick = function () { c.reauth(send); };
+          c.reauth(send); return;
+        }
         if (!j.ok) return selfScore(txt1, txt2, j.error || "AI marking is not available right now.");
         var rep = j.report, t1 = rep.tasks[0].crit, t2 = rep.tasks[1].crit;
         var mix = function (a, b) { return Math.round(((a || 0) + 2 * (b || 0)) / 3 * 2) / 2; };
@@ -466,6 +474,8 @@
         if (next) setSubmit("See full test result", function () { next({ skill: "writing", band: rep.band }); });
         else setSubmit("Close", closeRunner);
       }).catch(function () { selfScore(txt1, txt2, "We could not reach the AI examiner. Check your connection."); });
+      };
+      send();
     };
     var selfScore = function (txt1, txt2, notice) {
       var a1 = analyse(txt1, 1, cur[1].tone), a2 = analyse(txt2, 2);
@@ -587,6 +597,7 @@
         var i = have[k], p = parts[i];
         body.innerHTML = aiLoading("Listening to your answers", "Turning " + PART_NAMES[i] + " into text (" + (k + 1) + " of " + have.length + ").");
         c.api("transcribe", { method: "POST", body: p.blob, headers: { "Content-Type": p.blob.type || "audio/webm" } }).then(function (j) {
+          if (j._status === 401) { body.innerHTML = '<p class="ix-warn">Your session ended. Sign in again and we will mark your recording; nothing is lost.</p>'; c.reauth(nextPart); return; }
           if (!j.ok) throw new Error(j.error || "Transcription failed");
           texts[i] = j.text || ""; k++; nextPart();
         }).catch(function (e) { selfScoreSpeaking((e && e.message) || "We could not transcribe your recording."); });
@@ -595,6 +606,7 @@
         body.innerHTML = aiLoading("Marking your speaking", "The AI examiner is scoring fluency, vocabulary, grammar and pronunciation.");
         var payload = { parts: have.map(function (i) { return { name: PART_NAMES[i], seconds: Math.round(parts[i].seconds), questions: partQs[i], transcript: texts[i] }; }) };
         c.api("assess/speaking", { method: "POST", body: JSON.stringify(payload) }).then(function (j) {
+          if (j._status === 401) { body.innerHTML = '<p class="ix-warn">Your session ended. Sign in again and we will mark your speaking; nothing is lost.</p>'; c.reauth(assess); return; }
           if (!j.ok) return selfScoreSpeaking(j.error || "AI marking is not available right now.");
           var rep = j.report;
           addResult({ skill: "speaking", label: "Speaking (AI marked)", band: rep.band, raw: null, rid: rep.id, src: "ai", crit: rep.crit });
@@ -779,6 +791,7 @@
     var c = cloud(); if (!c) return Promise.resolve(null);
     var wrong = wrongList(rows, types);
     return c.api("assess/objective", { method: "POST", body: JSON.stringify({ skill: skill, raw: r.raw, band: r.band, wrong: wrong }) }).then(function (j) {
+      if (j._status === 401) return { error: "Your session ended, so AI insights were skipped. Your score is saved in this browser and syncs when you sign in again." };
       if (!j.ok) return { error: j.error || "AI insights are not available right now." };
       r.rid = j.report.id; r.src = r.src || "auto"; save(); renderDash();
       return j.report;
@@ -799,6 +812,7 @@
     body.innerHTML = aiLoading("Loading your report", "Fetching the saved feedback from your account.");
     setSubmit("Close", closeRunner);
     c.api("report/" + rid).then(function (j) {
+      if (j._status === 401) { closeRunner(); c.reauth(function () { openReport(rid); }); return; }
       body.innerHTML = j.ok ? renderReport(j.report) : '<p class="ix-muted">This report could not be loaded.</p>';
     }).catch(function () { body.innerHTML = '<p class="ix-muted">This report could not be loaded. Check your connection.</p>'; });
   }
@@ -816,6 +830,7 @@
     var go = function () {
       c.api("coach", { method: "POST", body: "{}" }).then(function (j) {
         coach.busy = false;
+        if (j._status === 401) { renderCoach(); c.reauth(refreshCoach); return; }
         if (j.ok) coach.data = j.coach; else coach.err = j.error || "The coach is not available right now.";
         renderCoach();
       }).catch(function () { coach.busy = false; coach.err = "The coach is not available right now."; renderCoach(); });
@@ -864,8 +879,8 @@
     });
     el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Band scores over time for each skill; the full list is in All attempts below">' + g + '</svg><div class="ix-tip" hidden></div>';
     if (lg) lg.innerHTML = used.map(function (si) { return '<span><i class="s' + si + '"></i>' + SERIES[si][1] + "</span>"; }).join("");
-    var tip = $(".ix-tip", el), svg = $("svg", el);
     var show = function (pt) {
+      var tip = $(".ix-tip", el), svg = $("svg", el); if (!tip || !svg) return;
       if (!pt) { tip.hidden = true; return; }
       var c = pt.querySelector(".ix-dot"), r = svg.getBoundingClientRect(), sc = r.width / W;
       tip.textContent = pt.getAttribute("data-tip"); tip.hidden = false;
@@ -874,8 +889,12 @@
     };
     el.onmouseover = function (e) { show(e.target.closest(".ix-pt")); };
     el.onmouseleave = function () { show(null); };
-    el.onfocusin = function (e) { show(e.target.closest(".ix-pt")); };
-    el.onfocusout = function () { show(null); };
+    if (!el._ixFocus) {
+      el._ixFocus = true;
+      el.addEventListener("focusin", function (e) { el._ixShow && el._ixShow(e.target.closest(".ix-pt")); });
+      el.addEventListener("focusout", function () { el._ixShow && el._ixShow(null); });
+    }
+    el._ixShow = show;
   }
 
   /* ---------- full test flow ---------- */
@@ -953,8 +972,8 @@
     var rp = e.target.closest("[data-report]");
     if (rp) { openReport(rp.getAttribute("data-report")); return; }
     if (e.target.closest("#ix-coach-go")) { refreshCoach(); return; }
-    var tb = e.target.closest("[data-track]");
-    if (tb) { var tk = tb.getAttribute("data-track"); guard(function () { setTrack(tk); var sec = $("#tracks"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" }); }); return; }
+    var tb = e.target.closest("button[data-track]");
+    if (tb && D.tracks[tb.getAttribute("data-track")]) { var tk = tb.getAttribute("data-track"); guard(function () { setTrack(tk); var sec = $("#tracks"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" }); }); return; }
     if (e.target.closest("[data-track-switch]")) { var o = $(".ix-track-other"); if (o) o.hidden = !o.hidden; return; }
     if (e.target.closest("[data-track-restart]")) {
       var mm = load(), tr = mm.track; if (!tr || !confirm("Restart the " + D.tracks[tr].name + "? Your ticks for this track are cleared; lessons and scores stay.")) return;

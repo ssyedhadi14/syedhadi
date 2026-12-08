@@ -15,13 +15,13 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(os.path.dirname(HERE), "site")
 URL = "https://syedcreates.com/ielts"
-TITLE = "Free IELTS General Training Course and Mock Tests 2026"
+TITLE = "IELTS General Training Course, Mock Tests and AI Marking 2026"
 DESC = ("Free IELTS General Training course: 16 lessons, timed mock tests, AI marking for Writing and "
         "Speaking, band 9 tips, videos and 5, 10 or 30 day plans.")
 MODIFIED = "2026-12-08"
 OG_IMG = "https://syedcreates.com/img/covers/og/ielts.jpg"
-CSS_V = "20261208d"
-JS_V = "20261208d"
+CSS_V = "20261208e"
+JS_V = "20261208e"
 
 FAQ = [
     ("Is this IELTS course really free?", "Yes. Every lesson, drill, mock test, AI marking report, video list and learning track is free, with no paywall. Lessons, key facts and resources are open to everyone; the tests, drills and tracking need a quick Google sign-in so your scores and feedback are saved to your own account."),
@@ -79,7 +79,7 @@ def jsonld():
          "author": {"@id": "https://syedcreates.com/#person"},
          "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMG},
          "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["#key-facts .ix-answer"]}},
-        {"@type": "Course", "@id": URL + "#course", "name": "Free IELTS General Training Course and Mock Tests",
+        {"@type": "Course", "@id": URL + "#course", "name": "IELTS General Training Course and Mock Tests",
          "description": DESC, "url": URL, "inLanguage": "en", "isAccessibleForFree": True,
          "educationalLevel": "Intermediate to advanced English",
          "teaches": ["IELTS Listening", "IELTS General Training Reading", "IELTS General Training Writing (letter and essay)", "IELTS Speaking"],
@@ -165,7 +165,7 @@ def main():
     head = re.sub(r'(name="twitter:description" content=")[^"]*', r"\g<1>" + DESC, head)
     head = re.sub(r'(property="og:image" content=")[^"]*', r"\g<1>" + OG_IMG, head)
     head = re.sub(r'(name="twitter:image" content=")[^"]*', r"\g<1>" + OG_IMG, head)
-    head = re.sub(r'(property="og:image:alt" content=")[^"]*', r"\g<1>Free IELTS General Training course and mock tests", head)
+    head = re.sub(r'(property="og:image:alt" content=")[^"]*', r"\g<1>IELTS General Training course and mock tests", head)
     head = re.sub(r'<link rel="stylesheet" href="/assets/pr-calculator\.css[^"]*">', f'<link rel="stylesheet" href="/assets/ielts.css?v={CSS_V}">', head)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: jsonld(), head, count=1, flags=re.S)
     assert "pr-points" not in head and "pr-calculator" not in head, "template leftovers in head"

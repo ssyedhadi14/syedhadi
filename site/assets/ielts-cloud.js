@@ -17,7 +17,6 @@
     return fetch(API + path, opts).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         j._status = r.status;
-        if (r.status === 401 && st.user && path !== "me") lost();
         return j;
       });
     });
@@ -76,7 +75,7 @@
     var body = JSON.stringify({ progress: window.IX_APP.load() });
     return api("progress", { method: "PUT", body: body, keepalive: !!keepalive }).then(function (j) {
       if (j.ok) status("Saved to your account", "ok");
-      else if (j._status === 401) { /* handled by lost() */ }
+      else if (j._status === 401) { st.dirty = true; status("Signed out. Sign in again to save.", "warn"); reauth(function () { push(); }); }
       else { st.dirty = true; status("Could not save. Retrying...", "warn"); st.timer = setTimeout(push, 8000); }
     }).catch(function () { st.dirty = true; status("Offline. Your progress will save when you reconnect.", "warn"); st.timer = setTimeout(push, 15000); });
   }
@@ -169,6 +168,8 @@
   function openGate(fn) {
     st.pending = fn || null;
     buildGate(); gateMsg("");
+    gate.querySelector("#ix-gate-h").textContent = "Sign in to continue";
+    gate.querySelector("#ix-gate-h + p").textContent = "Tests, drills and learning tracks need a quick Google sign-in, so every score and AI feedback report is saved to your account and you can track your progress on any device.";
     lastFocus = document.activeElement;
     gate.hidden = false; root.classList.add("ix-gate-on");
     if (!st.clientId) noGsi("Sign-in is not available right now. Please try again later.");
@@ -180,6 +181,15 @@
     if (!gate || gate.hidden) return;
     gate.hidden = true; root.classList.remove("ix-gate-on");
     if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
+  }
+  // The session ended while the learner was working: ask them to sign in again without closing anything,
+  // then carry on with what they were doing. Nothing on screen or in the browser copy is lost.
+  function reauth(fn) {
+    if (gate && !gate.hidden) { if (fn) st.pending = fn; return; }
+    openGate(fn);
+    var h = gate.querySelector("#ix-gate-h"), p = gate.querySelector("#ix-gate-h + p");
+    if (h) h.textContent = "Please sign in again";
+    if (p) p.textContent = "Your session has ended. Sign in again with Google and we will carry on from where you were. Nothing you have done is lost.";
   }
   // Run fn now if signed in, otherwise ask for sign-in and run it right after.
   function require(fn) {
@@ -206,7 +216,7 @@
   }
 
   window.IX_CLOUD = {
-    queue: queue, merge: merge, api: api, require: require,
+    queue: queue, merge: merge, api: api, require: require, reauth: reauth,
     signedIn: function () { return !!st.user; },
     user: function () { return st.user; },
     onAuth: function (f) { st.listeners.push(f); }
