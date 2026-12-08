@@ -564,3 +564,6 @@ html.ix-gate-on{overflow:hidden}
 .ix-cheat small{display:block;font-size:13px;color:var(--ink-3);line-height:1.4}
 .ix-cheat-dl{margin-left:auto;flex:none;font-weight:700;font-size:14px;color:#fff;background:var(--ix-fill,var(--accent));padding:8px 14px;border-radius:999px}
 @media (max-width:520px){.ix-cheat{flex-wrap:wrap}.ix-cheat-dl{margin-left:58px}}
+.ix-guest-btn .ix-gate-msg{margin:8px 0 0;max-width:280px;font-size:13.5px;color:var(--ink-2)}
+.ix-guest-btn .ix-gate-msg.err{color:#b91c1c}
+[data-theme="dark"] .ix-guest-btn .ix-gate-msg.err{color:#fca5a5}

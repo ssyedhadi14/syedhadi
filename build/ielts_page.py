@@ -20,8 +20,8 @@ DESC = ("Free IELTS General Training course: 16 lessons, timed mock tests, AI ma
         "Speaking, band 9 tips, videos and 5, 10 or 30 day plans.")
 MODIFIED = "2026-12-08"
 OG_IMG = "https://syedcreates.com/img/covers/og/ielts.jpg"
-CSS_V = "20261208e"
-JS_V = "20261208e"
+CSS_V = "20261208f"
+JS_V = "20261208f"
 
 FAQ = [
     ("Is this IELTS course really free?", "Yes. Every lesson, drill, mock test, AI marking report, video list and learning track is free, with no paywall. Lessons, key facts and resources are open to everyone; the tests, drills and tracking need a quick Google sign-in so your scores and feedback are saved to your own account."),

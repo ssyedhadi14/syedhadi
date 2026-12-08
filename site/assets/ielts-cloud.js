@@ -94,7 +94,7 @@
     st.checked = true;
     render();
     st.dirty = true; push();
-    closeGate();
+    closeGate(); gateMsg("");
     if (st.pending) { var f = st.pending; st.pending = null; setTimeout(f, 60); }
   }
   function lost() {
@@ -160,9 +160,11 @@
     });
     return gate;
   }
+  // Sign-in can start from the prompt or from the dashboard button, so show messages in both places.
   function gateMsg(t, err) {
-    var m = gate && gate.querySelector(".ix-gate-msg");
-    if (m) { m.textContent = t || ""; m.classList.toggle("err", !!err); }
+    [gate && gate.querySelector(".ix-gate-msg"), document.getElementById("ix-guest-msg")].forEach(function (m) {
+      if (m) { m.textContent = t || ""; m.classList.toggle("err", !!err); }
+    });
     status(err ? "" : t);
   }
   function openGate(fn) {
