@@ -17,11 +17,15 @@
 // Bindings and variables (wrangler.toml / Pages dashboard)
 //   CR_KV               KV namespace (shared, keys prefixed "ielts:")
 //   GOOGLE_CLIENT_ID    OAuth 2.0 Web client id from Google Cloud Console (public value)
+//                       (falls back to DEFAULT_CLIENT_ID below; the id is public, not a secret)
 //   IELTS_ADMIN_KEY     secret, optional. Enables /api/ielts/admin
 //
 // KV keys
 //   ielts:s:<sessionId>  -> { sub, email, name, picture }        TTL 30 days
 //   ielts:u:<googleSub>  -> { profile, progress, created, updated }
+
+const DEFAULT_CLIENT_ID = '246080433819-j1n25g5d6vsukt3r7lpk3ff1higl50m1.apps.googleusercontent.com';
+const clientIdOf = (env) => env.GOOGLE_CLIENT_ID || DEFAULT_CLIENT_ID;
 
 const SESSION_TTL = 60 * 60 * 24 * 30;
 const COOKIE = 'ix_sid';
@@ -145,11 +149,11 @@ export async function onRequest(context) {
 
   try {
     if (route === 'config' && method === 'GET') {
-      return json(200, { clientId: env.GOOGLE_CLIENT_ID || null }, { 'Cache-Control': 'public, max-age=300' });
+      return json(200, { clientId: clientIdOf(env) }, { 'Cache-Control': 'public, max-age=300' });
     }
 
     if (route === 'login' && method === 'POST') {
-      if (!env.GOOGLE_CLIENT_ID) return json(503, { ok: false, error: 'Google sign-in is not set up yet.' });
+      if (!clientIdOf(env)) return json(503, { ok: false, error: 'Google sign-in is not set up yet.' });
       const ip = request.headers.get('cf-connecting-ip') || 'anon';
       const now = Date.now();
       const recent = (loginHits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
@@ -158,7 +162,7 @@ export async function onRequest(context) {
 
       const body = await request.json().catch(() => ({}));
       let claims;
-      try { claims = await verifyGoogleToken(body.credential, env.GOOGLE_CLIENT_ID); } catch (e) { return json(401, { ok: false, error: 'Sign-in could not be verified: ' + e.message }); }
+      try { claims = await verifyGoogleToken(body.credential, clientIdOf(env)); } catch (e) { return json(401, { ok: false, error: 'Sign-in could not be verified: ' + e.message }); }
       const profile = { sub: claims.sub, email: claims.email || '', name: claims.name || claims.given_name || '', picture: claims.picture || '' };
       const ukey = 'ielts:u:' + claims.sub;
       const rec = (await env.CR_KV.get(ukey, 'json')) || { created: now, progress: sanitizeProgress({}) };
