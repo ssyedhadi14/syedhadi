@@ -12,6 +12,9 @@
 //   PUT    /api/ielts/progress   { progress }               save progress (signed in)
 //   POST   /api/ielts/logout                                end session
 //   DELETE /api/ielts/account                               delete this learner's stored data and session
+//   GET    /api/ielts/tef                                   TEF Canada progress for /tef (signed in, same session)
+//   PUT    /api/ielts/tef        { progress }               save TEF Canada progress
+//   DELETE /api/ielts/tef                                   delete TEF Canada progress only
 //   GET    /api/ielts/admin      header x-admin-key         learner summary (JSON, or ?format=csv)
 //   POST   /api/ielts/assess/writing   { task1, task2 }     AI marks both tasks, saves a report, returns it
 //   POST   /api/ielts/transcribe       raw audio body       speech to text for one Speaking part (audio is not stored)
@@ -33,6 +36,7 @@
 //   ielts:r:<sub>:<rid>  -> AI report (feedback, criteria, the learner's writing or transcript)
 //   ielts:c:<sub>        -> last AI coach summary
 //   ielts:q:<sub>:<day>  -> AI usage counters for the day, TTL 2 days
+//   tef:u:<googleSub>    -> { profile, progress, created, updated }   TEF Canada scores, plan ticks, videos (added 2026-12-09)
 
 import { markWritingTask, markSpeaking, objectiveInsights, coachInsights, transcribe, roundBand, clampBand } from '../../../lib/ielts-ai.mjs';
 
@@ -132,6 +136,21 @@ function sanitizeProgress(p) {
     ...(['ai', 'self', 'auto'].includes(r.src) ? { src: r.src } : {}),
     ...(r.crit && typeof r.crit === 'object' ? { crit: Object.fromEntries(Object.entries(r.crit).filter(([k, v]) => /^[a-z0-9]{2,3}$/.test(k) && Number.isFinite(v)).slice(0, 8).map(([k, v]) => [k, clampBand(v)])) } : {}),
   }));
+  return out;
+}
+
+// TEF Canada progress (/tef): saved scores out of 699, plan ticks, watched videos, downloaded cheat sheets, test date.
+function sanitizeTef(p) {
+  const out = { scores: [], plan: {}, videos: {}, sheets: {}, testDate: null };
+  if (!p || typeof p !== 'object') return out;
+  const sc = (v) => (Number.isInteger(v) && v >= 0 && v <= 699 ? v : null);
+  out.scores = (Array.isArray(p.scores) ? p.scores : []).slice(-200).filter((r) => r && Number.isFinite(r.date)).map((r) => ({
+    date: Math.round(r.date), kind: r.kind === 'real' ? 'real' : 'mock', co: sc(r.co), ce: sc(r.ce), ee: sc(r.ee), eo: sc(r.eo),
+  })).filter((r) => r.co !== null || r.ce !== null || r.ee !== null || r.eo !== null);
+  for (const [k, v] of Object.entries(p.plan || {}).slice(0, 100)) if (/^(w|co|ce|ee|eo):\d{1,2}$/.test(k) && v === true) out.plan[k] = true;
+  for (const [k, v] of Object.entries(p.videos || {}).slice(0, 100)) if (/^[\w-]{11}$/.test(k) && v === true) out.videos[k] = true;
+  for (const [k, v] of Object.entries(p.sheets || {})) if (['co', 'ce', 'ee', 'eo'].includes(k) && v === true) out.sheets[k] = true;
+  if (typeof p.testDate === 'string' && /^20\d\d-\d\d-\d\d$/.test(p.testDate)) out.testDate = p.testDate;
   return out;
 }
 
@@ -250,6 +269,31 @@ export async function onRequest(context) {
       await env.CR_KV.delete('ielts:u:' + u.sub);
       await env.CR_KV.delete('ielts:s:' + u.sid);
       return json(200, { ok: true }, { 'Set-Cookie': setCookie('', 0) });
+    }
+
+    if (route === 'tef') {
+      const u = await sessionUser(request, env);
+      if (!u) return json(401, { ok: false, error: 'Signed out' });
+      const tkey = 'tef:u:' + u.sub;
+      const user = { sub: u.sub, email: u.email, name: u.name, picture: u.picture };
+      if (method === 'GET') {
+        const rec = (await env.CR_KV.get(tkey, 'json')) || {};
+        return json(200, { ok: true, user, progress: sanitizeTef(rec.progress) });
+      }
+      if (method === 'PUT') {
+        const text = await request.text();
+        if (text.length > MAX_BYTES) return json(413, { ok: false, error: 'Progress too large' });
+        let body; try { body = JSON.parse(text); } catch (e) { return json(400, { ok: false, error: 'Bad JSON' }); }
+        const rec = (await env.CR_KV.get(tkey, 'json')) || { created: Date.now() };
+        rec.profile = user; rec.progress = sanitizeTef(body.progress); rec.updated = Date.now();
+        await env.CR_KV.put(tkey, JSON.stringify(rec));
+        return json(200, { ok: true, updated: rec.updated });
+      }
+      if (method === 'DELETE') {
+        await env.CR_KV.delete(tkey);
+        return json(200, { ok: true });
+      }
+      return json(405, { ok: false });
     }
 
     if (route === 'admin' && method === 'GET') {

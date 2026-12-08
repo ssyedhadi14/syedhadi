@@ -26,7 +26,7 @@ DESC = ("TEF Canada prep for NCLC 7 and above: NCLC score checker, module tips, 
         "sheet PDFs for each module and an 8 week study plan.")
 MODIFIED = "2026-12-08"
 OG_IMG = "https://syedcreates.com/img/covers/og/tef.jpg"
-V = "20261208a"
+V = "20261209a"
 IELTS_CSS_V = "20261208g"
 e = lambda x: html.escape(x, quote=True)
 
@@ -68,11 +68,11 @@ def hero():
     return '''<header class="page-hero ix-hero">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / <a href="/interview-prep">Interview Prep</a> / TEF Canada</div>
-    <div class="ix-kick"><span class="ix-chip">Target NCLC 7+</span><span>4 cheat sheet PDFs</span><span>16 videos</span><span>Updated Dec 2026</span></div>
+    <div class="ix-kick"><span class="ix-chip">Target NCLC 7+</span><span>Google sign-in</span><span>4 cheat sheet PDFs</span><span>16 videos</span><span>Updated Dec 2026</span></div>
     <h1 class="display">TEF Canada preparation <span class="tg1">for NCLC 7 and above</span></h1>
-    <p>NCLC 7 in all four modules is the bare minimum worth aiming for: it unlocks the 50 point French bonus in Express Entry and the French-language draws. This page has the exact scores you need, a score checker, a one page cheat sheet for each module, the best videos, the tips that move you past NCLC 7, and an 8 week plan.</p>
+    <p>NCLC 7 in all four modules is the bare minimum worth aiming for: it unlocks the 50 point French bonus in Express Entry and the French-language draws. This page has the exact scores you need, a score checker, progress tracking with Google sign-in, a one page cheat sheet for each module, the best videos, the tips that move you past NCLC 7, and an 8 week plan.</p>
     <ol class="ix-start" aria-label="Start here in 3 steps">
-      <li><span class="ix-start-n">1</span><div><b>Check your scores</b><small>Enter a mock or real result and see your NCLC and the gap to 7 in each module.</small><a class="btn ix-btn-main" href="#checker">Open score checker</a></div></li>
+      <li><span class="ix-start-n">1</span><div><b>Check your scores</b><small>Enter a mock or real result, see your NCLC and the gap to 7, and save it to track progress.</small><a class="btn ix-btn-main" href="#checker">Open score checker</a></div></li>
       <li><span class="ix-start-n">2</span><div><b>Fix the weakest module</b><small>Cheat sheet, videos, tips and a 4 week plan for each module.</small><a class="btn ix-btn-ghost" href="#resources">Open resources</a></div></li>
       <li><span class="ix-start-n">3</span><div><b>Follow the 8 week plan</b><small>From baseline mock to booking the test.</small><a class="btn ix-btn-ghost" href="#plan">See the plan</a></div></li>
     </ol>
@@ -86,10 +86,52 @@ def hero():
 </header>
 
 <div class="ix-tabs" id="ix-tabs"><div class="wrap"><nav aria-label="TEF Canada sections">
-  <a href="#key-facts">Key facts</a><a href="#checker">Score checker</a><a href="#modules">Modules</a><a href="#resources">Resources</a><a href="#plan">Study plan</a><a href="#official">Official material</a><a href="#faq">FAQ</a>
+  <a href="#dashboard">My progress</a><a href="#key-facts">Key facts</a><a href="#checker">Score checker</a><a href="#modules">Modules</a><a href="#resources">Resources</a><a href="#plan">Study plan</a><a href="#official">Official material</a><a href="#faq">FAQ</a>
 </nav></div></div>
 '''
 
+
+
+def dashboard():
+    skills = "".join(f'<div class="tf-skill" data-skill="{m["id"]}"><span>{e(m["en"])}</span><b>-</b><small>No score yet</small></div>' for m in MODULES)
+    return '''<section class="bx-sec ix-sec" id="dashboard">
+  <div class="wrap">
+    <div class="ix-sec-h"><p class="eyebrow">Your progress</p><h2>My TEF Canada progress</h2><p>Sign in with Google to save every score you check, tick off the study plan and the module action plans, and see your NCLC level climb towards 7 on a chart. It works on any device, and it is the same sign-in as the IELTS page.</p></div>
+    <div class="ix-guest" id="ix-guest">
+      <div class="ix-guest-txt">
+        <b>Sign in with Google to track your progress</b>
+        <p class="ix-checking-txt">Checking your sign-in...</p>
+        <ul class="ix-guest-list">
+          <li>Save mock and real test scores and see your NCLC level for each module over time</li>
+          <li>See your lowest module and how many points it needs to reach NCLC 7</li>
+          <li>Tick off the 8 week plan and the action plan for each module</li>
+          <li>Count down to your test date and keep track of videos and cheat sheets</li>
+        </ul>
+        <small>Free. All tips, videos, cheat sheets and the score checker stay open to everyone; sign-in is only for saving progress. <a href="/privacy#s-tef">How your data is used</a>.</small>
+      </div>
+      <div class="ix-guest-btn"><div class="ix-gsi-host" id="ix-gsi"></div><p class="ix-gate-msg" id="ix-guest-msg" aria-live="polite"></p></div>
+    </div>
+    <div class="ix-account" id="ix-account" hidden>
+      <div class="ix-acc-in"><img id="ix-avatar" alt="" width="40" height="40" referrerpolicy="no-referrer" hidden><div class="ix-acc-txt"><b id="ix-uname"></b><small id="ix-uemail"></small></div><span id="ix-sync" class="ix-sync"></span>
+        <label class="ix-target">Test date <input type="date" id="tf-date"></label>
+        <div class="ix-acc-btns"><button type="button" class="ix-x" id="ix-signout">Sign out</button><button type="button" class="ix-link-btn" id="ix-delete">Delete my TEF data</button></div></div>
+    </div>
+    <div class="tf-dash" id="ix-dash" hidden>
+      <div class="ix-overall tf-overall"><span>Lowest NCLC, latest scores</span><b id="tf-low">-</b><small id="tf-low-note">Save a score to see where you stand</small></div>
+      <div class="tf-skills" id="tf-skills">''' + skills + '''</div>
+      <div class="ix-meters tf-meters">
+        <div><span>8 week study plan</span><b id="tf-m-plan">0 / 5</b><i><em id="tf-b-plan"></em></i></div>
+        <div><span>Module action plans</span><b id="tf-m-act">0 / 16</b><i><em id="tf-b-act"></em></i></div>
+        <div><span>Videos watched</span><b id="tf-m-vid">0 / 16</b><i><em id="tf-b-vid"></em></i></div>
+        <div><span>Cheat sheets downloaded</span><b id="tf-m-pdf">0 / 4</b><i><em id="tf-b-pdf"></em></i></div>
+        <p class="tf-count" id="tf-count">Add your test date above to see a countdown.</p>
+      </div>
+      <div class="ix-chartbox tf-chartbox"><div class="ix-chart-h"><h3>NCLC level by module</h3><div class="ix-legend" id="ix-legend"></div></div><div class="ix-chart" id="ix-chart"></div></div>
+      <div class="ix-history tf-history"><h3>Saved scores</h3><ol id="tf-history"><li class="ix-empty">No scores saved yet. Use the score checker below and press Save.</li></ol></div>
+    </div>
+  </div>
+</section>
+'''
 
 def key_facts():
     fmt = "".join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in FORMAT)
@@ -123,10 +165,11 @@ def checker():
     data = json.dumps({"nclc": [[n, co[0], ce[0], ee[0], eo[0]] for n, co, ce, ee, eo in NCLC], "target": TARGET})
     return f'''<section class="bx-sec ix-sec" id="checker">
   <div class="wrap">
-    <div class="ix-sec-h"><p class="eyebrow">Score checker</p><h2>Am I at NCLC 7 yet?</h2><p>Type your TEF Canada scores out of 699, from a real result or a scored mock test. You get the NCLC level for each module, how many points you are from NCLC 7, and what it means for your CRS bonus. Nothing is sent anywhere.</p></div>
+    <div class="ix-sec-h"><p class="eyebrow">Score checker</p><h2>Am I at NCLC 7 yet?</h2><p>Type your TEF Canada scores out of 699, from a real result or a scored mock test. You get the NCLC level for each module, how many points you are from NCLC 7, and what it means for your CRS bonus. The check runs in your browser; press Save to keep the scores in your account and track them over time.</p></div>
     <div class="tf-check" data-tf-table='{data}'>
       <div class="tf-fields">{fields}</div>
-      <div class="tf-sum" id="tf-sum" aria-live="polite"><b>Enter at least one score</b><span>Your weakest module decides whether you get the French bonus.</span></div>
+      <div class="tf-side"><div class="tf-sum" id="tf-sum" aria-live="polite"><b>Enter at least one score</b><span>Your weakest module decides whether you get the French bonus.</span></div>
+        <div class="tf-save"><label>These scores are from <select id="tf-kind"><option value="mock">a mock test</option><option value="real">a real TEF Canada test</option></select></label><button type="button" class="btn ix-btn-main" id="tf-save" disabled>Save to my progress</button><p class="tf-save-msg" id="tf-save-msg" aria-live="polite"></p></div></div>
     </div>
   </div>
 </section>
@@ -159,7 +202,7 @@ def resources():
     panels = []
     for i, m in enumerate(MODULES):
         li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
-        plan = "".join(f'<li><span class="ix-res-day">{e(a)}</span><div><p>{e(b)}</p></div></li>' for a, b in m["plan"])
+        plan = "".join(f'<li><span class="ix-res-day">{e(a)}</span><div><p>{e(b)}</p>{tick(m["id"] + ":" + str(j))}</div></li>' for j, (a, b) in enumerate(m["plan"]))
         panels.append(f'''      <div class="ix-res-panel" id="res-{m["id"]}" role="tabpanel" aria-labelledby="res-tab-{m["id"]}"{"" if i == 0 else " hidden"}>
         <p class="ix-res-intro"><span class="ix-tag">{e(m["meta"])}</span> {e(m["intro"])}</p>
         <a class="ix-cheat" href="/downloads/tef/tef-{m["id"]}-cheat-sheet.pdf" download data-track="tef_cheatsheet_{m["id"]}"><span class="ix-cheat-ic" aria-hidden="true">PDF</span><span><b>{e(m["en"])} cheat sheet</b><small>One page: format, NCLC 7 score, tips, traps, French phrases and a 7 day plan</small></span><span class="ix-cheat-dl">Download</span></a>
@@ -186,11 +229,15 @@ def resources():
 '''
 
 
+def tick(k):
+    return f'<button type="button" class="tf-tick" data-tick="{k}" aria-pressed="false"><span aria-hidden="true"></span>Mark done</button>'
+
+
 def plan():
-    lis = "".join(f'<li><span class="ix-res-day">{e(a)}</span><div><p><b>{e(b)}.</b> {e(c)}</p></div></li>' for a, b, c in STUDY_PLAN)
+    lis = "".join(f'<li><span class="ix-res-day">{e(a)}</span><div><p><b>{e(b)}.</b> {e(c)}</p>{tick("w:" + str(i))}</div></li>' for i, (a, b, c) in enumerate(STUDY_PLAN))
     return f'''<section class="bx-sec ix-sec" id="plan">
   <div class="wrap">
-    <div class="ix-sec-h"><p class="eyebrow">Study plan</p><h2>An 8 week plan to NCLC 7</h2><p>For someone already at around B1 to B2 in French, with 1 to 2 hours a day. If you are below B1, spend a few months on general French first, then start week 1.</p></div>
+    <div class="ix-sec-h"><p class="eyebrow">Study plan</p><h2>An 8 week plan to NCLC 7</h2><p>For someone already at around B1 to B2 in French, with 1 to 2 hours a day. If you are below B1, spend a few months on general French first, then start week 1. Sign in to tick off each stage.</p></div>
     <div class="ix-res-box ix-res-plan"><ol>{lis}</ol></div>
   </div>
 </section>
@@ -250,9 +297,9 @@ def main():
     footer = t[t.index('<footer class="site-foot">'):t.index("</footer>") + len("</footer>")]
     common = re.search(r'<script src="/assets/common\.js[^"]*"></script>', t).group(0)
     search = re.search(r'<script src="/assets/search\.js[^"]*" defer></script>', t).group(0)
-    body = hero() + '\n<main id="main">\n' + key_facts() + checker() + modules() + resources() + plan() + official() + faq() + related() + "</main>\n"
+    body = hero() + '\n<main id="main">\n' + dashboard() + key_facts() + checker() + modules() + resources() + plan() + official() + faq() + related() + "</main>\n"
     out = (head + "</head>\n" + top + "\n" + body + footer + "\n" + common + "\n" + search +
-           f'\n<script src="/assets/tef.js?v={V}" defer></script>\n</body>\n</html>\n')
+           f'\n<script src="/assets/tef.js?v={V}" defer></script>\n<script src="/assets/tef-cloud.js?v={V}" defer></script>\n</body>\n</html>\n')
     assert "—" not in out.split("</head>", 1)[1].split("<footer")[0], "em dash in page body"
     open(os.path.join(SITE, "tef.html"), "w", encoding="utf-8").write(out)
     print("wrote site/tef.html", len(out), "bytes")
