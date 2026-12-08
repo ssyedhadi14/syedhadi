@@ -1,13 +1,13 @@
 <header class="page-hero ix-hero">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / <a href="/interview-prep">Interview Prep</a> / IELTS General</div>
-    <div class="ix-kick"><span class="ix-chip">100% free</span><span>No sign up</span><span>Google sign-in to sync progress</span><span>Updated Dec 2026</span></div>
+    <div class="ix-kick"><span class="ix-chip">100% free</span><span>Google sign-in</span><span>AI marking for Writing and Speaking</span><span>Updated Dec 2026</span></div>
     <h1 class="display">Free IELTS General Training <span class="tg1">course and mock tests</span></h1>
-    <p>A free course for IELTS General Training: 16 short lessons, timed mock tests with instant band scores, videos and band 9 tips for every skill, and a 5, 10 or 30 day plan. No paywall and no sign up. Sign in with Google only if you want your progress on every device.</p>
+    <p>A free course for IELTS General Training: 16 short lessons, timed mock tests with instant band scores, videos and band 9 tips for every skill, and a 5, 10 or 30 day plan. Free, with a quick Google sign-in so every score and AI feedback report is saved to your account.</p>
     <ol class="ix-start" aria-label="Start here in 3 steps">
-      <li><span class="ix-start-n">1</span><div><b>Find your level</b><small>Take a 30 minute Listening test and get a band straight away.</small><button type="button" class="btn ix-btn-main" data-ix-start="listening">Start Listening test</button></div></li>
+      <li><span class="ix-start-n">1</span><div><b>Find your level</b><small>Sign in with Google, take a 30 minute Listening test and get a band straight away.</small><button type="button" class="btn ix-btn-main" data-ix-start="listening">Start Listening test</button></div></li>
       <li><span class="ix-start-n">2</span><div><b>Pick a plan</b><small>5, 10 or 30 days, depending on when your test is.</small><a class="btn ix-btn-ghost" href="#tracks">Choose a plan</a></div></li>
-      <li><span class="ix-start-n">3</span><div><b>Practise daily</b><small>Lessons, videos and drills. Your progress saves itself.</small><a class="btn ix-btn-ghost" href="#resources">Open resources</a></div></li>
+      <li><span class="ix-start-n">3</span><div><b>Practise daily</b><small>AI marks your Writing and Speaking and tells you what to fix next.</small><a class="btn ix-btn-ghost" href="#resources">Open resources</a></div></li>
     </ol>
     <p class="ix-start-alt">Ready for the real thing? <button type="button" class="ix-link-btn" data-ix-start="full">Take the full mock test (about 2.5 hours)</button></p>
     <ul class="ix-hero-stats">
@@ -25,20 +25,37 @@
 
 <section class="bx-sec ix-sec" id="dashboard">
   <div class="wrap">
-    <div class="ix-sec-h"><p class="eyebrow">Your progress</p><h2>My progress</h2><p>Your track, lessons and best estimated band for each skill.</p></div>
-    <div class="ix-account" id="ix-account">
-      <div class="ix-acc-out"><div class="ix-acc-txt"><b>Save your progress to your Google account</b><small class="ix-acc-on">Sign in to keep your learning track, lessons and scores on every device. Without signing in, progress stays in this browser only.</small><small class="ix-acc-offtxt">Your progress is saved in this browser.</small></div><div id="ix-gsi" class="ix-gsi"></div></div>
-      <div class="ix-acc-in" hidden><img id="ix-avatar" alt="" width="40" height="40" referrerpolicy="no-referrer" hidden><div class="ix-acc-txt"><b id="ix-uname"></b><small id="ix-uemail"></small></div><span id="ix-sync" class="ix-sync"></span><div class="ix-acc-btns"><button type="button" class="ix-x" id="ix-signout">Sign out</button><button type="button" class="ix-link-btn" id="ix-delete">Delete my saved data</button></div></div>
+    <div class="ix-sec-h"><p class="eyebrow">Your progress</p><h2>My progress</h2><p>Sign in once with Google. Every test you take is marked and saved to your account: Listening and Reading instantly, Writing and Speaking by AI against the four official criteria, with feedback on what to fix next.</p></div>
+    <div class="ix-guest" id="ix-guest">
+      <div class="ix-guest-txt">
+        <b>Sign in with Google to start</b>
+        <p class="ix-checking-txt">Checking your sign-in...</p>
+        <ul class="ix-guest-list">
+          <li>AI marking for Writing and Speaking, with corrections and band 8 sample answers</li>
+          <li>Instant Listening and Reading bands with AI insight into your mistakes</li>
+          <li>A progress chart and an AI coach that reads your whole history</li>
+          <li>Your scores, tracks and feedback saved to your account on every device</li>
+        </ul>
+        <small>Free. Lessons, key facts and resources stay open to everyone; tests, drills and tracking need sign-in. <a href="/privacy#s-ielts">How your data is used</a>.</small>
+      </div>
+      <div class="ix-gsi-host" id="ix-gsi"></div>
     </div>
-    <div class="ix-dash" id="ix-dash">
+    <div class="ix-account" id="ix-account" hidden>
+      <div class="ix-acc-in"><img id="ix-avatar" alt="" width="40" height="40" referrerpolicy="no-referrer" hidden><div class="ix-acc-txt"><b id="ix-uname"></b><small id="ix-uemail"></small></div><span id="ix-sync" class="ix-sync"></span>
+        <label class="ix-target">Target band <select id="ix-target"><option value="">Not set</option><option>5</option><option>5.5</option><option>6</option><option>6.5</option><option>7</option><option>7.5</option><option>8</option><option>8.5</option><option>9</option></select></label>
+        <div class="ix-acc-btns"><button type="button" class="ix-x" id="ix-signout">Sign out</button><button type="button" class="ix-link-btn" id="ix-delete">Delete my saved data</button></div></div>
+    </div>
+    <div class="ix-dash" id="ix-dash" hidden>
       <div class="ix-overall"><span>Estimated overall</span><b id="ix-overall">-</b><small id="ix-overall-note">Take a test to see your band</small></div>
       <div class="ix-skills" id="ix-skills"></div>
       <div class="ix-meters">
         <div><span>Lessons completed</span><b id="ix-lessons-n">0 / 16</b><i><em id="ix-lessons-bar"></em></i></div>
         <div><span id="ix-plan-l">Learning track</span><b id="ix-plan-n">Not started</b><i><em id="ix-plan-bar"></em></i></div>
       </div>
-      <div class="ix-history"><h3>Recent attempts</h3><ol id="ix-history"><li class="ix-empty">No attempts yet.</li></ol>
-        <button type="button" class="ix-link-btn" id="ix-reset">Reset all progress</button></div>
+      <div class="ix-coach" id="ix-coach" aria-live="polite"></div>
+      <div class="ix-chartbox"><div class="ix-chart-h"><h3>Band progress</h3><div class="ix-legend" id="ix-legend"></div></div><div class="ix-chart" id="ix-chart"></div></div>
+      <div class="ix-history"><h3>All attempts</h3><ol id="ix-history"><li class="ix-empty">No attempts yet.</li></ol>
+        <button type="button" class="ix-link-btn" id="ix-reset">Reset my scores and ticks</button></div>
     </div>
   </div>
 </section>
@@ -234,7 +251,7 @@
           <div class="ix-res-box"><h3>Band 9 tips</h3><ul class="ix-res-list"><li>Do Task 2 first if you tend to run out of time. It is worth twice as many marks as Task 1.</li><li>Letter: cover all 3 bullet points fully, and pick one tone (formal, semi-formal or informal) and keep it all the way through.</li><li>Essay: answer the exact question in your introduction, give a clear position, and keep that position to the end.</li><li>One main idea per body paragraph, explained and supported with a specific example.</li><li>Write at least 150 words for the letter and 250 for the essay. Under length loses marks; 10 to 15% over is plenty.</li><li>Leave 3 minutes to proofread for articles, plurals, subject-verb agreement and tense.</li></ul></div>
           <div class="ix-res-box"><h3>Smart tricks</h3><ul class="ix-res-list ix-res-hacks"><li>Plan for 5 minutes before writing. A clear plan is the fastest way to a higher coherence score.</li><li>Use linking words accurately rather than often. &quot;However&quot; and &quot;For example&quot; used well beat &quot;Moreover&quot; in every sentence.</li><li>Paraphrase the prompt in your first line instead of copying it. Copied words are not counted.</li><li>Learn 2 or 3 opening and closing lines per tone so the letter starts and ends without thinking.</li><li>Avoid memorised paragraphs. Examiners spot them and they do not answer the specific question.</li></ul></div>
         </div>
-        <div class="ix-res-box ix-res-plan"><h3>Writing action plan</h3><ol><li><span class="ix-res-day">Day 1</span><div><p>The letter structure and the right tone.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:w1">Lesson: Task 1 letter</button><button type="button" class="ix-act" data-act="D:tone">Drill: letter tone</button></div></div></li><li><span class="ix-res-day">Day 2</span><div><p>Openings, closings and phrases you can reuse.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:w2">Lesson: openings and closings</button></div></div></li><li><span class="ix-res-day">Day 3</span><div><p>The essay structure, then how marking works.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:w3">Lesson: Task 2 essay</button><button type="button" class="ix-act" data-act="L:w4">Lesson: how writing is marked</button></div></div></li><li><span class="ix-res-day">Day 4</span><div><p>Write both tasks under time, then compare with the model answers and self-score each criterion.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="T:writing">Writing mock test</button></div></div></li><li><span class="ix-res-day">Every day after</span><div><p>Write one essay introduction and one letter opening in 10 minutes, and fix 3 grammar points.</p></div></li></ol></div>
+        <div class="ix-res-box ix-res-plan"><h3>Writing action plan</h3><ol><li><span class="ix-res-day">Day 1</span><div><p>The letter structure and the right tone.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:w1">Lesson: Task 1 letter</button><button type="button" class="ix-act" data-act="D:tone">Drill: letter tone</button></div></div></li><li><span class="ix-res-day">Day 2</span><div><p>Openings, closings and phrases you can reuse.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:w2">Lesson: openings and closings</button></div></div></li><li><span class="ix-res-day">Day 3</span><div><p>The essay structure, then how marking works.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:w3">Lesson: Task 2 essay</button><button type="button" class="ix-act" data-act="L:w4">Lesson: how writing is marked</button></div></div></li><li><span class="ix-res-day">Day 4</span><div><p>Write both tasks under time, then read your AI marking: criterion bands, corrections and the model answers.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="T:writing">Writing mock test</button></div></div></li><li><span class="ix-res-day">Every day after</span><div><p>Write one essay introduction and one letter opening in 10 minutes, and fix 3 grammar points.</p></div></li></ol></div>
       </div>
       <div class="ix-res-panel" id="res-speaking" role="tabpanel" aria-labelledby="res-tab-speaking" hidden>
         <p class="ix-res-intro"><span class="ix-tag">11 to 14 min, 3 parts</span> Speaking is marked on fluency, vocabulary, grammar and pronunciation. Band 9 sounds natural and relaxed, so practise talking, not memorising.</p>
@@ -244,7 +261,7 @@
           <div class="ix-res-box"><h3>Band 9 tips</h3><ul class="ix-res-list"><li>Part 1: answer, then add one reason or example. Two or three sentences is ideal; one word is too short.</li><li>Part 2: use the full minute to plan key words for each prompt, then keep talking until the examiner stops you.</li><li>Part 3: give an opinion, explain why, and compare or look at another side. This is where band 8 and 9 are decided.</li><li>Self-correct naturally if you make a slip. It shows control and does not lose marks.</li><li>Use some less common words and idioms only when they fit. Accuracy beats showing off.</li><li>Speak at a steady pace with clear word stress. Clarity matters far more than accent.</li></ul></div>
           <div class="ix-res-box"><h3>Smart tricks</h3><ul class="ix-res-list ix-res-hacks"><li>Buy thinking time with natural phrases: &quot;That&#x27;s an interesting question, I haven&#x27;t thought about it much, but...&quot;</li><li>If you do not understand, ask: &quot;Could you repeat the question, please?&quot; It costs nothing.</li><li>For Part 2, a simple frame keeps you going: what, when, where, who with, and why it matters to you.</li><li>Record yourself on the speaking mock test and listen back for fillers like &quot;umm&quot; and repeated words.</li><li>Mix tenses on purpose: past for stories, present perfect for experience, conditionals for hypotheticals.</li></ul></div>
         </div>
-        <div class="ix-res-box ix-res-plan"><h3>Speaking action plan</h3><ol><li><span class="ix-res-day">Day 1</span><div><p>Short answers done well.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:s1">Lesson: Part 1</button></div></div></li><li><span class="ix-res-day">Day 2</span><div><p>The long turn, with a 1 minute plan.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:s2">Lesson: Part 2</button></div></div></li><li><span class="ix-res-day">Day 3</span><div><p>Discussion, opinions and comparisons.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:s3">Lesson: Part 3</button><button type="button" class="ix-act" data-act="D:vocab">Drill: collocations</button></div></div></li><li><span class="ix-res-day">Day 4</span><div><p>Do the full speaking test with recording on, then play it back and note 3 things to fix.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="T:speaking">Speaking mock test</button></div></div></li><li><span class="ix-res-day">Every day after</span><div><p>Talk for 2 minutes on a random topic card and record it. Compare with yesterday&#x27;s recording.</p></div></li></ol></div>
+        <div class="ix-res-box ix-res-plan"><h3>Speaking action plan</h3><ol><li><span class="ix-res-day">Day 1</span><div><p>Short answers done well.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:s1">Lesson: Part 1</button></div></div></li><li><span class="ix-res-day">Day 2</span><div><p>The long turn, with a 1 minute plan.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:s2">Lesson: Part 2</button></div></div></li><li><span class="ix-res-day">Day 3</span><div><p>Discussion, opinions and comparisons.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="L:s3">Lesson: Part 3</button><button type="button" class="ix-act" data-act="D:vocab">Drill: collocations</button></div></div></li><li><span class="ix-res-day">Day 4</span><div><p>Do the full speaking test, read your AI feedback and transcript, and note 3 things to fix.</p><div class=ix-res-acts><button type="button" class="ix-act" data-act="T:speaking">Speaking mock test</button></div></div></li><li><span class="ix-res-day">Every day after</span><div><p>Talk for 2 minutes on a random topic card and record it. Compare with yesterday&#x27;s recording.</p></div></li></ol></div>
       </div>
     <p class="ix-note">Videos are from independent IELTS teachers and IDP, shown with their channel name and played from YouTube only when you press play. No trick replaces practice: the fastest route to a higher band is timed tests plus careful review.</p>
   </div>
@@ -265,7 +282,7 @@
 
 <section class="bx-sec ix-sec" id="mock">
   <div class="wrap">
-    <div class="ix-sec-h"><p class="eyebrow">Mock tests</p><h2>Full and sectional mock tests</h2><p>Timed like the real test. Listening and Reading are scored instantly with an estimated band. Writing and Speaking come with automatic checks, a model answer and a self-scoring guide.</p></div>
+    <div class="ix-sec-h"><p class="eyebrow">Mock tests</p><h2>Full and sectional mock tests</h2><p>Timed like the real test, with a free Google sign-in. Listening and Reading are scored instantly, with AI insight into your mistakes. Writing and Speaking are marked by AI on the four official criteria, with corrections and sample answers.</p></div>
     <div class="ix-mock-feature">
       <div><span class="ix-tag">Full test</span><h3>Mock Test 1: Listening, Reading and Writing</h3><p>About 2 hours 30 minutes, back to back, exactly as on test day. Do the Speaking test separately.</p>
         <ul class="ix-mini"><li>Listening 30 min, 40 questions</li><li>Reading 60 min, 40 questions</li><li>Writing 60 min, 2 tasks</li></ul></div>
@@ -274,8 +291,8 @@
     <div class="ix-cards ix-cards-4">
       <button type="button" class="ix-card" data-ix-start="listening"><span class="ix-tag">30 min</span><b>Listening</b><small>4 parts, 40 questions. Audio is read aloud by your browser.</small><em data-best="listening"></em></button>
       <button type="button" class="ix-card" data-ix-start="reading"><span class="ix-tag">60 min</span><b>Reading (General)</b><small>3 sections, 40 questions, split-screen like the computer test.</small><em data-best="reading"></em></button>
-      <button type="button" class="ix-card" data-ix-start="writing"><span class="ix-tag">60 min</span><b>Writing (General)</b><small>A letter and an essay, from a bank of 12 prompts, with live word count.</small><em data-best="writing"></em></button>
-      <button type="button" class="ix-card" data-ix-start="speaking"><span class="ix-tag">14 min</span><b>Speaking</b><small>All 3 parts with timers and optional recording you can play back.</small><em data-best="speaking"></em></button>
+      <button type="button" class="ix-card" data-ix-start="writing"><span class="ix-tag">60 min</span><b>Writing (General)</b><small>A letter and an essay from a bank of 12 prompts, AI marked with corrections.</small><em data-best="writing"></em></button>
+      <button type="button" class="ix-card" data-ix-start="speaking"><span class="ix-tag">14 min</span><b>Speaking</b><small>All 3 parts, recorded and AI marked, with band 8 sample answers.</small><em data-best="speaking"></em></button>
     </div>
     <p class="ix-note">Bands here are estimates to guide your practice. Only an official IELTS test gives a certified result.</p>
   </div>

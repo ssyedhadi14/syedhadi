@@ -14446,17 +14446,17 @@ An open source framework on Claude Code that finds roles, tailors your CV and co
 ## Free IELTS General Training Course and Mock Tests 2026
 
 URL: https://syedcreates.com/ielts
-Summary: Free IELTS General Training course: 16 lessons, timed mock tests with instant band scores, band 9 tips, videos and 5, 10 or 30 day study plans.
+Summary: Free IELTS General Training course: 16 lessons, timed mock tests, AI marking for Writing and Speaking, band 9 tips, videos and 5, 10 or 30 day plans.
 
 # Free IELTS General Training course and mock tests
 
-A free course for IELTS General Training: 16 short lessons, timed mock tests with instant band scores, videos and band 9 tips for every skill, and a 5, 10 or 30 day plan. No paywall and no sign up. Sign in with Google only if you want your progress on every device.
+A free course for IELTS General Training: 16 short lessons, timed mock tests with instant band scores, videos and band 9 tips for every skill, and a 5, 10 or 30 day plan. Free, with a quick Google sign-in so every score and AI feedback report is saved to your account.
 
-- 1 Find your level Take a 30 minute Listening test and get a band straight away.
+- 1 Find your level Sign in with Google, take a 30 minute Listening test and get a band straight away.
 
 - 2 Pick a plan 5, 10 or 30 days, depending on when your test is. Choose a plan
 
-- 3 Practise daily Lessons, videos and drills. Your progress saves itself. Open resources
+- 3 Practise daily AI marks your Writing and Speaking and tells you what to fix next. Open resources
 
 Ready for the real thing?
 
@@ -14472,9 +14472,21 @@ Your progress
 
 ## My progress
 
-Your track, lessons and best estimated band for each skill.
+Sign in once with Google. Every test you take is marked and saved to your account: Listening and Reading instantly, Writing and Speaking by AI against the four official criteria, with feedback on what to fix next.
 
-### Recent attempts
+Checking your sign-in...
+
+- AI marking for Writing and Speaking, with corrections and band 8 sample answers
+
+- Instant Listening and Reading bands with AI insight into your mistakes
+
+- A progress chart and an AI coach that reads your whole history
+
+- Your scores, tracks and feedback saved to your account on every device
+
+### Band progress
+
+### All attempts
 
 - No attempts yet.
 
@@ -14487,6 +14499,12 @@ The short answers people search for most, with the official numbers.
 ### What is IELTS General Training?
 
 IELTS General Training is the English test most people take to work or migrate to an English-speaking country, including Canada, Australia, New Zealand and the UK. It tests Listening, Reading, Writing and Speaking, and gives a band from 0 to 9 for each skill and overall.
+
+### How is the overall band calculated?
+
+It is the average of your four skill bands, rounded to the nearest half band. An average of 6.25 becomes 6.5, 6.75 becomes 7.0, and 6.125 becomes 6.0.
+
+In Writing, Task 2 (the essay) counts twice as much as Task 1 (the letter).
 
 ### How long is the test?
 
@@ -14519,12 +14537,6 @@ Speaking
 11 to 14 min
 
 3 parts, face to face with an examiner
-
-### How is the overall band calculated?
-
-It is the average of your four skill bands, rounded to the nearest half band. An average of 6.25 becomes 6.5, 6.75 becomes 7.0, and 6.125 becomes 6.0.
-
-In Writing, Task 2 (the essay) counts twice as much as Task 1 (the letter).
 
 ### How many correct answers for each band?
 
@@ -14972,7 +14984,7 @@ Pick a skill. Each one has hand-picked free videos, the tips that matter most at
 
 - Day 3 The essay structure, then how marking works.
 
-- Day 4 Write both tasks under time, then compare with the model answers and self-score each criterion.
+- Day 4 Write both tasks under time, then read your AI marking: criterion bands, corrections and the model answers.
 
 - Every day after Write one essay introduction and one letter opening in 10 minutes, and fix 3 grammar points.
 
@@ -15014,7 +15026,7 @@ Pick a skill. Each one has hand-picked free videos, the tips that matter most at
 
 - Day 3 Discussion, opinions and comparisons.
 
-- Day 4 Do the full speaking test with recording on, then play it back and note 3 things to fix.
+- Day 4 Do the full speaking test, read your AI feedback and transcript, and note 3 things to fix.
 
 - Every day after Talk for 2 minutes on a random topic card and record it. Compare with yesterday's recording.
 
@@ -15030,7 +15042,7 @@ Mock tests
 
 ## Full and sectional mock tests
 
-Timed like the real test. Listening and Reading are scored instantly with an estimated band. Writing and Speaking come with automatic checks, a model answer and a self-scoring guide.
+Timed like the real test, with a free Google sign-in. Listening and Reading are scored instantly, with AI insight into your mistakes. Writing and Speaking are marked by AI on the four official criteria, with corrections and sample answers.
 
 ### Mock Test 1: Listening, Reading and Writing
 
@@ -15056,7 +15068,7 @@ FAQ
 
 Q: Is this IELTS course really free?
 
-Yes. Every lesson, drill, mock test, video list and learning track is free, with no paywall. You can use it without an account, or sign in with Google to save your progress across devices.
+Yes. Every lesson, drill, mock test, AI marking report, video list and learning track is free, with no paywall. Lessons, key facts and resources are open to everyone; the tests, drills and tracking need a quick Google sign-in so your scores and feedback are saved to your own account.
 
 Q: What is the difference between IELTS General Training and IELTS Academic?
 
@@ -15084,7 +15096,11 @@ It is built for General Training, the version most people take for migration and
 
 Q: How accurate is the band score on this site?
 
-Listening and Reading bands use the published raw-score conversions, so they are a reasonable estimate. Writing and Speaking bands come from your own self-assessment against the four official criteria, so treat them as a guide. Only an official IELTS test gives a certified result.
+Listening and Reading bands use the published raw-score conversions, so they are a reasonable estimate. Writing and Speaking are marked by AI against the four public IELTS criteria, which is a strong guide but can differ from a real examiner by about half a band. Only an official IELTS test gives a certified result.
+
+Q: How does the AI marking work?
+
+When you finish the Writing test, an AI examiner scores your letter and essay on Task Achievement or Response, Coherence and Cohesion, Lexical Resource and Grammatical Range and Accuracy, then lists what worked, what to fix and corrections from your own text. In the Speaking test each part is recorded, turned into text and scored on fluency, vocabulary, grammar and an estimate of pronunciation, with band 8 sample answers. Listening and Reading results get AI insight into the patterns behind your mistakes, and the AI coach reads your whole history to plan your next week.
 
 Q: How does the Listening audio work?
 
@@ -15100,7 +15116,7 @@ Choose the Fast track (5 days, about 3 hours a day) if your test is within a wee
 
 Q: Do I need to sign in? What is stored?
 
-No. Everything works without an account and progress stays in your browser. If you sign in with Google, your name, email, profile photo link and IELTS progress are stored so you can continue on any device. Writing answers and Speaking recordings are never uploaded, and you can delete your saved data at any time.
+Yes, for tests, drills and tracking; reading the lessons and resources needs no account. Your name, email, profile photo link, IELTS progress and AI feedback reports (including your writing and the text transcript of your speaking) are saved to your account so you can review them on any device. Speaking audio is only turned into text and is not stored. You can delete all of it from the dashboard at any time.
 
 Q: How long should I prepare for IELTS General Training?
 
@@ -16384,7 +16400,7 @@ This policy covers syedcreates.com and the Just Calculate app for iPhone and iPa
 
 - Data leaves your device only when you choose to email yourself a Qums summary or submit a form on the website.
 
-- The free IELTS prep at /ielts works without an account. If you choose to sign in with Google, your name, email address, profile photo link and IELTS progress are stored so you can continue on any device. You can delete them at any time.
+- The free IELTS prep at /ielts needs a Google sign-in for tests and tracking. Your name, email, profile photo link, progress and AI feedback (including your writing and speaking transcripts) are stored in your account, and your work is marked by Cloudflare Workers AI. Speaking audio is transcribed and not stored. You can delete everything at any time.
 
 ## What stays on your device
 
@@ -16398,19 +16414,21 @@ Website forms. Forms on syedcreates.com (audits, downloads, newsletter) send the
 
 Links you open. Payment details for SabeelMedia, videos and other links open their own websites, which have their own privacy policies. syedcreates.com and Just Calculate never process payments.
 
-## IELTS prep and Google sign-in
+## IELTS prep, Google sign-in and AI marking
 
-Without signing in. Your IELTS learning track, ticks, completed lessons and scores are saved in your browser's local storage on your device. Nothing is sent to a server. Use Reset all progress on the dashboard, or clear your browser data, to remove it.
+Sign-in is required for practice. The lessons, key facts and resources on /ielts are open to everyone. Mock tests, drills, learning tracks and progress tracking need a Google sign-in, so each learner's scores and feedback are kept in their own account. Sign-in uses Google Identity Services: Google shares your name, email address, profile photo link and a Google account ID with syedcreates.com.
 
-If you sign in with Google. Sign-in uses Google Identity Services. When you sign in, Google shares your name, email address, profile photo link and a Google account ID with syedcreates.com. These are stored together with your IELTS progress: the learning track you chose and when you started it, the tasks you ticked, the lessons you completed, your drill scores and your estimated test bands with their dates.
+What is stored with your account. The learning track you chose and when you started it, the tasks you ticked, the lessons you completed, your target band, your drill scores, your test bands with their dates and criterion scores, and your AI feedback reports. A Writing report includes the letter and essay you wrote and the prompts. A Speaking report includes the text transcript of your answers. Listening and Reading reports include the questions you got wrong and your answers.
 
-What is never uploaded. The letters and essays you type in the Writing test and the audio you record in the Speaking test stay in your browser. Microphone recordings are never sent anywhere.
+How AI marking works. When you finish a Writing or Speaking test, your writing, or the transcript of your speaking, is sent to Cloudflare Workers AI, the AI service of the Cloudflare platform that hosts this site, to be marked against the public IELTS criteria. The AI coach reads your scores and recent feedback in the same way. Cloudflare processes these requests to return a result and does not use them to train its models. Your content is not sent to any other AI provider.
 
-Where it is kept. Your account record is stored in Cloudflare Workers KV, part of the Cloudflare hosting that runs this site. A session cookie (ix_sid, HttpOnly, 30 days) keeps you signed in and is used for nothing else. The Google sign-in button is loaded from accounts.google.com, so Google's privacy policy applies to that part.
+Speaking audio. Your microphone is used only during the Speaking test, after you allow it. Each part's recording is sent to Cloudflare Workers AI only to be turned into text, and the audio is not stored by syedcreates.com. You can play it back in your browser until you close the result.
 
-How it is used. Only to save your progress and show it back to you. It is never sold, never shared for marketing, and signing in does not add you to any mailing list. Syed Hadi may look at overall learner numbers, such as how many people are on each track, to improve the course.
+Where it is kept. Your account record and reports are stored in Cloudflare Workers KV. A session cookie (ix_sid, HttpOnly, 30 days) keeps you signed in and is used for nothing else. Your browser also keeps a copy of your progress in local storage so the page loads quickly; it is cleared when you sign out. The Google sign-in button is loaded from accounts.google.com, so Google's privacy policy applies to that part.
 
-Keeping and deleting it. Your record is kept until you delete it. Use Delete my saved data on the /ielts dashboard to remove it immediately, or write to ssyedhadi14@gmail.com. Signing out ends your session but keeps your saved progress for next time.
+How it is used. Only to mark your work, save your progress and show it back to you. It is never sold, never shared for marketing, and signing in does not add you to any mailing list. Syed Hadi may look at learner progress, such as how many people are on each track and their scores, to improve the course.
+
+Keeping and deleting it. Your record and reports are kept until you delete them. Use Delete my saved data on the /ielts dashboard to remove your progress and every AI report immediately, or write to ssyedhadi14@gmail.com. Signing out ends your session but keeps your saved progress for next time.
 
 ## Notifications
 
@@ -16438,9 +16456,9 @@ Q: Does the app use accounts, ads or tracking?
 
 No. There is no account, no sign in, no ads and no third party tracking inside the app.
 
-Q: What does the IELTS prep store if I sign in with Google?
+Q: What does the IELTS prep store, and how does the AI marking use my work?
 
-Your name, email address, profile photo link and Google account ID, plus your IELTS progress: your learning track, ticked tasks, completed lessons, drill scores and estimated bands. Writing answers and Speaking recordings are never uploaded. You can delete it all from the /ielts dashboard at any time.
+Tests and tracking at /ielts need a Google sign-in. Your name, email address, profile photo link and Google account ID are stored with your IELTS progress (track, ticks, lessons, target band, drill scores and bands) and your AI feedback reports, which include your writing and the text transcript of your speaking. Your work is marked by Cloudflare Workers AI, which does not use it to train models. Speaking audio is only transcribed and is not stored. You can delete everything from the /ielts dashboard at any time.
 
 Q: How do I delete my data?
 

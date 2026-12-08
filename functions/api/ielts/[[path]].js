@@ -13,6 +13,13 @@
 //   POST   /api/ielts/logout                                end session
 //   DELETE /api/ielts/account                               delete this learner's stored data and session
 //   GET    /api/ielts/admin      header x-admin-key         learner summary (JSON, or ?format=csv)
+//   POST   /api/ielts/assess/writing   { task1, task2 }     AI marks both tasks, saves a report, returns it
+//   POST   /api/ielts/transcribe       raw audio body       speech to text for one Speaking part (audio is not stored)
+//   POST   /api/ielts/assess/speaking  { parts }            AI marks the transcripts, saves a report
+//   POST   /api/ielts/assess/objective { skill, raw, ... }  AI insights on Listening or Reading mistakes
+//   GET    /api/ielts/report/<id>                           one saved AI report (owner only)
+//   GET    /api/ielts/coach   POST /api/ielts/coach         last or fresh AI coach summary of the whole history
+//   All routes except config and login need a signed-in session. AI routes have per-learner daily limits.
 //
 // Bindings and variables (wrangler.toml / Pages dashboard)
 //   CR_KV               KV namespace (shared, keys prefixed "ielts:")
@@ -23,13 +30,20 @@
 // KV keys
 //   ielts:s:<sessionId>  -> { sub, email, name, picture }        TTL 30 days
 //   ielts:u:<googleSub>  -> { profile, progress, created, updated }
+//   ielts:r:<sub>:<rid>  -> AI report (feedback, criteria, the learner's writing or transcript)
+//   ielts:c:<sub>        -> last AI coach summary
+//   ielts:q:<sub>:<day>  -> AI usage counters for the day, TTL 2 days
+
+import { markWritingTask, markSpeaking, objectiveInsights, coachInsights, transcribe, roundBand, clampBand } from '../../../lib/ielts-ai.mjs';
 
 const DEFAULT_CLIENT_ID = '246080433819-j1n25g5d6vsukt3r7lpk3ff1higl50m1.apps.googleusercontent.com';
 const clientIdOf = (env) => env.GOOGLE_CLIENT_ID || DEFAULT_CLIENT_ID;
 
 const SESSION_TTL = 60 * 60 * 24 * 30;
 const COOKIE = 'ix_sid';
-const MAX_BYTES = 64 * 1024;
+const MAX_BYTES = 96 * 1024;
+const MAX_AUDIO = 6 * 1024 * 1024;
+const LIMITS = { writing: 12, transcribe: 40, speaking: 10, objective: 40, coach: 20 };
 const ALLOWED_ORIGINS = [/^https:\/\/syedcreates\.com$/, /^https:\/\/www\.syedcreates\.com$/, /^https:\/\/[a-z0-9-]+\.syedcreates\.pages\.dev$/, /^https:\/\/syedcreates\.pages\.dev$/, /^http:\/\/localhost(:\d+)?$/];
 let jwksCache = { at: 0, keys: [] };
 const loginHits = new Map();
@@ -97,13 +111,14 @@ async function verifyGoogleToken(token, clientId) {
 
 // Keep stored progress small and well formed whatever the client sends.
 function sanitizeProgress(p) {
-  const out = { lessons: {}, plan: {}, drills: {}, results: [], track: null, trackStart: {} };
+  const out = { lessons: {}, plan: {}, drills: {}, results: [], track: null, trackStart: {}, target: null };
   if (!p || typeof p !== 'object') return out;
   const key = (k) => typeof k === 'string' && /^[a-z0-9:_-]{1,40}$/i.test(k);
   for (const [k, v] of Object.entries(p.lessons || {}).slice(0, 100)) if (key(k) && v === true) out.lessons[k] = true;
   for (const [k, v] of Object.entries(p.plan || {}).slice(0, 400)) if (key(k) && v === true) out.plan[k] = true;
   for (const [k, v] of Object.entries(p.drills || {}).slice(0, 40)) if (key(k) && Number.isFinite(v)) out.drills[k] = Math.max(0, Math.min(100, Math.round(v)));
   if (['fast', 'medium', 'slow'].includes(p.track)) out.track = p.track;
+  if (Number.isFinite(p.target) && p.target >= 4 && p.target <= 9) out.target = Math.round(p.target * 2) / 2;
   for (const [k, v] of Object.entries(p.trackStart || {})) if (['fast', 'medium', 'slow'].includes(k) && Number.isFinite(v)) out.trackStart[k] = v;
   const skills = ['listening', 'reading', 'writing', 'speaking'];
   out.results = (Array.isArray(p.results) ? p.results : []).slice(-300).filter((r) => r && skills.includes(r.skill) && Number.isFinite(r.band) && Number.isFinite(r.date)).map((r) => ({
@@ -113,6 +128,9 @@ function sanitizeProgress(p) {
     raw: Number.isFinite(r.raw) ? Math.max(0, Math.min(40, Math.round(r.raw))) : null,
     of: Number.isFinite(r.of) ? Math.round(r.of) : null,
     date: Math.round(r.date),
+    ...(typeof r.rid === 'string' && /^[a-f0-9]{24}$/.test(r.rid) ? { rid: r.rid } : {}),
+    ...(['ai', 'self', 'auto'].includes(r.src) ? { src: r.src } : {}),
+    ...(r.crit && typeof r.crit === 'object' ? { crit: Object.fromEntries(Object.entries(r.crit).filter(([k, v]) => /^[a-z0-9]{2,3}$/.test(k) && Number.isFinite(v)).slice(0, 8).map(([k, v]) => [k, clampBand(v)])) } : {}),
   }));
   return out;
 }
@@ -133,12 +151,31 @@ function summary(rec) {
   const day = start ? Math.floor((Date.now() - start) / 86400000) + 1 : null;
   const ticks = Object.keys(p.plan || {}).filter((k) => p.track && k.startsWith(p.track + ':')).length;
   return {
-    email: rec.profile?.email, name: rec.profile?.name, track: p.track, day: day && len ? Math.min(day, len) + '/' + len : null,
+    email: rec.profile?.email, name: rec.profile?.name, target: p.target ?? null, aiMarked: (p.results || []).filter((r) => r.src === 'ai').length, track: p.track, day: day && len ? Math.min(day, len) + '/' + len : null,
     trackTasksDone: ticks, lessons: Object.keys(p.lessons || {}).length, attempts: (p.results || []).length,
     listening: best.listening ?? null, reading: best.reading ?? null, writing: best.writing ?? null, speaking: best.speaking ?? null,
     joined: rec.created ? new Date(rec.created).toISOString().slice(0, 10) : null, lastActive: rec.updated ? new Date(rec.updated).toISOString().slice(0, 10) : null,
   };
 }
+
+async function useQuota(env, sub, kind) {
+  const day = new Date().toISOString().slice(0, 10);
+  const key = `ielts:q:${sub}:${day}`;
+  const q = (await env.CR_KV.get(key, 'json')) || {};
+  if ((q[kind] || 0) >= LIMITS[kind]) return false;
+  q[kind] = (q[kind] || 0) + 1;
+  await env.CR_KV.put(key, JSON.stringify(q), { expirationTtl: 60 * 60 * 48 });
+  return true;
+}
+function rid() { return randomId().slice(0, 24); }
+async function saveReport(env, sub, report) {
+  const id = rid();
+  report.id = id; report.date = Date.now();
+  await env.CR_KV.put(`ielts:r:${sub}:${id}`, JSON.stringify(report), { metadata: { skill: report.skill, band: report.band ?? null, date: report.date } });
+  return report;
+}
+const aiDown = (e) => json(503, { ok: false, error: (e && e.message) || 'AI marking is not available right now.', fallback: true });
+const capText = (t, n) => String(t || '').slice(0, n);
 
 export async function onRequest(context) {
   const { request, env, params } = context;
@@ -203,6 +240,13 @@ export async function onRequest(context) {
     if (route === 'account' && method === 'DELETE') {
       const u = await sessionUser(request, env);
       if (!u) return json(401, { ok: false });
+      let cur;
+      do {
+        const page = await env.CR_KV.list({ prefix: `ielts:r:${u.sub}:`, cursor: cur, limit: 1000 });
+        await Promise.all(page.keys.map((k) => env.CR_KV.delete(k.name)));
+        cur = page.list_complete ? null : page.cursor;
+      } while (cur);
+      await env.CR_KV.delete('ielts:c:' + u.sub);
       await env.CR_KV.delete('ielts:u:' + u.sub);
       await env.CR_KV.delete('ielts:s:' + u.sid);
       return json(200, { ok: true }, { 'Set-Cookie': setCookie('', 0) });
@@ -228,6 +272,101 @@ export async function onRequest(context) {
         return new Response(csv, { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Disposition': 'attachment; filename="ielts-learners.csv"' } });
       }
       return json(200, { ok: true, learners: rows.length, rows });
+    }
+
+    /* ---------- AI marking (signed in only) ---------- */
+    const aiRoute = route.startsWith('assess/') || route === 'transcribe' || route === 'coach' || route.startsWith('report/');
+    if (aiRoute) {
+      const u = await sessionUser(request, env);
+      if (!u) return json(401, { ok: false, error: 'Please sign in with Google first.' });
+
+      if (route.startsWith('report/') && method === 'GET') {
+        const id = route.slice(7);
+        if (!/^[a-f0-9]{24}$/.test(id)) return json(404, { ok: false });
+        const r = await env.CR_KV.get(`ielts:r:${u.sub}:${id}`, 'json');
+        return r ? json(200, { ok: true, report: r }) : json(404, { ok: false, error: 'Report not found' });
+      }
+      if (route === 'coach' && method === 'GET') {
+        const c = await env.CR_KV.get('ielts:c:' + u.sub, 'json');
+        return json(200, { ok: true, coach: c || null });
+      }
+      if (method !== 'POST') return json(405, { ok: false });
+      if (!env.AI) return json(503, { ok: false, error: 'AI marking is not configured.', fallback: true });
+
+      if (route === 'transcribe') {
+        const len = +(request.headers.get('content-length') || 0);
+        if (len > MAX_AUDIO) return json(413, { ok: false, error: 'Recording too long. Keep each part under 6 minutes.' });
+        if (!(await useQuota(env, u.sub, 'transcribe'))) return json(429, { ok: false, error: 'Daily speaking limit reached. Try again tomorrow.' });
+        const buf = new Uint8Array(await request.arrayBuffer());
+        if (!buf.length) return json(400, { ok: false, error: 'Empty recording' });
+        if (buf.length > MAX_AUDIO) return json(413, { ok: false, error: 'Recording too long.' });
+        try { const t = await transcribe(env, buf); return json(200, { ok: true, text: t.text.slice(0, 8000), model: t.model }); }
+        catch (e) { return json(503, { ok: false, error: 'We could not turn your recording into text. Please try again.', fallback: true }); }
+      }
+
+      const body = await request.json().catch(() => null);
+      if (!body) return json(400, { ok: false, error: 'Bad JSON' });
+
+      if (route === 'assess/writing') {
+        if (!(await useQuota(env, u.sub, 'writing'))) return json(429, { ok: false, error: 'You have used today\'s AI writing checks. Try again tomorrow.' });
+        const t1 = body.task1 || {}, t2 = body.task2 || {};
+        try {
+          const [a, b] = await Promise.all([markWritingTask(env, 1, t1), markWritingTask(env, 2, t2)]);
+          const band = roundBand((a.exact ?? a.band) / 3 + 2 * (b.exact ?? b.band) / 3);
+          const report = await saveReport(env, u.sub, {
+            skill: 'writing', band, tasks: [a, b],
+            texts: { t1: { prompt: capText(t1.prompt, 600), tone: capText(t1.tone, 40), text: capText(t1.text, 6000) }, t2: { prompt: capText(t2.prompt, 700), text: capText(t2.text, 6000) } },
+            improvements: [...(b.improvements || []).slice(0, 2), ...(a.improvements || []).slice(0, 1)],
+          });
+          return json(200, { ok: true, report });
+        } catch (e) { return aiDown(e); }
+      }
+
+      if (route === 'assess/speaking') {
+        if (!(await useQuota(env, u.sub, 'speaking'))) return json(429, { ok: false, error: 'You have used today\'s AI speaking checks. Try again tomorrow.' });
+        const parts = (Array.isArray(body.parts) ? body.parts : []).slice(0, 3).map((p, i) => ({
+          name: capText(p.name || 'Part ' + (i + 1), 40), seconds: Math.max(0, Math.min(900, +p.seconds || 0)),
+          questions: (Array.isArray(p.questions) ? p.questions : []).slice(0, 10).map((q) => capText(q, 240)),
+          transcript: capText(p.transcript, 6000),
+        }));
+        try {
+          const r = await markSpeaking(env, parts);
+          const report = await saveReport(env, u.sub, { skill: 'speaking', parts, ...r });
+          return json(200, { ok: true, report });
+        } catch (e) { return aiDown(e); }
+      }
+
+      if (route === 'assess/objective') {
+        const skill = body.skill === 'reading' ? 'reading' : 'listening';
+        if (!(await useQuota(env, u.sub, 'objective'))) return json(429, { ok: false, error: 'Daily AI insight limit reached.' });
+        const raw = Math.max(0, Math.min(40, Math.round(+body.raw || 0)));
+        const band = clampBand(body.band) ?? 0;
+        const wrong = (Array.isArray(body.wrong) ? body.wrong : []).slice(0, 40).map((w) => ({
+          q: Math.round(+w.q || 0), type: capText(w.type, 40), cat: capText(w.cat, 30), given: capText(w.given, 80), correct: capText(w.correct, 80),
+        }));
+        const cats = {}; for (const w of wrong) cats[w.cat] = (cats[w.cat] || 0) + 1;
+        try {
+          const r = await objectiveInsights(env, skill, raw, band, wrong, cats);
+          const report = await saveReport(env, u.sub, { skill, band, raw, of: 40, wrong, cats, ...r });
+          return json(200, { ok: true, report });
+        } catch (e) { return aiDown(e); }
+      }
+
+      if (route === 'coach') {
+        if (!(await useQuota(env, u.sub, 'coach'))) return json(429, { ok: false, error: 'Daily coach limit reached. Your last summary is still shown.' });
+        const rec = (await env.CR_KV.get('ielts:u:' + u.sub, 'json')) || {};
+        const prog = rec.progress || {};
+        if (!(prog.results || []).length) return json(400, { ok: false, error: 'Take at least one test first, then the coach can read your results.' });
+        const ids = (prog.results || []).filter((r) => r.rid).slice(-8).reverse().map((r) => r.rid);
+        const reports = (await Promise.all(ids.map((id) => env.CR_KV.get(`ielts:r:${u.sub}:${id}`, 'json')))).filter(Boolean);
+        try {
+          const c = await coachInsights(env, prog, reports);
+          c.date = Date.now(); c.basedOn = (prog.results || []).length;
+          await env.CR_KV.put('ielts:c:' + u.sub, JSON.stringify(c));
+          return json(200, { ok: true, coach: c });
+        } catch (e) { return aiDown(e); }
+      }
+      return json(404, { ok: false, error: 'Not found' });
     }
 
     return json(404, { ok: false, error: 'Not found' });

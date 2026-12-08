@@ -16,26 +16,27 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(os.path.dirname(HERE), "site")
 URL = "https://syedcreates.com/ielts"
 TITLE = "Free IELTS General Training Course and Mock Tests 2026"
-DESC = ("Free IELTS General Training course: 16 lessons, timed mock tests with instant band scores, "
-        "band 9 tips, videos and 5, 10 or 30 day study plans.")
+DESC = ("Free IELTS General Training course: 16 lessons, timed mock tests, AI marking for Writing and "
+        "Speaking, band 9 tips, videos and 5, 10 or 30 day plans.")
 MODIFIED = "2026-12-08"
 OG_IMG = "https://syedcreates.com/img/covers/og/ielts.jpg"
-CSS_V = "20261208c"
-JS_V = "20261208c"
+CSS_V = "20261208d"
+JS_V = "20261208d"
 
 FAQ = [
-    ("Is this IELTS course really free?", "Yes. Every lesson, drill, mock test, video list and learning track is free, with no paywall. You can use it without an account, or sign in with Google to save your progress across devices."),
+    ("Is this IELTS course really free?", "Yes. Every lesson, drill, mock test, AI marking report, video list and learning track is free, with no paywall. Lessons, key facts and resources are open to everyone; the tests, drills and tracking need a quick Google sign-in so your scores and feedback are saved to your own account."),
     ("What is the difference between IELTS General Training and IELTS Academic?", "Listening and Speaking are the same in both tests. Reading and Writing differ: General Training Reading uses everyday and workplace texts, and Writing Task 1 is a letter instead of a graph description. Because the texts are easier, General Training Reading needs more correct answers for the same band."),
     ("How long is the IELTS General Training test?", "2 hours and 45 minutes in total: Listening 30 minutes, Reading 60 minutes, Writing 60 minutes and Speaking 11 to 14 minutes. Listening, Reading and Writing are taken together with no break. Speaking can be on the same day or within 7 days, depending on the test centre."),
     ("How is the IELTS overall band score calculated?", "Your overall band is the average of your four skill bands, rounded to the nearest half band. An average ending in .25 rounds up to the next half band and one ending in .75 rounds up to the next whole band, so 6.25 becomes 6.5, 6.75 becomes 7.0 and 6.125 becomes 6.0."),
     ("How many correct answers do I need for band 7 in IELTS General Training?", "On average, about 30 out of 40 in Listening and about 35 out of 40 in General Training Reading give band 7. These are the official averages; the exact mark varies slightly between test versions. Writing and Speaking are marked by examiners against four criteria each."),
     ("How can I get band 9 in IELTS General Training?", "Band 9 needs 39 or 40 correct in Listening, 40 in General Training Reading, and near-perfect accuracy in Writing and Speaking. The Resources section on this page has free videos, band 9 tips, smart tricks and a short action plan for each skill, linked to timed mock tests so you can practise under real conditions."),
     ("Is this for IELTS General Training or Academic?", "It is built for General Training, the version most people take for migration and work. The Listening and Speaking practice also suits Academic candidates, because those parts are identical in both tests."),
-    ("How accurate is the band score on this site?", "Listening and Reading bands use the published raw-score conversions, so they are a reasonable estimate. Writing and Speaking bands come from your own self-assessment against the four official criteria, so treat them as a guide. Only an official IELTS test gives a certified result."),
+    ("How accurate is the band score on this site?", "Listening and Reading bands use the published raw-score conversions, so they are a reasonable estimate. Writing and Speaking are marked by AI against the four public IELTS criteria, which is a strong guide but can differ from a real examiner by about half a band. Only an official IELTS test gives a certified result."),
+    ("How does the AI marking work?", "When you finish the Writing test, an AI examiner scores your letter and essay on Task Achievement or Response, Coherence and Cohesion, Lexical Resource and Grammatical Range and Accuracy, then lists what worked, what to fix and corrections from your own text. In the Speaking test each part is recorded, turned into text and scored on fluency, vocabulary, grammar and an estimate of pronunciation, with band 8 sample answers. Listening and Reading results get AI insight into the patterns behind your mistakes, and the AI coach reads your whole history to plan your next week."),
     ("How does the Listening audio work?", "The recordings are played by your browser's built-in text-to-speech, with different voices for different speakers. In test mode each part plays once, like the real test; practice mode lets you replay."),
     ("Are these real IELTS questions?", "No. All passages, recordings and questions are original practice material written in the IELTS General Training format. This site is not affiliated with the British Council, IDP or Cambridge."),
     ("Which learning track should I choose?", "Choose the Fast track (5 days, about 3 hours a day) if your test is within a week, the Medium track (10 days, 1.5 to 2 hours a day) if it is two to three weeks away, or the Slow track (30 days, 45 to 60 minutes a day) if you have a month or more."),
-    ("Do I need to sign in? What is stored?", "No. Everything works without an account and progress stays in your browser. If you sign in with Google, your name, email, profile photo link and IELTS progress are stored so you can continue on any device. Writing answers and Speaking recordings are never uploaded, and you can delete your saved data at any time."),
+    ("Do I need to sign in? What is stored?", "Yes, for tests, drills and tracking; reading the lessons and resources needs no account. Your name, email, profile photo link, IELTS progress and AI feedback reports (including your writing and the text transcript of your speaking) are saved to your account so you can review them on any device. Speaking audio is only turned into text and is not stored. You can delete all of it from the dashboard at any time."),
     ("How long should I prepare for IELTS General Training?", "If your English is around band 6 already, four weeks of daily practice is usually enough to get used to the format and gain half a band to a band. For a bigger jump, plan for two to three months."),
 ]
 
@@ -57,8 +58,8 @@ SYLLABUS = [
 ]
 MOCKS = [("IELTS General Training Listening mock test", "PT30M", "40 auto-scored questions across 4 parts with an estimated band"),
          ("IELTS General Training Reading mock test", "PT60M", "40 auto-scored questions across 3 sections with an estimated band"),
-         ("IELTS General Training Writing mock test", "PT60M", "A letter and an essay with live word count, model answers and a self-scoring guide"),
-         ("IELTS Speaking mock test", "PT14M", "All 3 parts with timers and optional recording")]
+         ("IELTS General Training Writing mock test", "PT60M", "A letter and an essay, AI marked on the four official criteria with corrections and model answers"),
+         ("IELTS Speaking mock test", "PT14M", "All 3 parts, recorded, transcribed and AI marked with band 8 sample answers")]
 
 RELATED = [
     ("/pte-tef-preparation-guide", "Careers, jobs and migration", "PTE, IELTS General and TEF Canada Preparation Guide 2026"),

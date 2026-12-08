@@ -1,5 +1,8 @@
 /* syedcreates.com/ielts: free IELTS General Training portal engine.
-   No server: progress lives in localStorage ("ix_v1"). Content comes from ielts-data.js. */
+   Content comes from ielts-data.js. Tests, drills and tracks need a Google sign-in (ielts-cloud.js); progress is
+   saved to the learner's account, with localStorage ("ix_v1") as a cache. Writing and Speaking are marked by AI
+   through /api/ielts/assess/*, Listening and Reading mistakes get AI insights, and the AI coach reads the history.
+   If AI marking is unavailable, the self-assessment rubric is used instead so a test is never lost. */
 (function () {
   "use strict";
   var D = window.IELTS_DATA;
@@ -16,7 +19,7 @@
     if (mem) return mem;
     try { mem = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { mem = {}; }
     mem.lessons = mem.lessons || {}; mem.plan = mem.plan || {}; mem.results = mem.results || []; mem.drills = mem.drills || {};
-    mem.track = mem.track || null; mem.trackStart = mem.trackStart || {};
+    mem.track = mem.track || null; mem.trackStart = mem.trackStart || {}; mem.target = mem.target || null;
     return mem;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} if (window.IX_CLOUD) window.IX_CLOUD.queue(); }
@@ -49,7 +52,7 @@
     var bands = [];
     sk.innerHTML = SKILLS.map(function (s) {
       var b = best(s[0]); if (b) bands.push(b.band);
-      return '<div class="ix-skill"><span>' + s[1] + '</span><b>' + (b ? fmtBand(b.band) : "-") + '</b><small>' + (b ? (b.raw != null ? b.raw + "/" + b.of + " correct" : "self-assessed") : "not taken yet") + '</small><button type="button" data-ix-start="' + s[0] + '">' + (b ? "Retake" : "Start") + '</button></div>';
+      return '<div class="ix-skill"><span>' + s[1] + '</span><b>' + (b ? fmtBand(b.band) : "-") + '</b><small>' + (b ? (b.raw != null ? b.raw + "/" + b.of + " correct" : b.src === "ai" ? "AI marked" : "self-assessed") : "not taken yet") + '</small><button type="button" data-ix-start="' + s[0] + '">' + (b ? "Retake" : "Start") + '</button></div>';
     }).join("");
     var ov = $("#ix-overall"), note = $("#ix-overall-note");
     if (bands.length === 4) { ov.textContent = fmtBand(roundBand(bands.reduce(function (a, b) { return a + b; }, 0) / 4)); note.textContent = "Average of your best band in each skill"; }
@@ -62,10 +65,12 @@
     $("#ix-plan-n").textContent = tp ? tp.done + " / " + tp.total + " tasks" : "Not started";
     $("#ix-plan-bar").style.width = tp ? Math.min(100, tp.done / tp.total * 100) + "%" : "0%";
     var h = $("#ix-history");
-    var rec = m.results.slice(-6).reverse();
+    var rec = m.results.slice(-20).reverse();
     h.innerHTML = rec.length ? rec.map(function (r) {
-      return "<li><b>" + esc(r.label) + "</b><span>" + fmtBand(r.band) + (r.raw != null ? " (" + r.raw + "/" + r.of + ")" : "") + "</span><time>" + new Date(r.date).toLocaleDateString() + "</time></li>";
-    }).join("") : '<li class="ix-empty">No attempts yet.</li>';
+      return "<li><b>" + esc(r.label) + (r.src === "ai" ? ' <span class="ix-mini-tag">AI</span>' : "") + "</b><span>" + fmtBand(r.band) + (r.raw != null ? " (" + r.raw + "/" + r.of + ")" : "") + "</span><time>" + new Date(r.date).toLocaleDateString() + "</time>" + (r.rid ? '<button type="button" class="ix-link-btn" data-report="' + r.rid + '">Feedback</button>' : "<i></i>") + "</li>";
+    }).join("") : '<li class="ix-empty">No attempts yet. Your scores and AI feedback will appear here.</li>';
+    var tg = $("#ix-target"); if (tg && document.activeElement !== tg) tg.value = m.target ? String(m.target) : "";
+    renderChart(); renderCoach();
     $$("[data-best]").forEach(function (el) {
       var k = el.getAttribute("data-best"), txt = "";
       if (m.drills[k] != null) txt = "Best: " + m.drills[k] + "%";
@@ -78,7 +83,9 @@
       var b = $(".ix-done", d); if (b) b.textContent = done ? "Done. Mark as not done" : "Mark as done";
     });
   }
-  function addResult(r) { r.date = Date.now(); load().results.push(r); tickPending("T:" + r.skill); save(); renderDash(); renderTracks(); track("ielts_result", { skill: r.skill, band: r.band }); }
+  function addResult(r) { r.date = Date.now(); load().results.push(r); tickPending("T:" + r.skill); save(); renderDash(); renderTracks(); track("ielts_result", { skill: r.skill, band: r.band, src: r.src || "auto" }); return r; }
+  function guard(fn) { if (window.IX_CLOUD) return window.IX_CLOUD.require(fn); fn(); return true; }
+  function cloud() { return window.IX_CLOUD && window.IX_CLOUD.signedIn() ? window.IX_CLOUD : null; }
 
   /* ---------- learning tracks ---------- */
   var ACT_LABEL = { L: "Open lesson", D: "Start drill", T: "Start" };
@@ -312,14 +319,16 @@
     var finish = function () {
       stopSpeech(); stopTimer();
       var a = readAnswers(qs), raw = 0, rows = [];
-      range(1, 40).forEach(function (n) { var ok = isRight(a[n], key[n]); if (ok) raw++; rows.push([n, a[n] || "", key[n][0], ok]); });
+      range(1, 40).forEach(function (n) { var ok = isRight(a[n], key[n]); if (ok) raw++; rows.push([n, a[n] || "", key[n][0], ok, key[n]]); });
       var band = toBand(raw, L_TABLE);
-      addResult({ skill: "listening", label: "Listening, Mock 1", band: band, raw: raw, of: 40 });
+      var res = addResult({ skill: "listening", label: "Listening, Mock 1", band: band, raw: raw, of: 40 });
+      var types = {}; L.parts.forEach(function (p) { Object.assign(types, qTypes(p.groups)); });
+      var aiP = objectiveAI("listening", res, rows, types);
       var transcripts = '<details class="ix-trans"><summary>Show transcripts</summary>' + L.parts.map(function (p) {
         return "<h4>" + p.name + "</h4>" + p.script.map(function (l) { return "<p><b>" + l[0] + ":</b> " + esc(l[1]) + "</p>"; }).join("");
       }).join("") + "</details>";
-      if (next) return next({ skill: "listening", band: band, raw: raw, rows: rows, extra: transcripts });
-      showResult("Listening result", band, raw, 40, rows, transcripts);
+      if (next) return next({ skill: "listening", band: band, raw: raw, rows: rows, extra: transcripts, ai: aiP });
+      showResult("Listening result", band, raw, 40, rows, transcripts, aiP);
     };
     setSubmit("Submit answers", function () { if (confirmSubmit(qs, 40)) finish(); });
     startTimer(L.minutes, finish);
@@ -354,11 +363,13 @@
     var finish = function () {
       stopTimer();
       var a = readAnswers(wrap), raw = 0, rows = [];
-      range(1, 40).forEach(function (n) { var ok = isRight(a[n], key[n]); if (ok) raw++; rows.push([n, a[n] || "", key[n][0], ok]); });
+      range(1, 40).forEach(function (n) { var ok = isRight(a[n], key[n]); if (ok) raw++; rows.push([n, a[n] || "", key[n][0], ok, key[n]]); });
       var band = toBand(raw, R_TABLE);
-      addResult({ skill: "reading", label: "Reading (General), Mock 1", band: band, raw: raw, of: 40 });
-      if (next) return next({ skill: "reading", band: band, raw: raw, rows: rows });
-      showResult("Reading result", band, raw, 40, rows);
+      var res = addResult({ skill: "reading", label: "Reading (General), Mock 1", band: band, raw: raw, of: 40 });
+      var types = {}; R.sections.forEach(function (sec) { Object.assign(types, qTypes(sec.groups)); });
+      var aiP = objectiveAI("reading", res, rows, types);
+      if (next) return next({ skill: "reading", band: band, raw: raw, rows: rows, ai: aiP });
+      showResult("Reading result", band, raw, 40, rows, "", aiP);
     };
     setSubmit("Submit answers", function () { if (confirmSubmit(wrap, 40)) finish(); });
     startTimer(R.minutes, finish);
@@ -435,14 +446,32 @@
       var pane = $('[data-wtask="' + n + '"]', body), tmp = document.createElement("div"); tmp.innerHTML = task(n, p);
       var np = tmp.firstChild; np.hidden = pane.hidden; pane.replaceWith(np); $('[data-w="' + n + '"]', body).value = keep; cur[n] = p;
     });
+    var model = function (id) { return D.writing.models[id] ? '<details class="ix-model"><summary>Show a band 8 model answer</summary><pre>' + esc(D.writing.models[id]) + "</pre></details>" : '<p class="ix-muted">No model answer for this prompt yet. Compare with the model for the first prompt in the bank.</p>'; };
     var finish = function () {
       stopTimer();
       var txt1 = $('[data-w="1"]', body).value, txt2 = $('[data-w="2"]', body).value;
+      var c = cloud();
+      if (!c) return selfScore(txt1, txt2, "");
+      $("#ix-qnav").hidden = true; $("#ix-submit").hidden = true;
+      body.innerHTML = aiLoading("Marking your writing", "The AI examiner is reading your letter and essay against the four official criteria. This usually takes 20 to 40 seconds.");
+      body.scrollTop = 0;
+      var payload = { task1: { prompt: cur[1].prompt, bullets: cur[1].bullets, tone: cur[1].tone, text: txt1 }, task2: { prompt: cur[2].prompt, text: txt2 } };
+      c.api("assess/writing", { method: "POST", body: JSON.stringify(payload) }).then(function (j) {
+        if (!j.ok) return selfScore(txt1, txt2, j.error || "AI marking is not available right now.");
+        var rep = j.report, t1 = rep.tasks[0].crit, t2 = rep.tasks[1].crit;
+        var mix = function (a, b) { return Math.round(((a || 0) + 2 * (b || 0)) / 3 * 2) / 2; };
+        addResult({ skill: "writing", label: "Writing (AI marked)", band: rep.band, raw: null, rid: rep.id, src: "ai", crit: { ta: mix(t1.ta, t2.tr), cc: mix(t1.cc, t2.cc), lr: mix(t1.lr, t2.lr), gr: mix(t1.gr, t2.gr) } });
+        body.innerHTML = renderWritingReport(rep, { model1: model(cur[1].id), model2: model(cur[2].id) });
+        body.scrollTop = 0;
+        if (next) setSubmit("See full test result", function () { next({ skill: "writing", band: rep.band }); });
+        else setSubmit("Close", closeRunner);
+      }).catch(function () { selfScore(txt1, txt2, "We could not reach the AI examiner. Check your connection."); });
+    };
+    var selfScore = function (txt1, txt2, notice) {
       var a1 = analyse(txt1, 1, cur[1].tone), a2 = analyse(txt2, 2);
       var checks = function (a) { return '<ul class="ix-checks">' + a.tips.map(function (t) { return '<li class="' + (t[0] ? "ok" : "no") + '">' + esc(t[1]) + "</li>"; }).join("") + "</ul>"; };
-      var model = function (id) { return D.writing.models[id] ? '<details class="ix-model"><summary>Show a band 8 model answer</summary><pre>' + esc(D.writing.models[id]) + "</pre></details>" : '<p class="ix-muted">No model answer for this prompt yet. Compare with the model for the first prompt in the bank.</p>'; };
       $("#ix-qnav").hidden = true;
-      body.innerHTML = '<div class="ix-result"><h2>Writing: check and self-score</h2><p class="ix-muted">Writing is marked by examiners, so this step is honest self-assessment. Read your answer against each criterion, choose the band that fits, and the estimate updates instantly. Task 2 counts double, as in the real test.</p>' +
+      body.innerHTML = '<div class="ix-result">' + (notice ? '<p class="ix-warn">' + esc(notice) + " Your answers are safe: score them yourself below.</p>" : "") + '<h2>Writing: check and self-score</h2><p class="ix-muted">Writing is marked by examiners, so this step is honest self-assessment. Read your answer against each criterion, choose the band that fits, and the estimate updates instantly. Task 2 counts double, as in the real test.</p>' +
         '<div class="ix-wres"><section><h3>Task 1: letter</h3>' + checks(a1) + rubric("t1", CRIT_W) + model(cur[1].id) + '<details class="ix-model"><summary>Your letter</summary><pre>' + esc(txt1 || "(empty)") + "</pre></details></section>" +
         '<section><h3>Task 2: essay</h3>' + checks(a2) + rubric("t2", CRIT_W) + model(cur[2].id) + '<details class="ix-model"><summary>Your essay</summary><pre>' + esc(txt2 || "(empty)") + "</pre></details></section></div>" +
         '<div class="ix-band-live"><span>Estimated Writing band</span><b id="ix-wband">-</b><button type="button" class="btn ix-btn-main" id="ix-wsave" disabled>Save result</button></div></div>';
@@ -455,7 +484,7 @@
       body.addEventListener("change", calc);
       $("#ix-wsave").onclick = function () {
         var b = calc(); if (b == null) return;
-        addResult({ skill: "writing", label: "Writing (self-assessed)", band: b, raw: null });
+        addResult({ skill: "writing", label: "Writing (self-assessed)", band: b, raw: null, src: "self" });
         if (next) return next({ skill: "writing", band: b });
         this.textContent = "Saved"; this.disabled = true;
       };
@@ -476,74 +505,141 @@
   function speaking() {
     var S = D.speaking, p1 = pick(S.part1), p1b = pick(S.part1.filter(function (x) { return x !== p1; })), card = pick(S.part2);
     openRunner("Speaking test");
-    var body = $("#ix-run-body"), rec = null, chunks = [], stream = null, step = 0, cd = null;
-    run.cleanup = function () { if (cd) clearInterval(cd); try { if (rec && rec.state !== "inactive") rec.stop(); } catch (e) {} if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); };
-    var canRec = !!(navigator.mediaDevices && window.MediaRecorder);
+    var body = $("#ix-run-body"), stream = null, step = 0, cd = null;
+    var rec = null, recIdx = -1, recStart = 0, chunks = [], parts = [null, null, null], urls = [];
+    var PART_NAMES = ["Part 1: interview", "Part 2: long turn", "Part 3: discussion"];
+    var partQs = [p1.qs.concat(p1b.qs), [card.card + " You should say: " + card.points.join("; ")], card.p3];
+    var canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    var mime = (function () {
+      if (!canRec || !MediaRecorder.isTypeSupported) return "";
+      var c = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+      for (var i = 0; i < c.length; i++) if (MediaRecorder.isTypeSupported(c[i])) return c[i];
+      return "";
+    })();
+    function stopPart() {
+      return new Promise(function (done) {
+        if (!rec || rec.state === "inactive") { done(); return; }
+        var idx = recIdx, started = recStart, r = rec;
+        r.onstop = function () {
+          var type = (chunks[0] && chunks[0].type) || mime || "audio/webm";
+          parts[idx] = { blob: new Blob(chunks, { type: type }), seconds: (Date.now() - started) / 1000 };
+          chunks = []; done();
+        };
+        try { r.stop(); } catch (e) { done(); }
+        rec = null; recIdx = -1;
+      });
+    }
+    function startPart(i) {
+      if (!stream) return;
+      stopPart().then(function () {
+        chunks = [];
+        try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 }); }
+        catch (e) { try { rec = new MediaRecorder(stream); } catch (e2) { rec = null; return; } }
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        rec.start(1000); recIdx = i; recStart = Date.now();
+        var dot = $("#ix-recdot"); if (dot) dot.hidden = false;
+      });
+    }
+    run.cleanup = function () {
+      if (cd) clearInterval(cd);
+      try { if (rec && rec.state !== "inactive") rec.stop(); } catch (e) {}
+      if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      urls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });
+    };
+    var recBadge = '<p class="ix-recdot" id="ix-recdot" hidden><i></i>Recording</p>';
     var steps = [
       function () {
-        return '<div class="ix-speak"><span class="ix-tag">Before you start</span><h2>Speaking test, about 14 minutes</h2><p>The examiner\'s questions appear on screen and can be read aloud. Answer out loud as if an examiner were with you. ' + (canRec ? "Turn on recording to listen back afterwards; the audio stays on your device and is never uploaded." : "Recording is not supported in this browser, but you can still practise with the timers.") + '</p>' +
-          (canRec ? '<label class="ix-switch"><input type="checkbox" id="ix-rec"><span>Record my answers (microphone permission needed)</span></label>' : "") +
+        return '<div class="ix-speak"><span class="ix-tag">Before you start</span><h2>Speaking test, about 14 minutes</h2>' +
+          (canRec ? "<p>Answer out loud as if an examiner were with you. Each part is recorded, turned into text and marked by AI on fluency, vocabulary, grammar and pronunciation. Your audio is used only to make the transcript and is never stored.</p><p class=\"ix-muted\">Use a quiet room. When you press Start, allow microphone access.</p>"
+            : '<p class="ix-warn">This browser cannot record audio, so AI marking is not possible here. You can still practise with the timers and score yourself. For AI marking, use Chrome, Edge, Firefox or Safari on a computer or phone.</p>') +
           '<label class="ix-switch"><input type="checkbox" id="ix-say" checked><span>Read the questions aloud</span></label></div>';
       },
       function () {
-        return '<div class="ix-speak"><span class="ix-tag">Part 1, 4 to 5 minutes</span><h2>Introduction and interview</h2><p class="ix-muted">Answer each question in 2 or 3 sentences: answer, reason, example.</p><h3>' + esc(p1.topic) + '</h3><ol class="ix-sq">' + p1.qs.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + '</ol><h3>' + esc(p1b.topic) + '</h3><ol class="ix-sq" start="5">' + p1b.qs.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ol></div>";
+        return '<div class="ix-speak">' + recBadge + '<span class="ix-tag">Part 1, 4 to 5 minutes</span><h2>Introduction and interview</h2><p class="ix-muted">Answer each question in 2 or 3 sentences: answer, reason, example.</p><h3>' + esc(p1.topic) + '</h3><ol class="ix-sq">' + p1.qs.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + '</ol><h3>' + esc(p1b.topic) + '</h3><ol class="ix-sq" start="5">' + p1b.qs.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ol></div>";
       },
       function () {
-        return '<div class="ix-speak"><span class="ix-tag">Part 2, 3 to 4 minutes</span><h2>Long turn</h2><div class="ix-cue"><b>' + esc(card.card) + '</b><p>You should say:</p><ul>' + card.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + '</ul></div><div class="ix-cd"><b id="ix-cd">1:00</b><span id="ix-cd-l">Preparation time. Make notes below.</span></div><textarea class="ix-notes" placeholder="Notes: keywords only"></textarea><button type="button" class="ix-link-btn" id="ix-skip">Skip to talking</button></div>';
+        return '<div class="ix-speak">' + recBadge + '<span class="ix-tag">Part 2, 3 to 4 minutes</span><h2>Long turn</h2><div class="ix-cue"><b>' + esc(card.card) + '</b><p>You should say:</p><ul>' + card.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + '</ul></div><div class="ix-cd"><b id="ix-cd">1:00</b><span id="ix-cd-l">Preparation time. Make notes below. Recording starts when you start talking.</span></div><textarea class="ix-notes" placeholder="Notes: keywords only"></textarea><button type="button" class="ix-link-btn" id="ix-skip">I am ready, start talking</button></div>';
       },
       function () {
-        return '<div class="ix-speak"><span class="ix-tag">Part 3, 4 to 5 minutes</span><h2>Discussion</h2><p class="ix-muted">Give an opinion, explain it, add an example, and consider another view. Aim for 45 to 60 seconds each.</p><ol class="ix-sq">' + card.p3.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ol></div>";
-      },
-      function () {
-        return '<div class="ix-result"><h2>Speaking: self-score</h2>' + '<div id="ix-playback"></div><p class="ix-muted">Listen back if you recorded, then rate each criterion honestly. Your band is the average.</p>' + rubric("s", CRIT_S) + '<div class="ix-band-live"><span>Estimated Speaking band</span><b id="ix-sband">-</b><button type="button" class="btn ix-btn-main" id="ix-ssave" disabled>Save result</button></div></div>';
+        return '<div class="ix-speak">' + recBadge + '<span class="ix-tag">Part 3, 4 to 5 minutes</span><h2>Discussion</h2><p class="ix-muted">Give an opinion, explain it, add an example, and consider another view. Aim for 45 to 60 seconds each.</p><ol class="ix-sq">' + card.p3.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ol></div>";
       }
     ];
-    var say = function (txts) { if ($("#ix-say") && !$("#ix-say").checked) return; if (!sayOn) return; speakLines(txts.map(function (t) { return ["E", t]; }), { E: "f1" }); };
     var sayOn = true;
+    var say = function (txts) { if (!sayOn) return; speakLines(txts.map(function (t) { return ["E", t]; }), { E: "f1" }); };
+    function selfScoreSpeaking(notice) {
+      $("#ix-qnav").hidden = true;
+      body.innerHTML = '<div class="ix-result">' + (notice ? '<p class="ix-warn">' + esc(notice) + "</p>" : "") + "<h2>Speaking: self-score</h2>" + parts.map(function (p, i) { if (!p) return ""; var u = URL.createObjectURL(p.blob); urls.push(u); return "<p><b>" + PART_NAMES[i] + '</b></p><audio controls src="' + u + '"></audio>'; }).join("") +
+        '<p class="ix-muted">Listen back if you recorded, then rate each criterion honestly. Your band is the average.</p>' + rubric("s", CRIT_S) + '<div class="ix-band-live"><span>Estimated Speaking band</span><b id="ix-sband">-</b><button type="button" class="btn ix-btn-main" id="ix-ssave" disabled>Save result</button></div></div>';
+      var calc = function () { var v = CRIT_S.map(function (c) { return +($('[data-r="s' + c[0] + '"]', body).value || 0); }); var b = v.every(Boolean) ? roundBand(v.reduce(function (a, x) { return a + x; }, 0) / 4) : null; $("#ix-sband").textContent = b == null ? "-" : fmtBand(b); $("#ix-ssave").disabled = b == null; return b; };
+      body.addEventListener("change", calc);
+      $("#ix-ssave").onclick = function () { var b = calc(); if (b == null) return; addResult({ skill: "speaking", label: "Speaking (self-assessed)", band: b, raw: null, src: "self" }); this.textContent = "Saved"; this.disabled = true; };
+      setSubmit("Close", closeRunner);
+      body.scrollTop = 0;
+    }
+    function markWithAI() {
+      var c = cloud(), have = parts.map(function (p, i) { return p ? i : -1; }).filter(function (i) { return i > -1; });
+      if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+      if (!c || !have.length) return selfScoreSpeaking(have.length ? "" : "Nothing was recorded, so this attempt can only be self-scored.");
+      $("#ix-qnav").hidden = true; $("#ix-submit").hidden = true;
+      var texts = [], k = 0;
+      var nextPart = function () {
+        if (k >= have.length) return assess();
+        var i = have[k], p = parts[i];
+        body.innerHTML = aiLoading("Listening to your answers", "Turning " + PART_NAMES[i] + " into text (" + (k + 1) + " of " + have.length + ").");
+        c.api("transcribe", { method: "POST", body: p.blob, headers: { "Content-Type": p.blob.type || "audio/webm" } }).then(function (j) {
+          if (!j.ok) throw new Error(j.error || "Transcription failed");
+          texts[i] = j.text || ""; k++; nextPart();
+        }).catch(function (e) { selfScoreSpeaking((e && e.message) || "We could not transcribe your recording."); });
+      };
+      var assess = function () {
+        body.innerHTML = aiLoading("Marking your speaking", "The AI examiner is scoring fluency, vocabulary, grammar and pronunciation.");
+        var payload = { parts: have.map(function (i) { return { name: PART_NAMES[i], seconds: Math.round(parts[i].seconds), questions: partQs[i], transcript: texts[i] }; }) };
+        c.api("assess/speaking", { method: "POST", body: JSON.stringify(payload) }).then(function (j) {
+          if (!j.ok) return selfScoreSpeaking(j.error || "AI marking is not available right now.");
+          var rep = j.report;
+          addResult({ skill: "speaking", label: "Speaking (AI marked)", band: rep.band, raw: null, rid: rep.id, src: "ai", crit: rep.crit });
+          var au = have.map(function (i) { var u = URL.createObjectURL(parts[i].blob); urls.push(u); return u; });
+          body.innerHTML = renderSpeakingReport(rep, au);
+          body.scrollTop = 0;
+          setSubmit("Close", closeRunner);
+        }).catch(function () { selfScoreSpeaking("We could not reach the AI examiner. Check your connection."); });
+      };
+      nextPart();
+    }
     var go = function () {
       if (cd) { clearInterval(cd); cd = null; }
       stopSpeech();
+      if (step === 4) { stopPart().then(markWithAI); return; }
       body.innerHTML = steps[step]();
       body.scrollTop = 0;
-      if (step === 1) say(["Let's talk about " + p1.topic.toLowerCase() + ".", p1.qs[0]]);
+      if (step === 1) { startPart(0); say(["Let's talk about " + p1.topic.toLowerCase() + ".", p1.qs[0]]); }
       if (step === 2) {
+        stopPart();
         say(["Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. You have one minute to think about what you're going to say. " + card.card]);
         var left = 60, phase = "prep";
         var tick = function () {
           left--; $("#ix-cd").textContent = Math.floor(left / 60) + ":" + ("0" + left % 60).slice(-2);
           if (left <= 0) {
-            if (phase === "prep") { phase = "talk"; left = 120; $("#ix-cd-l").textContent = "Speak now. Keep going until the timer ends."; $("#ix-cd").classList.add("talk"); say(["All right? Remember you have one to two minutes for this. Please start speaking now."]); }
+            if (phase === "prep") { phase = "talk"; left = 120; startPart(1); $("#ix-skip").hidden = true; $("#ix-cd-l").textContent = "Speak now. Keep going until the timer ends."; $("#ix-cd").classList.add("talk"); say(["All right? Remember you have one to two minutes for this. Please start speaking now."]); }
             else { clearInterval(cd); cd = null; $("#ix-cd").textContent = "Time"; $("#ix-cd-l").textContent = "Thank you. Press Next for Part 3."; }
           }
         };
         cd = setInterval(tick, 1000);
-        $("#ix-skip").onclick = function () { left = 1; tick(); };
+        $("#ix-skip").onclick = function () { if (phase === "prep") { left = 1; tick(); } };
       }
-      if (step === 3) say(["We've been talking about " + card.card.toLowerCase().replace(/^describe /, "").replace(/\.$/, "") + ". I'd like to discuss some more general questions related to this.", card.p3[0]]);
-      if (step === 4) {
-        $("#ix-qnav").hidden = true;
-        var fin = function () {
-          var url = chunks.length ? URL.createObjectURL(new Blob(chunks, { type: chunks[0].type || "audio/webm" })) : null;
-          $("#ix-playback").innerHTML = url ? '<audio controls src="' + url + '"></audio>' : "";
-          if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
-        };
-        if (rec && rec.state !== "inactive") { rec.onstop = fin; rec.stop(); } else fin();
-        var calc = function () { var v = CRIT_S.map(function (c) { return +($('[data-r="s' + c[0] + '"]', body).value || 0); }); var b = v.every(Boolean) ? roundBand(v.reduce(function (a, x) { return a + x; }, 0) / 4) : null; $("#ix-sband").textContent = b == null ? "-" : fmtBand(b); $("#ix-ssave").disabled = b == null; return b; };
-        body.addEventListener("change", calc);
-        $("#ix-ssave").onclick = function () { var b = calc(); if (b == null) return; addResult({ skill: "speaking", label: "Speaking (self-assessed)", band: b, raw: null }); this.textContent = "Saved"; this.disabled = true; };
-        setSubmit("Close", closeRunner);
-        return;
-      }
-      setSubmit(step === 0 ? "Start" : step === 3 ? "Finish" : "Next", function () {
+      if (step === 3) { startPart(2); say(["We've been talking about " + card.card.toLowerCase().replace(/^describe /, "").replace(/\.$/, "") + ". I'd like to discuss some more general questions related to this.", card.p3[0]]); }
+      setSubmit(step === 0 ? "Start" : step === 3 ? "Finish and get my score" : "Next", function () {
         if (step === 0) {
           sayOn = !$("#ix-say") || $("#ix-say").checked;
-          var wantRec = $("#ix-rec") && $("#ix-rec").checked;
-          if (wantRec) {
-            navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
-              stream = s; chunks = []; rec = new MediaRecorder(s);
-              rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-              rec.start(); step = 1; go();
-            }).catch(function () { alert("Microphone permission was not given, so the test will run without recording."); step = 1; go(); });
+          if (canRec) {
+            $("#ix-submit").disabled = true;
+            navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (s) {
+              stream = s; $("#ix-submit").disabled = false; step = 1; go();
+            }).catch(function () {
+              $("#ix-submit").disabled = false;
+              alert("Microphone access was not allowed, so this attempt cannot be marked by AI. You can still practise and score yourself. To allow it, click the lock icon in the address bar.");
+              step = 1; go();
+            });
             return;
           }
         }
@@ -554,11 +650,12 @@
   }
 
   /* ---------- results ---------- */
-  function showResult(title, band, raw, of, rows, extra) {
+  function showResult(title, band, raw, of, rows, extra, aiP) {
     $("#ix-qnav").hidden = true;
     var body = $("#ix-run-body");
-    body.innerHTML = '<div class="ix-result"><h2>' + esc(title) + '</h2><div class="ix-score"><div><span>Estimated band</span><b>' + fmtBand(band) + '</b></div><div><span>Correct</span><b>' + raw + "/" + of + "</b></div></div>" + reviewTable(rows) + (extra || "") + "</div>";
+    body.innerHTML = '<div class="ix-result"><h2>' + esc(title) + '</h2><div class="ix-score"><div><span>Estimated band</span><b>' + fmtBand(band) + '</b></div><div><span>Correct</span><b>' + raw + "/" + of + "</b></div></div>" + (aiP ? '<div id="ix-ai-obj"></div>' : "") + reviewTable(rows) + (extra || "") + "</div>";
     body.scrollTop = 0;
+    if (aiP) mountObjective("ix-ai-obj", aiP);
     setSubmit("Close", closeRunner);
   }
   function reviewTable(rows) {
@@ -572,6 +669,214 @@
     return n >= total || confirm("You have answered " + n + " of " + total + " questions. Submit anyway? Blank answers score zero.");
   }
   function range(a, b) { var r = []; for (var i = a; i <= b; i++) r.push(i); return r; }
+
+  /* ---------- AI marking: shared ---------- */
+  var QTYPE = { gap: "note or form completion", gapbox: "summary completion from a word box", mcq: "multiple choice", tfng: "TRUE, FALSE, NOT GIVEN", match: "matching" };
+  function qTypes(groups) {
+    var t = {};
+    groups.forEach(function (g) {
+      if (g.answers) Object.keys(g.answers).forEach(function (n) { t[n] = g.type; });
+      if (g.items) g.items.forEach(function (it) { t[it.n] = g.type; });
+    });
+    return t;
+  }
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 3) return 9;
+    var d = []; for (var i = 0; i <= a.length; i++) d[i] = [i];
+    for (var j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  function mistakeCat(given, answers, type) {
+    if (!given) return "blank";
+    if (type !== "gap") return "wrong choice";
+    var g = norm(given), words = String(given).trim().split(/\s+/).length;
+    var maxW = Math.max.apply(null, answers.map(function (a) { return String(a).split(/\s+/).length; }));
+    for (var i = 0; i < answers.length; i++) {
+      var a = norm(answers[i]);
+      if (a && (g.replace(/e?s$/, "") === a.replace(/e?s$/, "") || g.replace(/(ed|ing)$/, "") === a.replace(/(ed|ing)$/, ""))) return "plural or word form";
+      if (a.length > 3 && lev(g, a) <= 2) return "spelling slip";
+      if (a && g.indexOf(a) > -1 && words > maxW) return "too many words";
+    }
+    return "wrong answer";
+  }
+  function wrongList(rows, types) {
+    return rows.filter(function (r) { return !r[3]; }).map(function (r) {
+      var all = r[4] || [r[2]];
+      return { q: r[0], type: QTYPE[types[r[0]]] || "question", cat: mistakeCat(r[1], all, types[r[0]]), given: r[1] || "", correct: r[2] };
+    });
+  }
+  function aiLoading(title, text) {
+    return '<div class="ix-ai-wait" role="status"><span class="ix-spin" aria-hidden="true"></span><div><b>' + esc(title) + "</b><p>" + esc(text) + "</p></div></div>";
+  }
+  function list(items, cls) { return items && items.length ? '<ul class="' + (cls || "ix-ai-list") + '">' + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : ""; }
+  function critBars(crit, names) {
+    return '<div class="ix-crit">' + Object.keys(names).filter(function (k) { return crit[k] != null; }).map(function (k) {
+      var v = crit[k];
+      return '<div class="ix-crit-row"><span>' + esc(names[k]) + '</span><i><em style="width:' + (v / 9 * 100) + '%"></em></i><b>' + fmtBand(v) + "</b></div>";
+    }).join("") + "</div>";
+  }
+  function corrections(c) {
+    if (!c || !c.length) return "";
+    return '<h4>Corrections from your answer</h4><div class="ix-corr">' + c.map(function (x) {
+      return '<div><p class="ix-corr-o"><s>' + esc(x.original) + '</s></p><p class="ix-corr-b">' + esc(x.better) + "</p>" + (x.why ? "<small>" + esc(x.why) + "</small>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  var W_NAMES = { ta: "Task Achievement", tr: "Task Response", cc: "Coherence and Cohesion", lr: "Lexical Resource", gr: "Grammatical Range and Accuracy" };
+  var S_NAMES = { fc: "Fluency and Coherence", lr: "Lexical Resource", gr: "Grammatical Range and Accuracy", pr: "Pronunciation (estimate)" };
+  function aiNote() { return '<p class="ix-ai-note">Marked by AI against the public IELTS criteria. It is a strong guide, not an official score; real examiners may differ by about half a band.</p>'; }
+  function renderWritingReport(rep, extras) {
+    extras = extras || {};
+    return '<div class="ix-result ix-ai-rep"><span class="ix-tag ix-tag-ai">AI marked</span><h2>Writing result</h2>' +
+      '<div class="ix-score">' + rep.tasks.map(function (t) { return "<div><span>Task " + t.task + (t.task === 1 ? " letter" : " essay") + "</span><b>" + fmtBand(t.band) + "</b><small>" + t.words + " words</small></div>"; }).join("") +
+      '<div class="ix-score-main"><span>Writing band</span><b>' + fmtBand(rep.band) + "</b><small>Task 2 counts double</small></div></div>" +
+      rep.tasks.map(function (t) {
+        var txt = rep.texts && rep.texts["t" + t.task];
+        return '<section class="ix-ai-task"><h3>Task ' + t.task + ": " + (t.task === 1 ? "letter" : "essay") + "</h3>" + critBars(t.crit, W_NAMES) +
+          (t.summary ? '<p class="ix-ai-sum">' + esc(t.summary) + "</p>" : "") +
+          (t.strengths && t.strengths.length ? "<h4>What worked</h4>" + list(t.strengths, "ix-ai-list ok") : "") +
+          (t.improvements && t.improvements.length ? "<h4>How to reach the next band</h4>" + list(t.improvements, "ix-ai-list up") : "") +
+          corrections(t.corrections) +
+          (extras["model" + t.task] || "") +
+          (txt && txt.text ? '<details class="ix-model"><summary>Your ' + (t.task === 1 ? "letter" : "essay") + "</summary>" + (txt.prompt ? '<p class="ix-muted">' + esc(txt.prompt) + "</p>" : "") + "<pre>" + esc(txt.text) + "</pre></details>" : "") + "</section>";
+      }).join("") + aiNote() + "</div>";
+  }
+  function renderSpeakingReport(rep, audio) {
+    audio = audio || {};
+    var st = rep.stats || {};
+    return '<div class="ix-result ix-ai-rep"><span class="ix-tag ix-tag-ai">AI marked</span><h2>Speaking result</h2>' +
+      '<div class="ix-score"><div class="ix-score-main"><span>Speaking band</span><b>' + fmtBand(rep.band) + "</b></div>" +
+      "<div><span>Words spoken</span><b>" + (st.words || 0) + "</b></div><div><span>Words per minute</span><b>" + (st.wpm || "-") + "</b><small>Natural speech is about 120 to 160</small></div><div><span>Filler words</span><b>" + (st.fillers || 0) + "</b><small>um, er, you know</small></div></div>" +
+      critBars(rep.crit || {}, S_NAMES) +
+      (rep.summary ? '<p class="ix-ai-sum">' + esc(rep.summary) + "</p>" : "") +
+      (rep.strengths && rep.strengths.length ? "<h4>What worked</h4>" + list(rep.strengths, "ix-ai-list ok") : "") +
+      (rep.improvements && rep.improvements.length ? "<h4>How to reach the next band</h4>" + list(rep.improvements, "ix-ai-list up") : "") +
+      corrections(rep.corrections) +
+      (rep.samples && rep.samples.length ? "<h4>Band 8 sample answers</h4>" + rep.samples.map(function (x) { return '<div class="ix-sample"><b>' + esc(x.question) + "</b><p>" + esc(x.answer) + "</p></div>"; }).join("") : "") +
+      "<h4>What we heard</h4>" + (rep.parts || []).map(function (p, i) {
+        return '<details class="ix-model"' + (i ? "" : " open") + "><summary>" + esc(p.name) + " (" + Math.round(p.seconds || 0) + " s)</summary>" + (audio[i] ? '<audio controls src="' + audio[i] + '"></audio>' : "") + '<p class="ix-transcript">' + esc(p.transcript || "(no speech detected)") + "</p></details>";
+      }).join("") +
+      '<p class="ix-ai-note">The transcript comes from speech recognition, so small errors are normal. Pronunciation is estimated from it and is the least certain score. Your audio is used only to make this transcript and is not stored.</p></div>';
+  }
+  function renderObjective(rep) {
+    if (!rep) return "";
+    var cats = rep.cats || {};
+    var chips = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; }).map(function (k) { return '<span class="ix-cat">' + esc(k) + " <b>" + cats[k] + "</b></span>"; }).join("");
+    return '<div class="ix-ai-box"><span class="ix-tag ix-tag-ai">AI insights</span>' + (rep.summary ? '<p class="ix-ai-sum">' + esc(rep.summary) + "</p>" : "") +
+      (chips ? '<div class="ix-cats">' + chips + "</div>" : "") +
+      (rep.patterns && rep.patterns.length ? '<div class="ix-pats">' + rep.patterns.map(function (p) { return "<div><b>" + esc(p.title) + "</b><p>" + esc(p.detail) + "</p></div>"; }).join("") + "</div>" : "") +
+      (rep.actions && rep.actions.length ? "<h4>Practise this week</h4>" + list(rep.actions, "ix-ai-list up") : "") + "</div>";
+  }
+  function renderReport(rep) {
+    if (!rep) return "";
+    if (rep.skill === "writing") return renderWritingReport(rep);
+    if (rep.skill === "speaking") return renderSpeakingReport(rep);
+    return '<div class="ix-result"><h2>' + (rep.skill === "reading" ? "Reading" : "Listening") + ' result</h2><div class="ix-score"><div><span>Band</span><b>' + fmtBand(rep.band) + "</b></div><div><span>Correct</span><b>" + rep.raw + "/40</b></div></div>" + renderObjective(rep) +
+      (rep.wrong && rep.wrong.length ? '<h3>Questions to review</h3><div class="ix-review"><table><thead><tr><th>Q</th><th>Type</th><th>Your answer</th><th>Correct</th></tr></thead><tbody>' + rep.wrong.map(function (w) { return '<tr class="no"><td>' + w.q + "</td><td>" + esc(w.type) + "</td><td>" + esc(w.given || "(blank)") + "</td><td>" + esc(w.correct) + "</td></tr>"; }).join("") + "</tbody></table></div>" : "") + "</div>";
+  }
+  // Ask for AI insights on a Listening or Reading attempt; the report id is attached to the saved result.
+  function objectiveAI(skill, r, rows, types) {
+    var c = cloud(); if (!c) return Promise.resolve(null);
+    var wrong = wrongList(rows, types);
+    return c.api("assess/objective", { method: "POST", body: JSON.stringify({ skill: skill, raw: r.raw, band: r.band, wrong: wrong }) }).then(function (j) {
+      if (!j.ok) return { error: j.error || "AI insights are not available right now." };
+      r.rid = j.report.id; r.src = r.src || "auto"; save(); renderDash();
+      return j.report;
+    }).catch(function () { return { error: "AI insights are not available right now." }; });
+  }
+  function mountObjective(id, promise) {
+    var el = document.getElementById(id); if (!el || !promise) return;
+    el.innerHTML = aiLoading("Reading your mistakes", "The AI tutor is looking for patterns in the questions you missed.");
+    promise.then(function (rep) {
+      var m = document.getElementById(id); if (!m) return;
+      m.innerHTML = !rep ? "" : rep.error ? '<p class="ix-muted">' + esc(rep.error) + "</p>" : renderObjective(rep);
+    });
+  }
+  function openReport(rid) {
+    var c = cloud(); if (!c) return;
+    openRunner("Feedback report"); $("#ix-qnav").hidden = true;
+    var body = $("#ix-run-body");
+    body.innerHTML = aiLoading("Loading your report", "Fetching the saved feedback from your account.");
+    setSubmit("Close", closeRunner);
+    c.api("report/" + rid).then(function (j) {
+      body.innerHTML = j.ok ? renderReport(j.report) : '<p class="ix-muted">This report could not be loaded.</p>';
+    }).catch(function () { body.innerHTML = '<p class="ix-muted">This report could not be loaded. Check your connection.</p>'; });
+  }
+
+  /* ---------- AI coach and progress chart ---------- */
+  var coach = { data: null, loaded: false, busy: false, err: "" };
+  function loadCoach() {
+    var c = cloud(); if (!c || coach.loaded) return;
+    coach.loaded = true;
+    c.api("coach").then(function (j) { if (j.ok) { coach.data = j.coach; renderCoach(); } });
+  }
+  function refreshCoach() {
+    var c = cloud(); if (!c || coach.busy) return;
+    coach.busy = true; coach.err = ""; renderCoach();
+    var go = function () {
+      c.api("coach", { method: "POST", body: "{}" }).then(function (j) {
+        coach.busy = false;
+        if (j.ok) coach.data = j.coach; else coach.err = j.error || "The coach is not available right now.";
+        renderCoach();
+      }).catch(function () { coach.busy = false; coach.err = "The coach is not available right now."; renderCoach(); });
+    };
+    setTimeout(go, 1300); // let any pending progress save land first
+  }
+  function renderCoach() {
+    var el = $("#ix-coach"); if (!el) return;
+    var m = load(), n = m.results.length, d = coach.data;
+    var head = '<div class="ix-coach-h"><span class="ix-tag ix-tag-ai">AI coach</span>' + (n ? '<button type="button" class="btn ix-btn-ghost" id="ix-coach-go"' + (coach.busy ? " disabled" : "") + ">" + (coach.busy ? "Reading your history..." : d ? "Refresh insights" : "Get my insights") + "</button>" : "") + "</div>";
+    if (!n) { el.innerHTML = head + '<p class="ix-muted">Take any test and the coach will read your scores and feedback, then tell you where you stand and what to do next.</p>'; return; }
+    if (coach.err) { el.innerHTML = head + '<p class="ix-muted">' + esc(coach.err) + "</p>"; return; }
+    if (!d) { el.innerHTML = head + '<p class="ix-muted">' + (coach.busy ? "Reading your history..." : "Get a summary of your strengths, weakest criteria and a 7 day plan, based on all " + n + " attempt" + (n > 1 ? "s" : "") + ".") + "</p>"; return; }
+    var stale = n > (d.basedOn || 0);
+    var ready = String(d.readiness || ""), cls = /^ready/i.test(ready) ? "ok" : /close/i.test(ready) ? "mid" : "low";
+    el.innerHTML = head + '<p class="ix-coach-head">' + esc(d.headline) + "</p>" + (ready ? '<p class="ix-ready ' + cls + '">' + esc(ready) + "</p>" : "") +
+      '<div class="ix-coach-cols"><div><h4>Strengths</h4>' + list(d.strengths, "ix-ai-list ok") + "</div><div><h4>Focus on</h4>" + list(d.focus, "ix-ai-list up") + "</div><div><h4>Next 7 days</h4>" + list(d.plan, "ix-ai-list") + "</div></div>" +
+      '<p class="ix-muted ix-coach-date">Based on ' + (d.basedOn || n) + " attempt" + ((d.basedOn || n) > 1 ? "s" : "") + ", " + new Date(d.date).toLocaleDateString() + (stale ? ". You have new results; refresh for an updated view." : ".") + "</p>";
+  }
+  var chartW = 0;
+  window.addEventListener("resize", function () { var el = $("#ix-chart"); if (!el || !el.clientWidth || Math.abs(el.clientWidth - chartW) < 30) return; chartW = el.clientWidth; renderChart(); });
+  var SERIES = [["listening", "Listening"], ["reading", "Reading"], ["writing", "Writing"], ["speaking", "Speaking"]];
+  function renderChart() {
+    var el = $("#ix-chart"), lg = $("#ix-legend"); if (!el) return;
+    var m = load(), res = m.results.slice().sort(function (a, b) { return a.date - b.date; });
+    if (res.length < 2) { el.innerHTML = '<p class="ix-muted ix-chart-empty">Your band for each skill will be plotted here after two or more attempts.</p>'; if (lg) lg.innerHTML = ""; return; }
+    var W = Math.max(300, Math.round(el.clientWidth || 640)), H = W < 500 ? 200 : 240, L = 30, R = 12, T = 14, B = 26;
+    var bands = res.map(function (r) { return r.band; }).concat(m.target ? [m.target] : []);
+    var lo = Math.max(0, Math.floor(Math.min.apply(null, bands)) - 1), hi = 9;
+    var x = function (i) { return L + (res.length === 1 ? 0 : i * (W - L - R) / (res.length - 1)); };
+    var y = function (b) { return T + (hi - b) * (H - T - B) / (hi - lo); };
+    var g = "";
+    for (var b = lo; b <= hi; b++) g += '<line class="ix-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(b) + '" y2="' + y(b) + '"/><text class="ix-ax" x="' + (L - 8) + '" y="' + (y(b) + 4) + '" text-anchor="end">' + b + "</text>";
+    if (m.target) g += '<line class="ix-target-line" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(m.target) + '" y2="' + y(m.target) + '"/><text class="ix-ax ix-target-t" x="' + (W - R) + '" y="' + (y(m.target) - 5) + '" text-anchor="end">Target ' + fmtBand(m.target) + "</text>";
+    var first = new Date(res[0].date).toLocaleDateString(undefined, { day: "numeric", month: "short" }), last = new Date(res[res.length - 1].date).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+    g += '<text class="ix-ax" x="' + L + '" y="' + (H - 6) + '">' + first + '</text><text class="ix-ax" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + last + "</text>";
+    var used = [];
+    SERIES.forEach(function (sk, si) {
+      var pts = []; res.forEach(function (r, i) { if (r.skill === sk[0]) pts.push([x(i), y(r.band), r]); });
+      if (!pts.length) return; used.push(si);
+      if (pts.length > 1) g += '<polyline class="ix-line s' + si + '" points="' + pts.map(function (p) { return p[0] + "," + p[1]; }).join(" ") + '"/>';
+      pts.forEach(function (p) {
+        var lab = sk[1] + ": band " + fmtBand(p[2].band) + (p[2].raw != null ? " (" + p[2].raw + "/40)" : "") + ", " + new Date(p[2].date).toLocaleDateString();
+        g += '<g class="ix-pt" tabindex="0" aria-label="' + esc(lab) + '" data-tip="' + esc(lab) + '"><circle class="ix-hit" cx="' + p[0] + '" cy="' + p[1] + '" r="12"/><circle class="ix-dot s' + si + '" cx="' + p[0] + '" cy="' + p[1] + '" r="4.5"/></g>';
+      });
+    });
+    el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Band scores over time for each skill; the full list is in All attempts below">' + g + '</svg><div class="ix-tip" hidden></div>';
+    if (lg) lg.innerHTML = used.map(function (si) { return '<span><i class="s' + si + '"></i>' + SERIES[si][1] + "</span>"; }).join("");
+    var tip = $(".ix-tip", el), svg = $("svg", el);
+    var show = function (pt) {
+      if (!pt) { tip.hidden = true; return; }
+      var c = pt.querySelector(".ix-dot"), r = svg.getBoundingClientRect(), sc = r.width / W;
+      tip.textContent = pt.getAttribute("data-tip"); tip.hidden = false;
+      var left = +c.getAttribute("cx") * sc, top = +c.getAttribute("cy") * sc;
+      tip.style.left = Math.min(Math.max(left, 90), r.width - 90) + "px"; tip.style.top = top + "px";
+    };
+    el.onmouseover = function (e) { show(e.target.closest(".ix-pt")); };
+    el.onmouseleave = function () { show(null); };
+    el.onfocusin = function (e) { show(e.target.closest(".ix-pt")); };
+    el.onfocusout = function () { show(null); };
+  }
 
   /* ---------- full test flow ---------- */
   function fullTest() {
@@ -593,8 +898,9 @@
               writing(function (r3) {
                 out.push(r3);
                 var bands = out.map(function (x) { return x.band; });
-                $("#ix-run-body").innerHTML = '<div class="ix-result"><h2>Full mock test result</h2><div class="ix-score">' + out.map(function (x) { return "<div><span>" + x.skill.charAt(0).toUpperCase() + x.skill.slice(1) + "</span><b>" + fmtBand(x.band) + "</b>" + (x.raw != null ? "<small>" + x.raw + "/40</small>" : "") + "</div>"; }).join("") + '<div class="ix-score-main"><span>Average of 3</span><b>' + fmtBand(roundBand(bands.reduce(function (a, b) { return a + b; }, 0) / 3)) + '</b></div></div><p class="ix-muted">Take the Speaking test separately to complete your overall estimate on the dashboard.</p><h3>Listening review</h3>' + reviewTable(out[0].rows).replace(/<h3>.*?<\/h3>/, "") + (out[0].extra || "") + "<h3>Reading review</h3>" + reviewTable(out[1].rows).replace(/<h3>.*?<\/h3>/, "") + '<button type="button" class="btn ix-btn-main" data-ix-start="speaking">Take the Speaking test</button></div>';
+                $("#ix-run-body").innerHTML = '<div class="ix-result"><h2>Full mock test result</h2><div class="ix-score">' + out.map(function (x) { return "<div><span>" + x.skill.charAt(0).toUpperCase() + x.skill.slice(1) + "</span><b>" + fmtBand(x.band) + "</b>" + (x.raw != null ? "<small>" + x.raw + "/40</small>" : "") + "</div>"; }).join("") + '<div class="ix-score-main"><span>Average of 3</span><b>' + fmtBand(roundBand(bands.reduce(function (a, b) { return a + b; }, 0) / 3)) + '</b></div></div><p class="ix-muted">Take the Speaking test separately to complete your overall estimate on the dashboard.</p><h3>Listening review</h3><div id="ix-ai-fl"></div>' + reviewTable(out[0].rows).replace(/<h3>.*?<\/h3>/, "") + (out[0].extra || "") + '<h3>Reading review</h3><div id="ix-ai-fr"></div>' + reviewTable(out[1].rows).replace(/<h3>.*?<\/h3>/, "") + '<p class="ix-muted">Your Writing feedback is saved: open it any time from All attempts on your dashboard.</p><button type="button" class="btn ix-btn-main" data-ix-start="speaking">Take the Speaking test</button></div>';
                 $("#ix-run-body").scrollTop = 0; $("#ix-qnav").hidden = true;
+                mountObjective("ix-ai-fl", out[0].ai); mountObjective("ix-ai-fr", out[1].ai);
                 setSubmit("Close", closeRunner);
               });
             });
@@ -644,8 +950,11 @@
     d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   document.addEventListener("click", function (e) {
+    var rp = e.target.closest("[data-report]");
+    if (rp) { openReport(rp.getAttribute("data-report")); return; }
+    if (e.target.closest("#ix-coach-go")) { refreshCoach(); return; }
     var tb = e.target.closest("[data-track]");
-    if (tb) { setTrack(tb.getAttribute("data-track")); var sec = $("#tracks"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (tb) { var tk = tb.getAttribute("data-track"); guard(function () { setTrack(tk); var sec = $("#tracks"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" }); }); return; }
     if (e.target.closest("[data-track-switch]")) { var o = $(".ix-track-other"); if (o) o.hidden = !o.hidden; return; }
     if (e.target.closest("[data-track-restart]")) {
       var mm = load(), tr = mm.track; if (!tr || !confirm("Restart the " + D.tracks[tr].name + "? Your ticks for this track are cleared; lessons and scores stay.")) return;
@@ -656,32 +965,41 @@
     if (ab) {
       var act = ab.getAttribute("data-act"), kind = act.slice(0, 1), val = act.slice(2);
       if (kind === "L") { openLesson(val); return; }
-      if (!$("#ix-run").hidden) closeRunner();
-      if (kind === "D") { drill(val); run.task = ab.getAttribute("data-task"); return; }
-      if (kind === "T") {
-        if (val === "full") fullTest(); else if (val === "listening") listening(); else if (val === "reading") reading();
-        else if (val === "writing") writing(null, { t1: pick(D.writing.task1), t2: pick(D.writing.task2) }); else if (val === "speaking") speaking();
-        run.task = ab.getAttribute("data-task"); return;
-      }
+      var taskKeyAttr = ab.getAttribute("data-task");
+      guard(function () {
+        if (!$("#ix-run").hidden) closeRunner();
+        if (kind === "D") { drill(val); run.task = taskKeyAttr; return; }
+        if (kind === "T") {
+          if (val === "full") fullTest(); else if (val === "listening") listening(); else if (val === "reading") reading();
+          else if (val === "writing") writing(null, { t1: pick(D.writing.task1), t2: pick(D.writing.task2) }); else if (val === "speaking") speaking();
+          run.task = taskKeyAttr;
+        }
+      });
+      return;
     }
     var s = e.target.closest("[data-ix-start]");
     if (s) {
       e.preventDefault();
       var k = s.getAttribute("data-ix-start");
-      if (!$("#ix-run").hidden) closeRunner();
-      track("ielts_start", { test: k });
-      if (k === "full") fullTest(); else if (k === "listening") listening(); else if (k === "reading") reading();
-      else if (k === "writing") writing(null, { t1: pick(D.writing.task1), t2: pick(D.writing.task2) }); else if (k === "speaking") speaking();
+      guard(function () {
+        if (!$("#ix-run").hidden) closeRunner();
+        track("ielts_start", { test: k });
+        if (k === "full") fullTest(); else if (k === "listening") listening(); else if (k === "reading") reading();
+        else if (k === "writing") writing(null, { t1: pick(D.writing.task1), t2: pick(D.writing.task2) }); else if (k === "speaking") speaking();
+      });
       return;
     }
-    var d = e.target.closest("[data-ix-drill]"); if (d) { drill(d.getAttribute("data-ix-drill")); return; }
+    var d = e.target.closest("[data-ix-drill]"); if (d) { var dname = d.getAttribute("data-ix-drill"); guard(function () { drill(dname); }); return; }
     var dn = e.target.closest(".ix-done");
-    if (dn) { var id = dn.getAttribute("data-done"), m = load(); m.lessons[id] = !m.lessons[id]; save(); renderDash(); renderTracks(); if (m.lessons[id]) track("ielts_lesson_done", { lesson: id }); return; }
+    if (dn) { var id = dn.getAttribute("data-done"); guard(function () { var m = load(); m.lessons[id] = !m.lessons[id]; save(); renderDash(); renderTracks(); if (m.lessons[id]) track("ielts_lesson_done", { lesson: id }); }); return; }
     var g = e.target.closest("[data-goto]");
     if (g) { var q = $('[data-q="' + g.getAttribute("data-goto") + '"]', $("#ix-run-body")); if (q) { var box = q.closest(".ix-q, .ix-gap") || q; setTimeout(function () { box.scrollIntoView({ behavior: "smooth", block: "center" }); q.focus({ preventScroll: true }); }, 30); } }
   });
   document.addEventListener("change", function (e) {
+    var tg = e.target.closest("#ix-target");
+    if (tg) { var mt = load(); mt.target = tg.value ? +tg.value : null; save(); renderDash(); track("ielts_target", { band: mt.target }); return; }
     var p = e.target.closest("[data-tick]"); if (!p) return;
+    if (!cloud()) { p.checked = !p.checked; guard(function () {}); return; }
     var key = p.getAttribute("data-tick"), parts = key.split(":"), m = load();
     var act = D.tracks[parts[0]].plan[+parts[1]][+parts[2]][1];
     if (act.indexOf("L:") === 0) m.lessons[act.slice(2)] = p.checked;
@@ -694,11 +1012,16 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("#ix-run").hidden && !run.timer) closeRunner(); });
   $("#ix-reset") && $("#ix-reset").addEventListener("click", function () {
-    if (!confirm("Delete all your saved results, lessons and plan ticks on this device?")) return;
+    if (!confirm("Reset your scores, lessons and track ticks? Saved AI feedback reports stay in your account until you delete your data.")) return;
     mem = { lessons: {}, plan: {}, results: [], drills: {}, track: null, trackStart: {} }; save(); renderTracks(); renderDash();
   });
   window.addEventListener("beforeunload", function (e) { if (run.timer) { e.preventDefault(); e.returnValue = ""; } });
-  window.IX_APP = { load: load, setMem: function (m) { mem = m; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} renderTracks(); renderDash(); } };
+  window.IX_APP = { load: load, setMem: function (m) { mem = m; load(); try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} renderTracks(); renderDash(); } };
+  document.addEventListener("ix-auth", function (e) {
+    var u = e.detail;
+    if (u) loadCoach(); else { coach = { data: null, loaded: false, busy: false, err: "" }; if (!$("#ix-run").hidden) closeRunner(); }
+    renderDash();
+  });
   renderTracks(); renderDash(); voices();
 })();
 
