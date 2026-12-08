@@ -16,9 +16,10 @@
     if (mem) return mem;
     try { mem = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { mem = {}; }
     mem.lessons = mem.lessons || {}; mem.plan = mem.plan || {}; mem.results = mem.results || []; mem.drills = mem.drills || {};
+    mem.track = mem.track || null; mem.trackStart = mem.trackStart || {};
     return mem;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} if (window.IX_CLOUD) window.IX_CLOUD.queue(); }
   function track(name, props) { try { if (window.shTrack) window.shTrack(name, props || {}); } catch (e) {} }
 
   /* ---------- scoring ---------- */
@@ -56,9 +57,10 @@
     else { ov.textContent = "-"; note.textContent = "Take a test to see your band"; }
     var ln = Object.keys(m.lessons).filter(function (k) { return m.lessons[k]; }).length;
     $("#ix-lessons-n").textContent = ln + " / " + TOTAL_LESSONS; $("#ix-lessons-bar").style.width = Math.min(100, ln / TOTAL_LESSONS * 100) + "%";
-    var totalPlan = D.plan.reduce(function (a, w) { return a + w.days.length; }, 0);
-    var pn = Object.keys(m.plan).filter(function (k) { return m.plan[k]; }).length;
-    $("#ix-plan-n").textContent = pn + " / " + totalPlan; $("#ix-plan-bar").style.width = Math.min(100, pn / totalPlan * 100) + "%";
+    var tp = trackProgress();
+    $("#ix-plan-l").textContent = tp ? D.tracks[m.track].name + ", day " + tp.day + " of " + tp.len : "Learning track";
+    $("#ix-plan-n").textContent = tp ? tp.done + " / " + tp.total + " tasks" : "Not started";
+    $("#ix-plan-bar").style.width = tp ? Math.min(100, tp.done / tp.total * 100) + "%" : "0%";
     var h = $("#ix-history");
     var rec = m.results.slice(-6).reverse();
     h.innerHTML = rec.length ? rec.map(function (r) {
@@ -76,17 +78,64 @@
       var b = $(".ix-done", d); if (b) b.textContent = done ? "Done. Mark as not done" : "Mark as done";
     });
   }
-  function addResult(r) { r.date = Date.now(); load().results.push(r); save(); renderDash(); track("ielts_result", { skill: r.skill, band: r.band }); }
+  function addResult(r) { r.date = Date.now(); load().results.push(r); tickPending("T:" + r.skill); save(); renderDash(); renderTracks(); track("ielts_result", { skill: r.skill, band: r.band }); }
 
-  /* ---------- study plan ---------- */
-  function renderPlan() {
-    var el = $("#ix-plan"); if (!el) return; var m = load();
-    el.innerHTML = D.plan.map(function (w, wi) {
-      return '<div class="ix-week"><h3>' + esc(w.week) + '</h3><ol>' + w.days.map(function (d, di) {
-        var id = "w" + wi + "d" + di;
-        return '<li><label><input type="checkbox" data-plan="' + id + '"' + (m.plan[id] ? " checked" : "") + '><span><i>Day ' + (di + 1) + '</i>' + esc(d) + '</span></label></li>';
-      }).join("") + '</ol></div>';
+  /* ---------- learning tracks ---------- */
+  var ACT_LABEL = { L: "Open lesson", D: "Start drill", T: "Start" };
+  function taskKey(tr, d, i) { return tr + ":" + d + ":" + i; }
+  function taskDone(m, tr, d, i) {
+    var task = D.tracks[tr].plan[d][i], act = task[1];
+    if (act.indexOf("L:") === 0 && m.lessons[act.slice(2)]) return true;
+    return !!m.plan[taskKey(tr, d, i)];
+  }
+  function trackProgress() {
+    var m = load(), tr = m.track; if (!tr || !D.tracks[tr]) return null;
+    var T = D.tracks[tr], done = 0, total = 0, firstOpen = -1;
+    T.plan.forEach(function (day, d) {
+      var all = true;
+      day.forEach(function (_, i) { total++; if (taskDone(m, tr, d, i)) done++; else all = false; });
+      if (!all && firstOpen < 0) firstOpen = d;
+    });
+    var start = m.trackStart[tr] || Date.now();
+    var cal = Math.min(T.days, Math.max(1, Math.floor((Date.now() - start) / 86400000) + 1));
+    return { done: done, total: total, len: T.days, day: cal, next: firstOpen < 0 ? T.days - 1 : firstOpen };
+  }
+  function actBtn(act, key) {
+    if (!act) return "";
+    var k = act.slice(0, 1), v = act.slice(2);
+    var label = k === "T" ? (v === "full" ? "Start full test" : "Start " + v) : ACT_LABEL[k];
+    return '<button type="button" class="ix-act" data-act="' + act + '" data-task="' + key + '">' + esc(label) + "</button>";
+  }
+  function renderTracks() {
+    var el = $("#ix-tracks"); if (!el) return;
+    var m = load(), tr = m.track, tp = trackProgress();
+    var chooser = '<div class="ix-track-pick">' + ["fast", "medium", "slow"].map(function (k) {
+      var T = D.tracks[k], n = T.plan.reduce(function (a, d) { return a + d.length; }, 0), on = tr === k;
+      return '<div class="ix-tcard' + (on ? " on" : "") + '"><span class="ix-tag">' + T.days + " days</span><h3>" + esc(T.name) + "</h3><p>" + esc(T.who) + '</p><ul class="ix-mini"><li>' + esc(T.pace) + "</li><li>" + n + ' tasks</li></ul><button type="button" class="btn ' + (on ? "ix-btn-ghost" : "ix-btn-main") + '" data-track="' + k + '"' + (on ? " disabled" : "") + ">" + (on ? "Current track" : m.trackStart[k] ? "Resume this track" : "Start this track") + "</button></div>";
+    }).join("") + "</div>";
+    if (!tp) { el.innerHTML = chooser; return; }
+    var T = D.tracks[tr], behind = tp.day - 1 > tp.next ? tp.day - 1 - tp.next : 0;
+    var head = '<div class="ix-track-head"><div><span class="ix-tag">' + esc(T.name) + ", " + T.days + ' days</span><h3>Day ' + tp.day + " of " + tp.len + '</h3><p>' + (tp.done === tp.total ? "Track complete. Well done. Take the full mock test again to check your band." : behind ? "You are " + behind + " day" + (behind > 1 ? "s" : "") + " behind. Pick up at day " + (tp.next + 1) + "." : "Next up: day " + (tp.next + 1) + ".") + '</p></div><div class="ix-track-meter"><b>' + Math.round(tp.done / tp.total * 100) + '%</b><span>' + tp.done + " of " + tp.total + ' tasks</span><i><em style="width:' + (tp.done / tp.total * 100) + '%"></em></i></div><div class="ix-track-tools"><button type="button" class="ix-link-btn" data-track-switch>Change track</button><button type="button" class="ix-link-btn" data-track-restart>Restart this track</button></div></div>';
+    var days = T.plan.map(function (day, d) {
+      var allDone = day.every(function (_, i) { return taskDone(m, tr, d, i); });
+      var open = d === tp.next;
+      return '<details class="ix-day' + (allDone ? " is-done" : "") + (open ? " is-next" : "") + '"' + (open ? " open" : "") + '><summary><b>Day ' + (d + 1) + '</b><span>' + day.length + " task" + (day.length > 1 ? "s" : "") + (allDone ? ", done" : "") + "</span></summary><ul>" + day.map(function (task, i) {
+        var key = taskKey(tr, d, i), done = taskDone(m, tr, d, i);
+        return '<li class="' + (done ? "done" : "") + '"><label><input type="checkbox" data-tick="' + key + '"' + (done ? " checked" : "") + "><span>" + esc(task[0]) + "</span></label>" + actBtn(task[1], key) + "</li>";
+      }).join("") + "</ul></details>";
     }).join("");
+    el.innerHTML = head + '<div class="ix-days">' + days + '</div><div class="ix-track-other" hidden>' + chooser + "</div>";
+  }
+  function setTrack(k) {
+    var m = load(); m.track = k; if (!m.trackStart[k]) m.trackStart[k] = Date.now();
+    save(); renderTracks(); renderDash(); track("ielts_track", { track: k });
+  }
+  function tickPending(what) {
+    var key = run.task; if (!key) return;
+    var parts = key.split(":"), task = D.tracks[parts[0]] && D.tracks[parts[0]].plan[+parts[1]] && D.tracks[parts[0]].plan[+parts[1]][+parts[2]];
+    if (!task) return;
+    var act = task[1];
+    if (act === what || (act === "T:full" && what === "T:writing" && run.flow === "full")) { load().plan[key] = true; run.task = null; }
   }
 
   /* ---------- speech (listening audio) ---------- */
@@ -191,7 +240,7 @@
   }
 
   /* ---------- runner shell ---------- */
-  var run = { timer: null, end: 0, onTime: null, flow: null, cleanup: null };
+  var run = { timer: null, end: 0, onTime: null, flow: null, cleanup: null, task: null };
   function openRunner(title) {
     var r = $("#ix-run"); $("#ix-run-title").textContent = title;
     ["#ix-run-body", "#ix-qnav"].forEach(function (sel) { var o = $(sel), n = o.cloneNode(false); o.parentNode.replaceChild(n, o); });
@@ -202,7 +251,7 @@
   }
   function closeRunner() {
     stopTimer(); stopSpeech(); if (run.cleanup) { try { run.cleanup(); } catch (e) {} run.cleanup = null; }
-    $("#ix-run").hidden = true; document.documentElement.classList.remove("ix-lock"); run.flow = null; renderDash();
+    $("#ix-run").hidden = true; document.documentElement.classList.remove("ix-lock"); run.flow = null; run.task = null; renderDash(); renderTracks();
   }
   function startTimer(min, onTime) {
     stopTimer(); run.end = Date.now() + min * 60000; run.onTime = onTime;
@@ -533,7 +582,7 @@
       setSubmit(btn, fn);
     };
     track("ielts_full_start");
-    openRunner("Full mock test");
+    openRunner("Full mock test"); run.flow = "full";
     interstitial("Mock Test 1: Listening, Reading and Writing", "You will take the three sections back to back, with no breaks, as on test day: Listening (30 minutes), Reading (60 minutes) and Writing (60 minutes). Find a quiet place, use headphones for Listening, and keep a glass of water nearby.", "Start Listening", function () {
       listening(function (r1) {
         out.push(r1);
@@ -581,7 +630,7 @@
         if (r) ok++; rows.push([n, a[n] || "", ans[0], r]);
       });
       var pct = Math.round(ok / d.items.length * 100), m = load();
-      m.drills[name] = Math.max(m.drills[name] || 0, pct); save(); renderDash();
+      m.drills[name] = Math.max(m.drills[name] || 0, pct); tickPending("D:" + name); save(); renderDash(); renderTracks();
       track("ielts_drill", { drill: name, pct: pct });
       body.innerHTML = '<div class="ix-result"><h2>' + esc(d.title) + '</h2><div class="ix-score"><div><span>Score</span><b>' + ok + "/" + d.items.length + "</b></div><div><span>Best</span><b>" + m.drills[name] + "%</b></div></div>" + reviewTable(rows) + "</div>";
       body.scrollTop = 0;
@@ -590,7 +639,31 @@
   }
 
   /* ---------- wiring ---------- */
+  function openLesson(id) {
+    var d = $('.ix-lesson[data-lesson="' + id + '"]'); if (!d) return;
+    d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   document.addEventListener("click", function (e) {
+    var tb = e.target.closest("[data-track]");
+    if (tb) { setTrack(tb.getAttribute("data-track")); var sec = $("#tracks"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (e.target.closest("[data-track-switch]")) { var o = $(".ix-track-other"); if (o) o.hidden = !o.hidden; return; }
+    if (e.target.closest("[data-track-restart]")) {
+      var mm = load(), tr = mm.track; if (!tr || !confirm("Restart the " + D.tracks[tr].name + "? Your ticks for this track are cleared; lessons and scores stay.")) return;
+      Object.keys(mm.plan).forEach(function (k) { if (k.indexOf(tr + ":") === 0) delete mm.plan[k]; });
+      mm.trackStart[tr] = Date.now(); save(); renderTracks(); renderDash(); return;
+    }
+    var ab = e.target.closest("[data-act]");
+    if (ab) {
+      var act = ab.getAttribute("data-act"), kind = act.slice(0, 1), val = act.slice(2);
+      if (kind === "L") { openLesson(val); return; }
+      if (!$("#ix-run").hidden) closeRunner();
+      if (kind === "D") { drill(val); run.task = ab.getAttribute("data-task"); return; }
+      if (kind === "T") {
+        if (val === "full") fullTest(); else if (val === "listening") listening(); else if (val === "reading") reading();
+        else if (val === "writing") writing(null, { t1: pick(D.writing.task1), t2: pick(D.writing.task2) }); else if (val === "speaking") speaking();
+        run.task = ab.getAttribute("data-task"); return;
+      }
+    }
     var s = e.target.closest("[data-ix-start]");
     if (s) {
       e.preventDefault();
@@ -603,13 +676,17 @@
     }
     var d = e.target.closest("[data-ix-drill]"); if (d) { drill(d.getAttribute("data-ix-drill")); return; }
     var dn = e.target.closest(".ix-done");
-    if (dn) { var id = dn.getAttribute("data-done"), m = load(); m.lessons[id] = !m.lessons[id]; save(); renderDash(); if (m.lessons[id]) track("ielts_lesson_done", { lesson: id }); return; }
+    if (dn) { var id = dn.getAttribute("data-done"), m = load(); m.lessons[id] = !m.lessons[id]; save(); renderDash(); renderTracks(); if (m.lessons[id]) track("ielts_lesson_done", { lesson: id }); return; }
     var g = e.target.closest("[data-goto]");
     if (g) { var q = $('[data-q="' + g.getAttribute("data-goto") + '"]', $("#ix-run-body")); if (q) { var box = q.closest(".ix-q, .ix-gap") || q; setTimeout(function () { box.scrollIntoView({ behavior: "smooth", block: "center" }); q.focus({ preventScroll: true }); }, 30); } }
   });
   document.addEventListener("change", function (e) {
-    var p = e.target.closest("[data-plan]"); if (!p) return;
-    var m = load(); m.plan[p.getAttribute("data-plan")] = p.checked; save(); renderDash();
+    var p = e.target.closest("[data-tick]"); if (!p) return;
+    var key = p.getAttribute("data-tick"), parts = key.split(":"), m = load();
+    var act = D.tracks[parts[0]].plan[+parts[1]][+parts[2]][1];
+    if (act.indexOf("L:") === 0) m.lessons[act.slice(2)] = p.checked;
+    if (p.checked) m.plan[key] = true; else delete m.plan[key];
+    save(); renderDash(); renderTracks();
   });
   $("#ix-exit").addEventListener("click", function () {
     if (run.timer && !confirm("Exit the test? Your answers in this section will be lost.")) return;
@@ -618,8 +695,9 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("#ix-run").hidden && !run.timer) closeRunner(); });
   $("#ix-reset") && $("#ix-reset").addEventListener("click", function () {
     if (!confirm("Delete all your saved results, lessons and plan ticks on this device?")) return;
-    mem = { lessons: {}, plan: {}, results: [], drills: {} }; save(); renderPlan(); renderDash();
+    mem = { lessons: {}, plan: {}, results: [], drills: {}, track: null, trackStart: {} }; save(); renderTracks(); renderDash();
   });
   window.addEventListener("beforeunload", function (e) { if (run.timer) { e.preventDefault(); e.returnValue = ""; } });
-  renderPlan(); renderDash(); voices();
+  window.IX_APP = { load: load, setMem: function (m) { mem = m; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} renderTracks(); renderDash(); } };
+  renderTracks(); renderDash(); voices();
 })();

@@ -16,18 +16,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(os.path.dirname(HERE), "site")
 URL = "https://syedcreates.com/ielts"
 TITLE = "Free IELTS General Training Course and Mock Tests 2026"
-DESC = ("Free IELTS General Training preparation: 16 lessons, a full timed mock test with instant Listening and "
-        "Reading band scores, Writing and Speaking practice, drills and a 4-week study plan. No sign up.")
+DESC = ("Free IELTS General Training preparation: 16 lessons, a full timed mock test with instant band scores, "
+        "Writing and Speaking practice, and 5, 10 or 30 day learning tracks. Optional Google sign-in to save progress.")
 OG_IMG = "https://syedcreates.com/img/covers/og/ielts.jpg"
-CSS_V = "20261207a"
-JS_V = "20261207a"
+CSS_V = "20261208a"
+JS_V = "20261208a"
 
 FAQ = [
-    ("Is this IELTS course really free?", "Yes. Every lesson, drill, mock test and the study plan is free, with no account and no paywall. Your progress is stored in your own browser, so nothing is sent to a server."),
+    ("Is this IELTS course really free?", "Yes. Every lesson, drill, mock test and learning track is free, with no paywall. You can use it without an account, or sign in with Google to save your progress across devices."),
     ("Is this for IELTS General Training or Academic?", "It is built for General Training, the version most people take for migration and work. The Listening and Speaking practice also suits Academic candidates, because those parts are identical in both tests."),
     ("How accurate is the band score?", "Listening and Reading bands use common raw-score conversions, so they are a reasonable estimate. Writing and Speaking bands come from your own self-assessment against the four official criteria, so treat them as a guide."),
     ("How does the Listening audio work?", "The recordings are played by your browser's built-in text-to-speech, with different voices for different speakers. In test mode each part plays once, like the real test; practice mode lets you replay."),
     ("Are these real IELTS questions?", "No. All passages, recordings and questions are original practice material written in the IELTS General Training format. This site is not affiliated with the British Council, IDP or Cambridge."),
+    ("Which learning track should I choose?", "Choose the Fast track (5 days, about 3 hours a day) if your test is within a week, the Medium track (10 days, 1.5 to 2 hours a day) if it is two to three weeks away, or the Slow track (30 days, 45 to 60 minutes a day) if you have a month or more."),
+    ("Do I need to sign in? What is stored?", "No, everything works without an account and progress stays in your browser. If you sign in with Google, your name, email, profile photo link and IELTS progress are stored so you can continue on any device. Writing answers and Speaking recordings are never uploaded, and you can delete your saved data at any time."),
     ("How long should I prepare for IELTS General?", "If your English is around band 6 already, four weeks of daily practice with the study plan is usually enough to get used to the format and gain half a band to a band. For a bigger jump, plan for two to three months."),
 ]
 
@@ -45,7 +47,7 @@ def jsonld():
     graph = [
         {"@type": "WebPage", "@id": URL + "#webpage", "url": URL, "name": TITLE, "description": DESC,
          "isPartOf": {"@id": "https://syedcreates.com/#website"}, "inLanguage": "en",
-         "datePublished": "2026-12-07", "dateModified": "2026-12-07", "breadcrumb": {"@id": URL + "#breadcrumb"},
+         "datePublished": "2026-12-07", "dateModified": "2026-12-08", "breadcrumb": {"@id": URL + "#breadcrumb"},
          "author": {"@id": "https://syedcreates.com/#person"}},
         {"@type": "Course", "@id": URL + "#course", "name": "Free IELTS General Training Course and Mock Tests",
          "description": DESC, "url": URL, "inLanguage": "en", "isAccessibleForFree": True,
@@ -102,7 +104,7 @@ def main():
     search = re.search(r'<script src="/assets/search\.js[^"]*" defer></script>', t).group(0)
 
     html = (head + "</head>\n" + shell_top + "\n" + hero + '\n<main id="main">' + rest + "\n" + related() + "</main>\n" + footer + "\n" + common + "\n" + search +
-            f'\n<script src="/assets/ielts-data.js?v={JS_V}" defer></script>\n<script src="/assets/ielts.js?v={JS_V}" defer></script>\n</body>\n</html>\n')
+            f'\n<script src="/assets/ielts-data.js?v={JS_V}" defer></script>\n<script src="/assets/ielts.js?v={JS_V}" defer></script>\n<script src="/assets/ielts-cloud.js?v={JS_V}" defer></script>\n</body>\n</html>\n')
     open(os.path.join(SITE, "ielts.html"), "w", encoding="utf-8").write(html)
     print("wrote site/ielts.html", len(html), "bytes")
 

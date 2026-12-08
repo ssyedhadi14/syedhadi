@@ -1,35 +1,39 @@
 <header class="page-hero ix-hero">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / <a href="/interview-prep">Interview Prep</a> / IELTS General</div>
-    <div class="ix-kick"><span class="ix-chip">100% free</span><span>No sign up</span><span>Progress saved in your browser</span><span>Updated Dec 2026</span></div>
+    <div class="ix-kick"><span class="ix-chip">100% free</span><span>No sign up</span><span>Google sign-in to sync progress</span><span>Updated Dec 2026</span></div>
     <h1 class="display">Free IELTS General Training <span class="tg1">course and mock tests</span></h1>
-    <p>Everything you need to prepare for IELTS General Training in one place: a 16-lesson course, a full timed mock test with instant Listening and Reading scores, Writing and Speaking practice with self-scoring, skill drills and a 4-week study plan. No paywall, no account.</p>
+    <p>Everything you need to prepare for IELTS General Training in one place: a 16-lesson course, a full timed mock test with instant Listening and Reading scores, Writing and Speaking practice with self-scoring, skill drills, and three learning tracks: 5 days, 10 days or 30 days. No paywall. Sign in with Google to keep your progress on every device.</p>
     <div class="ix-cta">
       <button type="button" class="btn ix-btn-main" data-ix-start="full">Start full mock test</button>
-      <a class="btn ix-btn-ghost" href="#course">Open the course</a>
+      <a class="btn ix-btn-ghost" href="#tracks">Choose a learning track</a>
     </div>
     <ul class="ix-hero-stats">
       <li><b>16</b><span>lessons</span></li>
       <li><b>80</b><span>auto-scored mock questions</span></li>
-      <li><b>12</b><span>writing prompts</span></li>
+      <li><b>3</b><span>learning tracks</span></li>
       <li><b>8</b><span>speaking cue cards</span></li>
     </ul>
   </div>
 </header>
 
 <div class="ix-tabs" id="ix-tabs"><div class="wrap"><nav aria-label="IELTS sections">
-  <a href="#dashboard">Dashboard</a><a href="#course">Course</a><a href="#practice">Practice</a><a href="#mock">Mock tests</a><a href="#plan">Study plan</a><a href="#faq">FAQ</a>
+  <a href="#dashboard">Dashboard</a><a href="#course">Course</a><a href="#practice">Practice</a><a href="#mock">Mock tests</a><a href="#tracks">Learning tracks</a><a href="#faq">FAQ</a>
 </nav></div></div>
 
 <section class="bx-sec ix-sec" id="dashboard">
   <div class="wrap">
-    <div class="ix-sec-h"><p class="eyebrow">Your progress</p><h2>Dashboard</h2><p>Your best estimated band for each skill, saved on this device only.</p></div>
+    <div class="ix-sec-h"><p class="eyebrow">Your progress</p><h2>Dashboard</h2><p>Your track, lessons and best estimated band for each skill.</p></div>
+    <div class="ix-account" id="ix-account">
+      <div class="ix-acc-out"><div class="ix-acc-txt"><b>Save your progress to your Google account</b><small class="ix-acc-on">Sign in to keep your learning track, lessons and scores on every device. Without signing in, progress stays in this browser only.</small><small class="ix-acc-offtxt">Your progress is saved in this browser.</small></div><div id="ix-gsi" class="ix-gsi"></div></div>
+      <div class="ix-acc-in" hidden><img id="ix-avatar" alt="" width="40" height="40" referrerpolicy="no-referrer" hidden><div class="ix-acc-txt"><b id="ix-uname"></b><small id="ix-uemail"></small></div><span id="ix-sync" class="ix-sync"></span><div class="ix-acc-btns"><button type="button" class="ix-x" id="ix-signout">Sign out</button><button type="button" class="ix-link-btn" id="ix-delete">Delete my saved data</button></div></div>
+    </div>
     <div class="ix-dash" id="ix-dash">
       <div class="ix-overall"><span>Estimated overall</span><b id="ix-overall">-</b><small id="ix-overall-note">Take a test to see your band</small></div>
       <div class="ix-skills" id="ix-skills"></div>
       <div class="ix-meters">
         <div><span>Lessons completed</span><b id="ix-lessons-n">0 / 16</b><i><em id="ix-lessons-bar"></em></i></div>
-        <div><span>Study plan</span><b id="ix-plan-n">0 / 24</b><i><em id="ix-plan-bar"></em></i></div>
+        <div><span id="ix-plan-l">Learning track</span><b id="ix-plan-n">Not started</b><i><em id="ix-plan-bar"></em></i></div>
       </div>
       <div class="ix-history"><h3>Recent attempts</h3><ol id="ix-history"><li class="ix-empty">No attempts yet.</li></ol>
         <button type="button" class="ix-link-btn" id="ix-reset">Reset all progress</button></div>
@@ -225,10 +229,11 @@
   </div>
 </section>
 
-<section class="bx-sec ix-sec" id="plan">
+<section class="bx-sec ix-sec" id="tracks">
+  <span id="plan" class="ix-anchor"></span>
   <div class="wrap">
-    <div class="ix-sec-h"><p class="eyebrow">Study plan</p><h2>A 4-week plan, about an hour a day</h2><p>Tick each day as you go. Your ticks are saved on this device.</p></div>
-    <div class="ix-plan" id="ix-plan"></div>
+    <div class="ix-sec-h"><p class="eyebrow">Learning tracks</p><h2>Pick your pace: 5, 10 or 30 days</h2><p>Each track is a day-by-day plan that links straight to the lessons, drills and tests. Lessons tick themselves when you mark them done, and a task ticks itself when you finish the test or drill you opened from it. You can switch tracks at any time.</p></div>
+    <div id="ix-tracks"></div>
   </div>
 </section>
 
@@ -236,11 +241,13 @@
   <div class="wrap">
     <div class="ix-sec-h"><p class="eyebrow">FAQ</p><h2>Questions about this free IELTS course</h2></div>
     <div class="ix-faq">
-      <details><summary>Is this IELTS course really free?</summary><p>Yes. Every lesson, drill, mock test and the study plan is free, with no account and no paywall. Your progress is stored in your own browser, so nothing is sent to a server.</p></details>
+      <details><summary>Is this IELTS course really free?</summary><p>Yes. Every lesson, drill, mock test and learning track is free, with no paywall. You can use it without an account, or sign in with Google to save your progress across devices.</p></details>
       <details><summary>Is this for IELTS General Training or Academic?</summary><p>It is built for General Training, the version most people take for migration and work. The Listening and Speaking practice also suits Academic candidates, because those parts are identical in both tests.</p></details>
       <details><summary>How accurate is the band score?</summary><p>Listening and Reading bands use common raw-score conversions, so they are a reasonable estimate. Writing and Speaking bands come from your own self-assessment against the four official criteria, so treat them as a guide and ask a teacher or a strong English speaker to check your work too.</p></details>
       <details><summary>How does the Listening audio work?</summary><p>The recordings are played by your browser's built-in text-to-speech, with different voices for different speakers. It works best in Chrome, Edge and Safari. In test mode each part plays once, like the real test; switch on practice mode to replay.</p></details>
       <details><summary>Are these real IELTS questions?</summary><p>No. All passages, recordings and questions are original practice material written in the IELTS General Training format. They are not official IELTS material, and this site is not affiliated with the British Council, IDP or Cambridge.</p></details>
+      <details><summary>Which learning track should I choose?</summary><p>Choose the Fast track (5 days, about 3 hours a day) if your test is within a week or you are already near your target. Choose the Medium track (10 days, 1.5 to 2 hours a day) if your test is two to three weeks away. Choose the Slow track (30 days, 45 to 60 minutes a day) if you have a month or more, or need a big jump in band.</p></details>
+      <details><summary>Do I need to sign in? What is stored?</summary><p>No, everything works without an account, and progress stays in your browser. If you sign in with Google, we store your name, email address, profile photo link and your IELTS progress (track, ticks, lessons and scores) so you can continue on any device. Your Writing answers and Speaking recordings are never uploaded. You can delete your saved data at any time from the dashboard. See the <a href="/privacy">privacy policy</a>.</p></details>
       <details><summary>How long should I prepare for IELTS General?</summary><p>If your English is around band 6 already, four weeks of daily practice with the study plan is usually enough to get used to the format and gain half a band to a band. If you need a big jump, plan for two to three months.</p></details>
     </div>
     <p class="ix-note">Planning a move? See the <a href="/pte-tef-preparation-guide">PTE, IELTS General and TEF Canada guide</a> and the <a href="/pr-points-calculator">Australia PR and Canada CRS calculator</a>.</p>

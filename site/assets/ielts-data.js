@@ -494,35 +494,71 @@ In conclusion, although both views have merit, a balanced system that combines o
     }
   },
 
-  /* ---------------- 4 WEEK STUDY PLAN ---------------- */
-  plan: [
-    { week: "Week 1: Learn the test", days: [
-      "Read the Test overview and How scoring works lessons",
-      "Listening lessons 1 and 2, then the spelling and numbers drill",
-      "Reading lessons 1 and 2, then the TRUE, FALSE, NOT GIVEN drill",
-      "Writing Task 1 lesson and the letter tone drill",
-      "Speaking lessons; record yourself answering two Part 1 topics",
-      "Take the Listening section of Mock Test 1 and review every mistake"] },
-    { week: "Week 2: Build the skills", days: [
-      "Take the Reading section of Mock Test 1 (60 minutes, no breaks)",
-      "Write a formal letter from the prompt bank in 20 minutes",
-      "Writing Task 2 lesson; plan three essays in 5 minutes each",
-      "Vocabulary drill, then write 10 sentences using the collocations",
-      "Two Part 2 cue cards with the 1 minute and 2 minute timers",
-      "Write a full Task 2 essay in 40 minutes and self-check it"] },
-    { week: "Week 3: Work on weak spots", days: [
-      "Redo every mock question you got wrong without looking at the key",
-      "Write an informal letter and a semi-formal letter",
-      "Listen to Part 4 again with the transcript; note signpost words",
-      "Write a Task 2 essay from a different question type",
-      "Part 3 practice: answer each question for 45 to 60 seconds",
-      "Reading: time yourself on Section 3 only (20 minutes)"] },
-    { week: "Week 4: Test conditions", days: [
-      "Full Mock Test 1: Listening, Reading and Writing back to back",
-      "Review the mock, update your band tracker and pick one focus",
-      "Write one letter and one essay in exactly 60 minutes",
-      "Full speaking test: Part 1, Part 2 and Part 3, recorded",
-      "Light revision: lesson summaries and your mistake list",
-      "Rest, check your test day documents and sleep early"] }
-  ]
+  /* ---------------- LEARNING TRACKS ----------------
+     Each day is a list of tasks: [text, action]. Actions: L:<lesson id>, D:<drill>, T:<test>, or "" for a task with no button. */
+  tracks: {
+    fast: {
+      name: "Fast track", days: 5, pace: "About 3 hours a day",
+      who: "Your test is within a week, or your English is already around band 6.5.",
+      plan: [
+        [["Learn the format and how bands are scored", "L:g1"], ["How scoring works and what band you need", "L:g2"], ["Listening lessons: Parts 1 to 4", "L:l1"], ["Spelling and numbers drill", "D:dictation"], ["Listening section, 30 minutes, then review every mistake", "T:listening"]],
+        [["Reading lessons: scanning, TRUE FALSE NOT GIVEN, Section 3", "L:r1"], ["TRUE, FALSE or NOT GIVEN drill", "D:tfng"], ["Reading section, 60 minutes, no breaks", "T:reading"], ["Write down the paraphrases you missed in Reading", ""]],
+        [["Writing lessons: letters, phrases, essays, marking", "L:w1"], ["Letter tone drill", "D:tone"], ["Writing section: a letter in 20 minutes and an essay in 40", "T:writing"], ["Compare your answers with the model answers", ""]],
+        [["Speaking lessons: Parts 1, 2 and 3", "L:s1"], ["Vocabulary drill", "D:vocab"], ["Speaking test with recording, then listen back", "T:speaking"], ["Redo the Listening questions you got wrong, in practice mode", "T:listening"]],
+        [["Test day checklist", "L:t1"], ["Full mock test: Listening, Reading and Writing back to back", "T:full"], ["Review the mock and list your 5 most common mistakes", ""], ["Rest, prepare your ID and sleep early", ""]]
+      ]
+    },
+    medium: {
+      name: "Medium track", days: 10, pace: "About 1.5 to 2 hours a day",
+      who: "Your test is in 2 to 3 weeks and you want to cover every skill properly.",
+      plan: [
+        [["Test overview", "L:g1"], ["How scoring works", "L:g2"], ["Listening Part 1 lesson", "L:l1"], ["Spelling and numbers drill", "D:dictation"]],
+        [["Listening Parts 2 and 3 lesson", "L:l2"], ["Listening Part 4 lesson", "L:l3"], ["Listening section, 30 minutes", "T:listening"]],
+        [["Reading Sections 1 and 2 lesson", "L:r1"], ["TRUE, FALSE or NOT GIVEN lesson", "L:r2"], ["TRUE, FALSE or NOT GIVEN drill", "D:tfng"]],
+        [["Reading Section 3 lesson", "L:r3"], ["Reading section, 60 minutes", "T:reading"], ["Review every Reading mistake", ""]],
+        [["Writing Task 1 lesson", "L:w1"], ["Openings and closings lesson", "L:w2"], ["Letter tone drill", "D:tone"], ["Write a letter in 20 minutes", "T:writing"]],
+        [["Writing Task 2 lesson", "L:w3"], ["How writing is marked", "L:w4"], ["Write an essay in 40 minutes and self-check it", "T:writing"]],
+        [["Speaking Part 1 lesson", "L:s1"], ["Speaking Part 2 lesson", "L:s2"], ["Speaking Part 3 lesson", "L:s3"], ["Speaking test with recording", "T:speaking"]],
+        [["Vocabulary drill", "D:vocab"], ["Listening again in practice mode, reading the transcripts", "T:listening"], ["Redo the Reading questions you got wrong", "T:reading"]],
+        [["Full mock test: Listening, Reading and Writing", "T:full"], ["Review the mock and pick one focus skill", ""]],
+        [["Test day checklist", "L:t1"], ["One more letter and essay in exactly 60 minutes", "T:writing"], ["Speaking test, then rest", "T:speaking"]]
+      ]
+    },
+    slow: {
+      name: "Slow track", days: 30, pace: "About 45 to 60 minutes a day",
+      who: "Your test is a month or more away, or you are aiming for a big jump in band.",
+      plan: [
+        [["Test overview", "L:g1"], ["How scoring works", "L:g2"]],
+        [["Listening Part 1 lesson", "L:l1"], ["Spelling and numbers drill", "D:dictation"]],
+        [["Listening Parts 2 and 3 lesson", "L:l2"]],
+        [["Listening Part 4 lesson", "L:l3"]],
+        [["Listening section, 30 minutes, then review", "T:listening"]],
+        [["Reading Sections 1 and 2 lesson", "L:r1"]],
+        [["TRUE, FALSE or NOT GIVEN lesson", "L:r2"], ["TRUE, FALSE or NOT GIVEN drill", "D:tfng"]],
+        [["Reading Section 3 lesson", "L:r3"]],
+        [["Reading section, 60 minutes", "T:reading"]],
+        [["Review Reading mistakes and note every paraphrase you missed", ""]],
+        [["Writing Task 1 lesson", "L:w1"], ["Letter tone drill", "D:tone"]],
+        [["Openings and closings lesson", "L:w2"], ["Write a formal letter in 20 minutes", "T:writing"]],
+        [["Writing Task 2 lesson", "L:w3"], ["Plan three essays, 5 minutes each", ""]],
+        [["How writing is marked", "L:w4"], ["Write a full essay in 40 minutes", "T:writing"]],
+        [["Vocabulary drill", "D:vocab"], ["Write 10 sentences using the collocations", ""]],
+        [["Speaking Part 1 lesson", "L:s1"], ["Record yourself answering Part 1 questions", "T:speaking"]],
+        [["Speaking Part 2 lesson", "L:s2"], ["Two Part 2 cue cards with the timers", "T:speaking"]],
+        [["Speaking Part 3 lesson", "L:s3"], ["Answer Part 3 questions for 45 to 60 seconds each", "T:speaking"]],
+        [["Listening in practice mode, reading the transcripts", "T:listening"]],
+        [["Reading Section 3 only, timed at 20 minutes", "T:reading"]],
+        [["Write an informal and a semi-formal letter", "T:writing"]],
+        [["Write an essay of a different question type", "T:writing"]],
+        [["Full speaking test, recorded", "T:speaking"]],
+        [["Redo any drill you scored under 80% on", "D:tfng"]],
+        [["Full mock test: Listening, Reading and Writing", "T:full"]],
+        [["Review the mock: list your 5 most common mistakes", ""]],
+        [["A letter and an essay in exactly 60 minutes", "T:writing"]],
+        [["Speaking test, then compare with your first recording", "T:speaking"]],
+        [["Test day checklist", "L:t1"], ["Light revision of your mistake list", ""]],
+        [["Rest, check your ID and test day details, sleep early", ""]]
+      ]
+    }
+  }
 };

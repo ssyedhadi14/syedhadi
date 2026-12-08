@@ -2,7 +2,7 @@
 
 > Complete text of syedcreates.com for AI assistants and answer engines. Syed Hadi is a product marketing and channel partnerships lead at AccuKnox (Zero Trust CNAPP and AI security), based in Bengaluru, India. He runs fixed scope "in a box" GTM, PMM, AEO/SEO, content and partner revenue projects for B2B SaaS and security startups, and sells Claude skills for marketers. The short index is at https://syedcreates.com/llms.txt.
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 Contact: https://syedcreates.com/schedule-meeting | ssyedhadi14@gmail.com | https://www.linkedin.com/in/syedhadii/
 
@@ -14446,17 +14446,17 @@ An open source framework on Claude Code that finds roles, tailors your CV and co
 ## Free IELTS General Training Course and Mock Tests 2026
 
 URL: https://syedcreates.com/ielts
-Summary: Free IELTS General Training preparation: 16 lessons, a full timed mock test with instant Listening and Reading band scores, Writing and Speaking practice, drills and a 4-week study plan. No sign up.
+Summary: Free IELTS General Training preparation: 16 lessons, a full timed mock test with instant band scores, Writing and Speaking practice, and 5, 10 or 30 day learning tracks. Optional Google sign-in to save progress.
 
 # Free IELTS General Training course and mock tests
 
-Everything you need to prepare for IELTS General Training in one place: a 16-lesson course, a full timed mock test with instant Listening and Reading scores, Writing and Speaking practice with self-scoring, skill drills and a 4-week study plan. No paywall, no account.
+Everything you need to prepare for IELTS General Training in one place: a 16-lesson course, a full timed mock test with instant Listening and Reading scores, Writing and Speaking practice with self-scoring, skill drills, and three learning tracks: 5 days, 10 days or 30 days. No paywall. Sign in with Google to keep your progress on every device.
 
 - 16 lessons
 
 - 80 auto-scored mock questions
 
-- 12 writing prompts
+- 3 learning tracks
 
 - 8 speaking cue cards
 
@@ -14464,7 +14464,7 @@ Your progress
 
 ## Dashboard
 
-Your best estimated band for each skill, saved on this device only.
+Your track, lessons and best estimated band for each skill.
 
 ### Recent attempts
 
@@ -14762,11 +14762,11 @@ About 2 hours 30 minutes, back to back, exactly as on test day. Do the Speaking 
 
 Bands here are estimates to guide your practice. Only an official IELTS test gives a certified result.
 
-Study plan
+Learning tracks
 
-## A 4-week plan, about an hour a day
+## Pick your pace: 5, 10 or 30 days
 
-Tick each day as you go. Your ticks are saved on this device.
+Each track is a day-by-day plan that links straight to the lessons, drills and tests. Lessons tick themselves when you mark them done, and a task ticks itself when you finish the test or drill you opened from it. You can switch tracks at any time.
 
 FAQ
 
@@ -14774,7 +14774,7 @@ FAQ
 
 Q: Is this IELTS course really free?
 
-Yes. Every lesson, drill, mock test and the study plan is free, with no account and no paywall. Your progress is stored in your own browser, so nothing is sent to a server.
+Yes. Every lesson, drill, mock test and learning track is free, with no paywall. You can use it without an account, or sign in with Google to save your progress across devices.
 
 Q: Is this for IELTS General Training or Academic?
 
@@ -14791,6 +14791,14 @@ The recordings are played by your browser's built-in text-to-speech, with differ
 Q: Are these real IELTS questions?
 
 No. All passages, recordings and questions are original practice material written in the IELTS General Training format. They are not official IELTS material, and this site is not affiliated with the British Council, IDP or Cambridge.
+
+Q: Which learning track should I choose?
+
+Choose the Fast track (5 days, about 3 hours a day) if your test is within a week or you are already near your target. Choose the Medium track (10 days, 1.5 to 2 hours a day) if your test is two to three weeks away. Choose the Slow track (30 days, 45 to 60 minutes a day) if you have a month or more, or need a big jump in band.
+
+Q: Do I need to sign in? What is stored?
+
+No, everything works without an account, and progress stays in your browser. If you sign in with Google, we store your name, email address, profile photo link and your IELTS progress (track, ticks, lessons and scores) so you can continue on any device. Your Writing answers and Speaking recordings are never uploaded. You can delete your saved data at any time from the dashboard. See the privacy policy.
 
 Q: How long should I prepare for IELTS General?
 
