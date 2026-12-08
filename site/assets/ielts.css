@@ -567,3 +567,9 @@ html.ix-gate-on{overflow:hidden}
 .ix-guest-btn .ix-gate-msg{margin:8px 0 0;max-width:280px;font-size:13.5px;color:var(--ink-2)}
 .ix-guest-btn .ix-gate-msg.err{color:#b91c1c}
 [data-theme="dark"] .ix-guest-btn .ix-gate-msg.err{color:#fca5a5}
+
+/* score cards: only the main card is filled when a main card exists */
+.ix-score .ix-score-main small{color:rgba(255,255,255,.88)}
+.ix-score:has(.ix-score-main) > div:first-child:not(.ix-score-main){background:var(--card);border-color:var(--line)}
+.ix-score:has(.ix-score-main) > div:first-child:not(.ix-score-main) span,.ix-score:has(.ix-score-main) > div:first-child:not(.ix-score-main) small{color:var(--ink-3)}
+.ix-score:has(.ix-score-main) > div:first-child:not(.ix-score-main) b{color:var(--ink)}

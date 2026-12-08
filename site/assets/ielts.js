@@ -649,8 +649,8 @@
               stream = s; $("#ix-submit").disabled = false; step = 1; go();
             }).catch(function () {
               $("#ix-submit").disabled = false;
-              alert("Microphone access was not allowed, so this attempt cannot be marked by AI. You can still practise and score yourself. To allow it, click the lock icon in the address bar.");
               step = 1; go();
+              body.insertAdjacentHTML("afterbegin", '<p class="ix-warn" role="alert">Microphone access was not allowed, so this attempt cannot be marked by AI. You can still practise and score yourself at the end. To allow it next time, click the lock icon next to the web address.</p>');
             });
             return;
           }
@@ -758,7 +758,7 @@
     var st = rep.stats || {};
     return '<div class="ix-result ix-ai-rep"><span class="ix-tag ix-tag-ai">AI marked</span><h2>Speaking result</h2>' +
       '<div class="ix-score"><div class="ix-score-main"><span>Speaking band</span><b>' + fmtBand(rep.band) + "</b></div>" +
-      "<div><span>Words spoken</span><b>" + (st.words || 0) + "</b></div><div><span>Words per minute</span><b>" + (st.wpm || "-") + "</b><small>Natural speech is about 120 to 160</small></div><div><span>Filler words</span><b>" + (st.fillers || 0) + "</b><small>um, er, you know</small></div></div>" +
+      "<div><span>Words spoken</span><b>" + (st.words || 0) + "</b></div><div><span>Words per minute</span><b>" + (st.wpm || "-") + "</b><small>Across the whole recording, including pauses</small></div><div><span>Filler words</span><b>" + (st.fillers || 0) + "</b><small>um, er, you know</small></div></div>" +
       critBars(rep.crit || {}, S_NAMES) +
       (rep.summary ? '<p class="ix-ai-sum">' + esc(rep.summary) + "</p>" : "") +
       (rep.strengths && rep.strengths.length ? "<h4>What worked</h4>" + list(rep.strengths, "ix-ai-list ok") : "") +
