@@ -16070,7 +16070,7 @@ Summary: How syedcreates.com and the Just Calculate app handle your data. Calcul
 
 How syedcreates.com and the Just Calculate app handle your data. The calculators run on your device, so the numbers you enter are not sent to any server. Data leaves only when you email yourself a Qums summary or submit a form on the website.
 
-Last updated: 31 October 2026
+Last updated: 8 December 2026
 
 This policy covers syedcreates.com and the Just Calculate app for iPhone and iPad. Both are run by Syed Hadi, Bengaluru, India.
 
@@ -16081,6 +16081,8 @@ This policy covers syedcreates.com and the Just Calculate app for iPhone and iPa
 - No account, no sign in, no ads and no third party tracking inside the app.
 
 - Data leaves your device only when you choose to email yourself a Qums summary or submit a form on the website.
+
+- The free IELTS prep at /ielts works without an account. If you choose to sign in with Google, your name, email address, profile photo link and IELTS progress are stored so you can continue on any device. You can delete them at any time.
 
 ## What stays on your device
 
@@ -16094,6 +16096,20 @@ Website forms. Forms on syedcreates.com (audits, downloads, newsletter) send the
 
 Links you open. Payment details for SabeelMedia, videos and other links open their own websites, which have their own privacy policies. syedcreates.com and Just Calculate never process payments.
 
+## IELTS prep and Google sign-in
+
+Without signing in. Your IELTS learning track, ticks, completed lessons and scores are saved in your browser's local storage on your device. Nothing is sent to a server. Use Reset all progress on the dashboard, or clear your browser data, to remove it.
+
+If you sign in with Google. Sign-in uses Google Identity Services. When you sign in, Google shares your name, email address, profile photo link and a Google account ID with syedcreates.com. These are stored together with your IELTS progress: the learning track you chose and when you started it, the tasks you ticked, the lessons you completed, your drill scores and your estimated test bands with their dates.
+
+What is never uploaded. The letters and essays you type in the Writing test and the audio you record in the Speaking test stay in your browser. Microphone recordings are never sent anywhere.
+
+Where it is kept. Your account record is stored in Cloudflare Workers KV, part of the Cloudflare hosting that runs this site. A session cookie (ix_sid, HttpOnly, 30 days) keeps you signed in and is used for nothing else. The Google sign-in button is loaded from accounts.google.com, so Google's privacy policy applies to that part.
+
+How it is used. Only to save your progress and show it back to you. It is never sold, never shared for marketing, and signing in does not add you to any mailing list. Syed Hadi may look at overall learner numbers, such as how many people are on each track, to improve the course.
+
+Keeping and deleting it. Your record is kept until you delete it. Use Delete my saved data on the /ielts dashboard to remove it immediately, or write to ssyedhadi14@gmail.com. Signing out ends your session but keeps your saved progress for next time.
+
 ## Notifications
 
 If you turn on Qums reminders in the app, they are scheduled on your device. No notification data is sent anywhere.
@@ -16104,7 +16120,7 @@ The app is not directed at children under 13 and does not knowingly collect thei
 
 ## Your choices
 
-To ask for any emailed data to be deleted, write to ssyedhadi14@gmail.com. We reply within 30 days.
+To ask for any emailed data to be deleted, write to ssyedhadi14@gmail.com. We reply within 30 days. If you signed in to the IELTS prep with Google, you can also delete your saved progress yourself, straight away, from the /ielts dashboard.
 
 ## Support
 
@@ -16119,6 +16135,10 @@ No. The calculators run on your device and the numbers you enter are not sent to
 Q: Does the app use accounts, ads or tracking?
 
 No. There is no account, no sign in, no ads and no third party tracking inside the app.
+
+Q: What does the IELTS prep store if I sign in with Google?
+
+Your name, email address, profile photo link and Google account ID, plus your IELTS progress: your learning track, ticked tasks, completed lessons, drill scores and estimated bands. Writing answers and Speaking recordings are never uploaded. You can delete it all from the /ielts dashboard at any time.
 
 Q: How do I delete my data?
 
