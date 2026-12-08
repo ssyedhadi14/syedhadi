@@ -183,6 +183,8 @@ KW = {
                    ["PTE Academic", "PTE Core", "TEF Canada", "IELTS General", "IELTS", "PTE"]),
     "ielts": ("free IELTS General Training course", ["IELTS mock test free", "IELTS General practice test", "IELTS band score"], "career",
                    ["IELTS mock test", "IELTS practice test", "free IELTS course"]),
+    "tef": ("TEF Canada preparation", ["TEF Canada NCLC 7", "TEF Canada score", "TEF Canada cheat sheet"], "career",
+                   ["TEF Canada", "NCLC 7", "TEF Canada preparation"]),
     "canada": ("Canada IT jobs", ["tech jobs in Canada", "move to Canada for IT", "Canada provinces for tech"], "career",
                    ["Canada", "IT jobs in Canada", "tech jobs in Canada"]),
     "interview-prep": ("interview preparation", ["PMM interview questions", "AI mock interview", "resume builder"], "career",

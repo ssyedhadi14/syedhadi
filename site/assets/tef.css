@@ -1,0 +1,59 @@
+/*
+ * Created by: Claude (for Syed Hadi)
+ * Date: 2026-12-09
+ * Purpose: Extra styles for /tef on top of ielts.css: NCLC table highlight, score checker, module cards,
+ *          French phrase and trap lists, official links.
+ * Owner: Syed Hadi (syedcreates.com)
+ */
+.tf-nclc td,.tf-nclc th{white-space:nowrap}
+.tf-nclc tr.tf-hl th,.tf-nclc tr.tf-hl td{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.tf-nclc tr.tf-hl th{box-shadow:inset 3px 0 0 var(--ix-fill,var(--accent))}
+
+.tf-check{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.tf-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tf-in{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tf-in span b{display:block;font:700 16px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.tf-in span small{font-size:13px;color:var(--ink-3)}
+.tf-in input{font:600 18px "JetBrains Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box}
+.tf-in input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.tf-in input[aria-invalid="true"]{border-color:#dc2626}
+.tf-out{display:block;min-height:20px;font-size:13.5px;color:var(--ink-2)}
+.tf-out b{margin-right:6px;color:var(--ink)}
+.tf-ok b{color:#15803d}
+.tf-gap b{color:#b45309}
+.tf-bad{color:#dc2626}
+.tf-sum{position:sticky;top:120px;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.tf-sum b{font:700 18px/1.3 "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.tf-sum span{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.tf-sum-ok{border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.tf-sum-gap{border-color:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.15)}
+
+.tf-mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tf-mod{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.tf-mod .ix-tag{align-self:flex-start}
+.tf-mod h3{margin:0;font:700 20px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.tf-mod h3 small{font:500 14px Inter,sans-serif;color:var(--ink-3);margin-left:6px}
+.tf-mod p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.tf-mod .ix-mini{margin:0;display:grid;gap:4px}
+.tf-need b{color:var(--ink)}
+.ix-link{align-self:flex-start;margin-top:auto;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none}
+.ix-link::after{content:" \2192"}
+.ix-link:hover{text-decoration:underline}
+
+.tf-fr li::before{content:"\203A";font-size:16px;line-height:1.2}
+.tf-no li::before{content:"\2715";color:#dc2626}
+
+.tf-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tf-links a{display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;transition:border-color .2s,transform .2s}
+.tf-links a:hover,.tf-links a:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.tf-links b{font-size:15px;color:var(--ink)}
+.tf-links small{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+
+@media (max-width:900px){
+  .tf-check{grid-template-columns:1fr}
+  .tf-sum{position:static}
+  .tf-mods{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .tf-fields{grid-template-columns:1fr}
+}
