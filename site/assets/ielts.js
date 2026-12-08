@@ -701,3 +701,35 @@
   window.IX_APP = { load: load, setMem: function (m) { mem = m; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} renderTracks(); renderDash(); } };
   renderTracks(); renderDash(); voices();
 })();
+
+/* ---------- resources: skill tabs + click-to-play YouTube ---------- */
+(function () {
+  var tabs = document.querySelectorAll(".ix-res-tabs [data-res]");
+  function show(id) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-res") === id ? "true" : "false"); });
+    document.querySelectorAll(".ix-res-panel").forEach(function (p) { p.hidden = p.id !== "res-" + id; });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t.getAttribute("data-res")); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      n.focus(); show(n.getAttribute("data-res"));
+    });
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".ix-yt[data-yt]"); if (!b) return;
+    var id = b.getAttribute("data-yt"); if (!/^[\w-]{11}$/.test(id)) return;
+    var media = b.querySelector(".ix-yt-media"), f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    f.title = b.querySelector(".ix-yt-t").textContent;
+    f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    var wrap = document.createElement("div"); wrap.className = "ix-yt ix-yt-on";
+    media.innerHTML = ""; media.appendChild(f);
+    wrap.appendChild(media);
+    Array.prototype.slice.call(b.children).forEach(function (c) { if (c !== media) wrap.appendChild(c); });
+    b.replaceWith(wrap);
+    if (typeof gtag === "function") try { gtag("event", "ielts_video", { video: id }); } catch (x) {}
+  });
+})();

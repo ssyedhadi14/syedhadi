@@ -19,8 +19,8 @@ TITLE = "Free IELTS General Training Course and Mock Tests 2026"
 DESC = ("Free IELTS General Training preparation: 16 lessons, a full timed mock test with instant band scores, "
         "Writing and Speaking practice, and 5, 10 or 30 day learning tracks. Optional Google sign-in to save progress.")
 OG_IMG = "https://syedcreates.com/img/covers/og/ielts.jpg"
-CSS_V = "20261208a"
-JS_V = "20261208a"
+CSS_V = "20261208b"
+JS_V = "20261208b"
 
 FAQ = [
     ("Is this IELTS course really free?", "Yes. Every lesson, drill, mock test and learning track is free, with no paywall. You can use it without an account, or sign in with Google to save your progress across devices."),
