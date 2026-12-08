@@ -14446,11 +14446,19 @@ An open source framework on Claude Code that finds roles, tailors your CV and co
 ## Free IELTS General Training Course and Mock Tests 2026
 
 URL: https://syedcreates.com/ielts
-Summary: Free IELTS General Training preparation: 16 lessons, a full timed mock test with instant band scores, Writing and Speaking practice, and 5, 10 or 30 day learning tracks. Optional Google sign-in to save progress.
+Summary: Free IELTS General Training course: 16 lessons, timed mock tests with instant band scores, band 9 tips, videos and 5, 10 or 30 day study plans.
 
 # Free IELTS General Training course and mock tests
 
-Everything you need to prepare for IELTS General Training in one place: a 16-lesson course, a full timed mock test with instant Listening and Reading scores, Writing and Speaking practice with self-scoring, skill drills, and three learning tracks: 5 days, 10 days or 30 days. No paywall. Sign in with Google to keep your progress on every device.
+A free course for IELTS General Training: 16 short lessons, timed mock tests with instant band scores, videos and band 9 tips for every skill, and a 5, 10 or 30 day plan. No paywall and no sign up. Sign in with Google only if you want your progress on every device.
+
+- 1 Find your level Take a 30 minute Listening test and get a band straight away.
+
+- 2 Pick a plan 5, 10 or 30 days, depending on when your test is. Choose a plan
+
+- 3 Practise daily Lessons, videos and drills. Your progress saves itself. Open resources
+
+Ready for the real thing?
 
 - 16 lessons
 
@@ -14462,13 +14470,131 @@ Everything you need to prepare for IELTS General Training in one place: a 16-les
 
 Your progress
 
-## Dashboard
+## My progress
 
 Your track, lessons and best estimated band for each skill.
 
 ### Recent attempts
 
 - No attempts yet.
+
+Key facts
+
+## IELTS General Training at a glance
+
+The short answers people search for most, with the official numbers.
+
+### What is IELTS General Training?
+
+IELTS General Training is the English test most people take to work or migrate to an English-speaking country, including Canada, Australia, New Zealand and the UK. It tests Listening, Reading, Writing and Speaking, and gives a band from 0 to 9 for each skill and overall.
+
+### How long is the test?
+
+2 hours and 45 minutes. Listening, Reading and Writing are taken together with no break; Speaking can be on the same day or within 7 days.
+
+Part
+
+Time
+
+What you do
+
+Listening
+
+30 min (+10 min to transfer answers on paper)
+
+40 questions, 4 recordings
+
+Reading
+
+60 min
+
+40 questions, 3 sections of everyday and workplace texts
+
+Writing
+
+Task 1 letter (150+ words), Task 2 essay (250+ words)
+
+Speaking
+
+11 to 14 min
+
+3 parts, face to face with an examiner
+
+### How is the overall band calculated?
+
+It is the average of your four skill bands, rounded to the nearest half band. An average of 6.25 becomes 6.5, 6.75 becomes 7.0, and 6.125 becomes 6.0.
+
+In Writing, Task 2 (the essay) counts twice as much as Task 1 (the letter).
+
+### How many correct answers for each band?
+
+About 30 out of 40 in Listening and about 35 out of 40 in General Training Reading give band 7. Band 9 needs 39 or 40 in Listening and 40 in General Training Reading.
+
+Correct out of 40
+
+Band
+
+39 to 40
+
+9
+
+37 to 38
+
+8.5
+
+35 to 36
+
+8
+
+32 to 34
+
+7.5
+
+30 to 31
+
+7
+
+26 to 29
+
+6.5
+
+23 to 25
+
+6
+
+18 to 22
+
+5.5
+
+16 to 17
+
+5
+
+13 to 15
+
+4.5
+
+10 to 12
+
+4
+
+40
+
+39
+
+36
+
+35
+
+27 to 29
+
+23 to 26
+
+19 to 22
+
+15 to 18
+
+Bands 5, 6, 7 and 8 in Listening (16, 23, 30, 35) and bands 4 to 7 in General Training Reading (15, 23, 30, 35) are the official averages published by IELTS. The other rows are the usual conversions; the exact mark varies a little between test versions. Our mock tests use these tables.
 
 The course
 
@@ -14482,31 +14608,13 @@ Q: Test overview: what IELTS General Training looks like
 
 IELTS General Training is used for migration to countries such as Canada, Australia, New Zealand and the UK, for work, and for training below degree level. It has four parts. Listening and Speaking are the same as in IELTS Academic; Reading and Writing are different.
 
-Part
-
-Time
-
-What you do
-
-Listening
-
 30 min
 
 4 recordings, 40 questions. You hear each recording once.
 
-Reading
-
-60 min
-
 3 sections, 40 questions: everyday notices, workplace texts, one longer general text.
 
-Writing
-
 Task 1: a letter of at least 150 words. Task 2: an essay of at least 250 words.
-
-Speaking
-
-11 to 14 min
 
 A face-to-face interview in 3 parts with an examiner.
 
@@ -14516,7 +14624,7 @@ Q: How scoring works and what band you need
 
 Each part gets a band from 0 to 9, in half bands. Your overall band is the average of the four, rounded to the nearest half band. An average ending in.25 rounds up to.5, and one ending in.75 rounds up to the next whole band. So 6.25 becomes 6.5 and 6.75 becomes 7.
 
-Listening and Reading are marked out of 40 and converted to a band. As a rough guide, about 30 correct in Listening is band 7, and about 34 correct in General Training Reading is band 7. General Training Reading needs more correct answers than Academic for the same band because the texts are easier.
+Listening and Reading are marked out of 40 and converted to a band. As a rough guide, about 30 correct in Listening is band 7, and about 35 correct in General Training Reading is band 7 (the official averages; the exact mark varies a little between test versions). General Training Reading needs more correct answers than Academic for the same band because the texts are easier.
 
 Writing and Speaking are marked by trained examiners against four criteria each. In Writing, Task 2 counts for twice as much as Task 1.
 
@@ -14948,35 +15056,55 @@ FAQ
 
 Q: Is this IELTS course really free?
 
-Yes. Every lesson, drill, mock test and learning track is free, with no paywall. You can use it without an account, or sign in with Google to save your progress across devices.
+Yes. Every lesson, drill, mock test, video list and learning track is free, with no paywall. You can use it without an account, or sign in with Google to save your progress across devices.
+
+Q: What is the difference between IELTS General Training and IELTS Academic?
+
+Listening and Speaking are the same in both tests. Reading and Writing differ: General Training Reading uses everyday and workplace texts, and Writing Task 1 is a letter instead of a graph description. Because the texts are easier, General Training Reading needs more correct answers for the same band.
+
+Q: How long is the IELTS General Training test?
+
+2 hours and 45 minutes in total: Listening 30 minutes, Reading 60 minutes, Writing 60 minutes and Speaking 11 to 14 minutes. Listening, Reading and Writing are taken together with no break. Speaking can be on the same day or within 7 days, depending on the test centre.
+
+Q: How is the IELTS overall band score calculated?
+
+Your overall band is the average of your four skill bands, rounded to the nearest half band. An average ending in.25 rounds up to the next half band and one ending in.75 rounds up to the next whole band, so 6.25 becomes 6.5, 6.75 becomes 7.0 and 6.125 becomes 6.0.
+
+Q: How many correct answers do I need for band 7 in IELTS General Training?
+
+On average, about 30 out of 40 in Listening and about 35 out of 40 in General Training Reading give band 7. These are the official averages; the exact mark varies slightly between test versions. Writing and Speaking are marked by examiners against four criteria each.
+
+Q: How can I get band 9 in IELTS General Training?
+
+Band 9 needs 39 or 40 correct in Listening, 40 in General Training Reading, and near-perfect accuracy in Writing and Speaking. The Resources section on this page has free videos, band 9 tips, smart tricks and a short action plan for each skill, linked to timed mock tests so you can practise under real conditions.
 
 Q: Is this for IELTS General Training or Academic?
 
 It is built for General Training, the version most people take for migration and work. The Listening and Speaking practice also suits Academic candidates, because those parts are identical in both tests.
 
-Q: How accurate is the band score?
+Q: How accurate is the band score on this site?
 
-Listening and Reading bands use common raw-score conversions, so they are a reasonable estimate. Writing and Speaking bands come from your own self-assessment against the four official criteria, so treat them as a guide and ask a teacher or a strong English speaker to check your work too.
+Listening and Reading bands use the published raw-score conversions, so they are a reasonable estimate. Writing and Speaking bands come from your own self-assessment against the four official criteria, so treat them as a guide. Only an official IELTS test gives a certified result.
 
 Q: How does the Listening audio work?
 
-The recordings are played by your browser's built-in text-to-speech, with different voices for different speakers. It works best in Chrome, Edge and Safari. In test mode each part plays once, like the real test; switch on practice mode to replay.
+The recordings are played by your browser's built-in text-to-speech, with different voices for different speakers. In test mode each part plays once, like the real test; practice mode lets you replay.
 
 Q: Are these real IELTS questions?
 
-No. All passages, recordings and questions are original practice material written in the IELTS General Training format. They are not official IELTS material, and this site is not affiliated with the British Council, IDP or Cambridge.
+No. All passages, recordings and questions are original practice material written in the IELTS General Training format. This site is not affiliated with the British Council, IDP or Cambridge.
 
 Q: Which learning track should I choose?
 
-Choose the Fast track (5 days, about 3 hours a day) if your test is within a week or you are already near your target. Choose the Medium track (10 days, 1.5 to 2 hours a day) if your test is two to three weeks away. Choose the Slow track (30 days, 45 to 60 minutes a day) if you have a month or more, or need a big jump in band.
+Choose the Fast track (5 days, about 3 hours a day) if your test is within a week, the Medium track (10 days, 1.5 to 2 hours a day) if it is two to three weeks away, or the Slow track (30 days, 45 to 60 minutes a day) if you have a month or more.
 
 Q: Do I need to sign in? What is stored?
 
-No, everything works without an account, and progress stays in your browser. If you sign in with Google, we store your name, email address, profile photo link and your IELTS progress (track, ticks, lessons and scores) so you can continue on any device. Your Writing answers and Speaking recordings are never uploaded. You can delete your saved data at any time from the dashboard. See the privacy policy.
+No. Everything works without an account and progress stays in your browser. If you sign in with Google, your name, email, profile photo link and IELTS progress are stored so you can continue on any device. Writing answers and Speaking recordings are never uploaded, and you can delete your saved data at any time.
 
-Q: How long should I prepare for IELTS General?
+Q: How long should I prepare for IELTS General Training?
 
-If your English is around band 6 already, four weeks of daily practice with the study plan is usually enough to get used to the format and gain half a band to a band. If you need a big jump, plan for two to three months.
+If your English is around band 6 already, four weeks of daily practice is usually enough to get used to the format and gain half a band to a band. For a bigger jump, plan for two to three months.
 
 Planning a move? See the PTE, IELTS General and TEF Canada guide and the Australia PR and Canada CRS calculator.
 

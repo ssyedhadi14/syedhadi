@@ -24,7 +24,7 @@
 
   /* ---------- scoring ---------- */
   var L_TABLE = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [1, 2], [0, 0]];
-  var R_TABLE = [[40, 9], [39, 8.5], [37, 8], [36, 7.5], [34, 7], [32, 6.5], [30, 6], [27, 5.5], [23, 5], [19, 4.5], [15, 4], [12, 3.5], [9, 3], [6, 2.5], [1, 2], [0, 0]];
+  var R_TABLE = [[40, 9], [39, 8.5], [37, 8], [36, 7.5], [35, 7], [32, 6.5], [30, 6], [27, 5.5], [23, 5], [19, 4.5], [15, 4], [12, 3.5], [9, 3], [6, 2.5], [1, 2], [0, 0]];
   function toBand(raw, table, outOf) {
     var scaled = outOf && outOf !== 40 ? Math.round(raw * 40 / outOf) : raw;
     for (var i = 0; i < table.length; i++) if (scaled >= table[i][0]) return table[i][1];
@@ -706,10 +706,11 @@
 (function () {
   var tabs = document.querySelectorAll(".ix-res-tabs [data-res]");
   function show(id) {
-    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-res") === id ? "true" : "false"); });
+    tabs.forEach(function (t) { var on = t.getAttribute("data-res") === id; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; });
     document.querySelectorAll(".ix-res-panel").forEach(function (p) { p.hidden = p.id !== "res-" + id; });
   }
   tabs.forEach(function (t, i) {
+    t.tabIndex = i ? -1 : 0;
     t.addEventListener("click", function () { show(t.getAttribute("data-res")); });
     t.addEventListener("keydown", function (e) {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -732,4 +733,35 @@
     b.replaceWith(wrap);
     if (typeof gtag === "function") try { gtag("event", "ielts_video", { video: id }); } catch (x) {}
   });
+})();
+
+/* ---------- section tabs: highlight current section, back to top ---------- */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".ix-tabs nav a[href^='#']"));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  var nav = document.querySelector(".ix-tabs nav"), current = null;
+  function mark() {
+    var y = window.scrollY + 160, idx = -1;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top + window.scrollY <= y) idx = i; });
+    if (idx === current) return; current = idx;
+    links.forEach(function (a, i) { if (i === idx) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    var a = links[idx];
+    if (a && nav && nav.scrollWidth > nav.clientWidth) {
+      var l = a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2;
+      try { nav.scrollTo({ left: l, behavior: "smooth" }); } catch (e) { nav.scrollLeft = l; }
+    }
+  }
+  var top = document.createElement("button");
+  top.type = "button"; top.className = "ix-top"; top.setAttribute("aria-label", "Back to top");
+  top.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); var h = document.querySelector("h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } });
+  document.body.appendChild(top);
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { ticking = false; mark(); top.classList.toggle("on", window.scrollY > 1200); });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
 })();
