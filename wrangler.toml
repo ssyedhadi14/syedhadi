@@ -13,6 +13,17 @@ compatibility_flags = ["nodejs_compat"]
 binding = "CR_KV"
 id = "deba0bdde3a34bc0975a8688eb20230f"
 
+# Paywall for /ielts and /tef (see functions/api/ielts/[[path]].js). Product ids are public, not secrets.
+# The paywall switches on only once the POLAR_ACCESS_TOKEN secret is added in the Pages dashboard.
+# Polar org "Syed Hadi": both products are one-time, USD 1.19 default plus INR 99.
+[vars]
+POLAR_PRODUCT_IELTS = "ead09448-1250-4de0-9d80-6fd623b838f6"
+POLAR_PRODUCT_TEF = "dedd0728-cd22-4789-9175-93a751a30016"
+PAYWALL_PRICE = "99"
+PAYWALL_MRP = "399"
+PAYWALL_CURRENCY = "₹"
+PAYWALL_FREE_EMAILS = "ssyedhadi14@gmail.com"
+
 # Workers AI for the interview prep chatbot (/api/interview-coach). No key needed, uses the account's Workers AI allowance.
 [ai]
 binding = "AI"
