@@ -24,6 +24,19 @@
 //   GET    /api/ielts/coach   POST /api/ielts/coach         last or fresh AI coach summary of the whole history
 //   All routes except config and login need a signed-in session. AI routes have per-learner daily limits.
 //
+// Paywall (added 2026-12-09). One-time ₹99 unlock per exam (ielts, tef), paid through Polar like /skill-pack.
+//   GET    /api/ielts/pay/config               -> { enabled, price, mrp, currency } per product (public)
+//   GET    /api/ielts/pay/status?product=ielts -> { enabled, paid }          (signed in)
+//   POST   /api/ielts/pay/checkout { product } -> { url }  creates a Polar checkout tied to the Google account
+//   POST   /api/ielts/pay/verify { product, checkoutId? } -> { paid }  confirms with Polar, stores the unlock
+//   The paywall stays OFF for a product until POLAR_ACCESS_TOKEN and its POLAR_PRODUCT_<EXAM> id are set, so
+//   deploying this changes nothing until Polar is configured. When ON, IELTS AI marking also needs the unlock.
+//   Variables: POLAR_ACCESS_TOKEN (secret, Polar org access token with checkouts:write, checkouts:read)
+//              POLAR_PRODUCT_IELTS, POLAR_PRODUCT_TEF (Polar product ids), POLAR_SERVER=sandbox (optional, for tests)
+//              PAYWALL_PRICE (default 99), PAYWALL_MRP (default 399), PAYWALL_CURRENCY (default ₹)
+//              PAYWALL_FREE_EMAILS (optional, comma separated Google emails that always have access)
+//   KV: pay:<exam>:<googleSub> -> { checkoutId, email, date }   pay:pending:<exam>:<googleSub> -> [checkoutIds]
+//
 // Bindings and variables (wrangler.toml / Pages dashboard)
 //   CR_KV               KV namespace (shared, keys prefixed "ielts:")
 //   GOOGLE_CLIENT_ID    OAuth 2.0 Web client id from Google Cloud Console (public value)
@@ -193,6 +206,44 @@ async function saveReport(env, sub, report) {
   await env.CR_KV.put(`ielts:r:${sub}:${id}`, JSON.stringify(report), { metadata: { skill: report.skill, band: report.band ?? null, date: report.date } });
   return report;
 }
+/* ---------- paywall (Polar) ---------- */
+const EXAMS = { ielts: 'IELTS', tef: 'TEF Canada' };
+const polarBase = (env) => (env.POLAR_SERVER === 'sandbox' ? 'https://sandbox-api.polar.sh' : 'https://api.polar.sh');
+const productIdOf = (env, exam) => env['POLAR_PRODUCT_' + exam.toUpperCase()] || '';
+const payEnabled = (env, exam) => !!(EXAMS[exam] && env.POLAR_ACCESS_TOKEN && productIdOf(env, exam));
+function payInfo(env, exam) {
+  return { enabled: payEnabled(env, exam), price: Number(env.PAYWALL_PRICE) || 99, mrp: Number(env.PAYWALL_MRP) || 399, currency: env.PAYWALL_CURRENCY || '₹' };
+}
+function freeEmail(env, email) {
+  const list = String(env.PAYWALL_FREE_EMAILS || '').toLowerCase().split(',').map((s) => s.trim()).filter(Boolean);
+  return !!email && list.includes(String(email).toLowerCase());
+}
+async function polar(env, path, opts = {}) {
+  const r = await fetch(polarBase(env) + path, {
+    ...opts,
+    headers: { Authorization: 'Bearer ' + env.POLAR_ACCESS_TOKEN, 'Content-Type': 'application/json', Accept: 'application/json', ...(opts.headers || {}) },
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error('Polar ' + r.status); e.status = r.status; e.body = j; throw e; }
+  return j;
+}
+async function hasPaid(env, exam, u) {
+  if (!payEnabled(env, exam)) return true;
+  if (freeEmail(env, u.email)) return true;
+  return !!(await env.CR_KV.get(`pay:${exam}:${u.sub}`));
+}
+// A checkout unlocks the exam only if Polar says it succeeded, it is for this exam's product and it was started
+// by this same Google account (metadata set server-side when the checkout was created).
+async function confirmCheckout(env, exam, u, checkoutId) {
+  if (!/^[A-Za-z0-9_-]{8,80}$/.test(String(checkoutId || ''))) return false;
+  const c = await polar(env, '/v1/checkouts/' + encodeURIComponent(checkoutId));
+  const pid = productIdOf(env, exam);
+  const forProduct = c.product_id === pid || (Array.isArray(c.products) && c.products.some((p) => p && p.id === pid));
+  if (c.status !== 'succeeded' || !forProduct || !c.metadata || c.metadata.sub !== u.sub || c.metadata.exam !== exam) return false;
+  await env.CR_KV.put(`pay:${exam}:${u.sub}`, JSON.stringify({ checkoutId, email: u.email, date: Date.now() }));
+  return true;
+}
+
 const aiDown = (e) => json(503, { ok: false, error: (e && e.message) || 'AI marking is not available right now.', fallback: true });
 const capText = (t, n) => String(t || '').slice(0, n);
 
@@ -296,6 +347,56 @@ export async function onRequest(context) {
       return json(405, { ok: false });
     }
 
+    /* ---------- paywall ---------- */
+    if (route === 'pay/config' && method === 'GET') {
+      return json(200, { ok: true, ielts: payInfo(env, 'ielts'), tef: payInfo(env, 'tef') }, { 'Cache-Control': 'public, max-age=60' });
+    }
+    if (route.startsWith('pay/')) {
+      const u = await sessionUser(request, env);
+      if (!u) return json(401, { ok: false, error: 'Please sign in with Google first.' });
+      const body = method === 'POST' ? await request.json().catch(() => ({})) : {};
+      const exam = String(body.product || new URL(request.url).searchParams.get('product') || '');
+      if (!EXAMS[exam]) return json(400, { ok: false, error: 'Unknown product' });
+      const info = payInfo(env, exam);
+
+      if (route === 'pay/status' && method === 'GET') {
+        return json(200, { ok: true, ...info, paid: await hasPaid(env, exam, u) });
+      }
+      if (route === 'pay/checkout' && method === 'POST') {
+        if (!info.enabled) return json(200, { ok: true, paid: true });
+        if (await hasPaid(env, exam, u)) return json(200, { ok: true, paid: true });
+        const origin = new URL(request.url).origin;
+        let c;
+        try {
+          c = await polar(env, '/v1/checkouts/', {
+            method: 'POST',
+            body: JSON.stringify({
+              products: [productIdOf(env, exam)],
+              success_url: `${origin}/${exam}?checkout_id={CHECKOUT_ID}`,
+              customer_email: u.email || undefined,
+              customer_name: u.name || undefined,
+              metadata: { sub: u.sub, exam },
+            }),
+          });
+        } catch (e) { return json(502, { ok: false, error: 'Checkout could not start. Please try again in a minute.' }); }
+        const pkey = `pay:pending:${exam}:${u.sub}`;
+        const pend = ((await env.CR_KV.get(pkey, 'json')) || []).concat(c.id).slice(-10);
+        await env.CR_KV.put(pkey, JSON.stringify(pend), { expirationTtl: 60 * 60 * 24 * 30 });
+        return json(200, { ok: true, url: c.url });
+      }
+      if (route === 'pay/verify' && method === 'POST') {
+        if (await hasPaid(env, exam, u)) return json(200, { ok: true, paid: true });
+        // Check the checkout from the return URL, else any checkout this account started in the last 30 days.
+        const pend = (await env.CR_KV.get(`pay:pending:${exam}:${u.sub}`, 'json')) || [];
+        const ids = [...new Set([body.checkoutId, ...pend.slice().reverse()].filter(Boolean))].slice(0, 10);
+        for (const id of ids) {
+          try { if (await confirmCheckout(env, exam, u, id)) return json(200, { ok: true, paid: true }); } catch (e) { /* try the next one */ }
+        }
+        return json(200, { ok: true, paid: false });
+      }
+      return json(404, { ok: false, error: 'Not found' });
+    }
+
     if (route === 'admin' && method === 'GET') {
       const k = request.headers.get('x-admin-key'); // header only, so the key never lands in URLs or logs
       if (!env.IELTS_ADMIN_KEY || !k || k !== env.IELTS_ADMIN_KEY) return json(404, { ok: false });
@@ -323,6 +424,7 @@ export async function onRequest(context) {
     if (aiRoute) {
       const u = await sessionUser(request, env);
       if (!u) return json(401, { ok: false, error: 'Please sign in with Google first.' });
+      if (!(await hasPaid(env, 'ielts', u))) return json(402, { ok: false, paywall: true, error: 'Unlock the full IELTS course to use AI marking.' });
 
       if (route.startsWith('report/') && method === 'GET') {
         const id = route.slice(7);

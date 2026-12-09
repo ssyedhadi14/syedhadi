@@ -300,6 +300,8 @@
   });
   new MutationObserver(function () { if (!st.user && st.gsiReady) drawButton(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   window.addEventListener("pagehide", function () { if (st.dirty && st.user) push(true); });
+  // Used by exam-paywall.js: run fn once signed in.
+  window.TF_CLOUD = { require: function (fn) { if (st.user) fn(); else openGate(fn); }, signedIn: function () { return !!st.user; } };
 
   render();
   api("config").then(function (j) {
