@@ -78,9 +78,25 @@
 
     bar = document.createElement("div");
     bar.className = "pw-bar"; bar.hidden = true;
-    bar.innerHTML = '<span><b>Limited time:</b> <s>' + money(st.info.mrp) + '</s> <b class="pw-bar-p">' + money(st.info.price) + '</b> for the full ' + (EXAM === "tef" ? "TEF Canada kit" : "IELTS course") + '</span><button type="button" class="btn ix-btn-main" data-pw-buy>Unlock now</button>';
+    bar.innerHTML = '<span><b>Limited time:</b> <s>' + money(st.info.mrp) + '</s> <b class="pw-bar-p">' + money(st.info.price) + '</b> <span class="pw-bar-long">for the full ' + (EXAM === "tef" ? "TEF Canada kit" : "IELTS course") + '</span></span><button type="button" class="btn ix-btn-main" data-pw-buy>Unlock now</button>';
     document.body.appendChild(bar);
-    window.addEventListener("scroll", function () { if (!st.paid) bar.hidden = window.scrollY < 700; }, { passive: true });
+    // Show the bar only when no other unlock button is on screen, so it never doubles up or covers one.
+    var seen = new Set();
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+        barState();
+      });
+      io.observe(card);
+      [].forEach.call(document.querySelectorAll(".pw-veil-card"), function (v) { io.observe(v); });
+    }
+    window.addEventListener("scroll", barState, { passive: true });
+    function barState() {
+      var show = !st.paid && window.scrollY > 500 && seen.size === 0;
+      bar.hidden = !show;
+      root.classList.toggle("pw-bar-on", show);
+    }
+    st.barState = barState;
   }
   function msg(t, err) {
     var m = card && card.querySelector(".pw-msg"); if (!m) return;
@@ -93,7 +109,7 @@
     card.querySelector(".pw-left").hidden = st.paid;
     card.querySelector(".pw-right").hidden = st.paid;
     card.querySelector(".pw-done").hidden = !st.paid;
-    if (st.paid) bar.hidden = true;
+    if (st.barState) st.barState();
     [].forEach.call(document.querySelectorAll("[data-pw-buy]"), function (b) { b.disabled = st.busy; });
     // Keep locked content out of keyboard and screen reader reach.
     LOCK.forEach(function (id) {
@@ -132,9 +148,24 @@
       msg(checkoutId ? "We could not confirm the payment yet. If you were charged, tap Restore access in a minute or email ssyedhadi14@gmail.com." : "No purchase found on this Google account. Signed in with a different email at checkout? Email ssyedhadi14@gmail.com.", true);
     }).catch(function () { st.busy = false; render(); msg("Could not check right now. Please try again.", true); });
   }
+  // The shared sign-in dialog says "Free"; when it opens from the paywall, say what happens next instead.
+  function relabel() {
+    var g = document.querySelector(".ix-gate"); if (!g || g.hidden) return;
+    var tag = g.querySelector(".ix-tag"), h = g.querySelector("h2"), p = g.querySelector("h2 + p");
+    if (!g._pw) g._pw = { tag: tag && tag.textContent, h: h && h.textContent, p: p && p.textContent };
+    if (tag) tag.textContent = "Step 1 of 2";
+    if (h) h.textContent = "Sign in, then unlock for " + money(st.info.price);
+    if (p) p.textContent = "Your purchase is saved to your Google account, so you keep full access on any device.";
+    var mo = new MutationObserver(function () {
+      if (!g.hidden) return;
+      mo.disconnect();
+      if (g._pw) { if (tag) tag.textContent = g._pw.tag; if (h) h.textContent = g._pw.h; if (p) p.textContent = g._pw.p; g._pw = null; }
+    });
+    mo.observe(g, { attributes: true, attributeFilter: ["hidden"] });
+  }
   function needSignIn(fn) {
     var c = cloud();
-    if (c && c.require) { c.require(fn); return; }
+    if (c && c.require) { c.require(fn); setTimeout(relabel, 0); return; }
     var d = document.getElementById("dashboard"); if (d) d.scrollIntoView({ behavior: "smooth" });
     msg("Sign in with Google first, then tap unlock.", true);
   }
