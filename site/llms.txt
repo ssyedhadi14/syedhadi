@@ -155,6 +155,9 @@ Last updated: 2026-12-11. Every public page of the site is listed below with its
 - [About Syed Hadi, Product Marketing Lead](https://syedcreates.com/about): Syed Hadi leads product marketing and channel partnerships at AccuKnox. Services, GTM journey since 2021 and how he builds strategy with AI.
 - [Syed Hadi | GTM and Growth Consultant for B2B SaaS](https://syedcreates.com/): GTM, growth, product marketing and partner programs for B2B SaaS and security startups. Fixed scope 30, 45 or 90 day builds. Book a free 30 minute call.
 
+## Other pages
+- [Shia Islamic Laws by Sistani: Read Online, Made Simple](https://syedcreates.com/shia-laws): Read Ayatollah Sistani's Islamic Laws (4th edition, 2023) online or as a PDF, with a plain English chapter map, key terms explained and common questions.
+
 ## Good to know
 - Free website and GTM audit: request it on any service page at #free-audit. A short Loom walkthrough with the three changes to make first, usually within two working days.
 - Claude skills install: upload the zip in Claude settings, or copy the folder to ~/.claude/skills for Claude Code. Details at https://syedcreates.com/skill-pack#install

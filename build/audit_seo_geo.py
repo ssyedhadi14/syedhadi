@@ -21,7 +21,7 @@ SERVICE = {"gtm-in-a-box", "growth-in-a-box", "pmm-in-a-box", "gtm-pmm-in-a-box"
            "growth-marketing-consultant-dubai", "gtm-consultant-bengaluru", "product-marketing-consultant-india",
            "referral-partners", "schedule-meeting"}
 SKIP = {"404", "skill-pack-thanks", "thanks"}
-NO_CTA = {"privacy", "adventure", "qums", "skill-pack", "parents"}
+NO_CTA = {"privacy", "adventure", "qums", "shia-laws", "skill-pack", "parents"}
 
 
 def slug_of(path):

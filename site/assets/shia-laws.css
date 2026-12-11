@@ -1,0 +1,84 @@
+/* shia-laws.css: /shia-laws reading guide for Ayatollah Sistani's Islamic Laws. 2026-12-11 */
+.sl-hero .sl-kick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.sl-hero .sl-kick span{font:600 12px Inter,sans-serif;padding:6px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.sl-by{font-size:14px;color:var(--ink-3);margin-top:6px}
+.sl-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sl-ghost{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.sl-sec{padding:64px 0}
+.sl-alt{background:var(--bg-soft)}
+.sl-sub{color:var(--ink-2);max-width:760px}
+
+/* viewer */
+.sl-viewer{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.sl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sl-book{display:flex;align-items:center;gap:10px;min-width:0}
+.sl-book b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-book small{display:block;color:var(--ink-3);font-size:12px}
+.sl-ico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.sl-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sl-actions a,.sl-actions button{font:600 13px Inter,sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.sl-actions a:hover,.sl-actions button:hover{border-color:var(--accent);color:var(--accent)}
+.sl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sl-seg button{border:0;border-radius:0;padding:8px 10px}
+.sl-seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.sl-frame{position:relative;height:min(85vh,1000px);background:var(--bg-soft)}
+.sl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sl-load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--ink-2);padding:24px}
+.sl-load[hidden]{display:none}
+.sl-help{font-size:13px;color:var(--ink-3);padding:10px 14px;border-top:1px solid var(--line);margin:0}
+
+/* start here */
+.sl-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s;list-style:none;padding:0;margin:24px 0 0}
+.sl-steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.sl-steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;margin-bottom:10px}
+.sl-steps b{display:block;margin-bottom:4px}
+.sl-steps p{margin:0;color:var(--ink-2);font-size:14.5px}
+
+/* chapter map */
+.sl-find{display:flex;gap:10px;align-items:center;margin:20px 0 8px;flex-wrap:wrap}
+.sl-find input{flex:1;min-width:220px;font:500 15px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.sl-find input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.sl-count{font-size:13px;color:var(--ink-3)}
+.sl-group{margin-top:26px}
+.sl-group h3{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 4px}
+.sl-group h3 i{font-style:normal;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+.sl-group>p{margin:0 0 12px;color:var(--ink-2);font-size:14.5px}
+.sl-chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.sl-chap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.sl-chap .sl-n{font:700 12px "JetBrains Mono",monospace;color:var(--ink-3)}
+.sl-chap b{font-size:15.5px;line-height:1.3}
+.sl-chap b em{font-style:normal;color:var(--ink-3);font-weight:500}
+.sl-chap p{margin:0;font-size:14px;color:var(--ink-2)}
+.sl-chap .sl-pg{margin-top:auto;font-size:12.5px;color:var(--accent);font-weight:600}
+.sl-chap .sl-pg a{color:inherit}
+.sl-none{display:none;color:var(--ink-2);margin-top:16px}
+
+/* rulings scale */
+.sl-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0 10px}
+.sl-scale div{border-radius:14px;padding:14px;color:#fff}
+.sl-scale b{display:block;font-size:16px}
+.sl-scale small{display:block;opacity:.85;font-size:12px;margin-bottom:6px}
+.sl-scale p{margin:0;font-size:13.5px;line-height:1.45}
+.sl-s1{background:#15803d}.sl-s2{background:#4d9a5c}.sl-s3{background:#64748b}.sl-s4{background:#c2771d}.sl-s5{background:#b91c1c}
+
+/* glossary */
+.sl-terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:18px 0 0;padding:0}
+.sl-terms div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.sl-terms dt{font-weight:700}
+.sl-terms dt span{color:var(--ink-3);font-weight:500;font-size:13px}
+.sl-terms dd{margin:4px 0 0;color:var(--ink-2);font-size:14.5px}
+
+.sl-note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;color:var(--ink-2);margin-top:18px}
+.sl-src{padding-left:18px}
+.sl-src li{margin:6px 0}
+
+@media (max-width:900px){
+  .sl-steps{grid-template-columns:1fr 1fr}
+  .sl-scale{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .sl-steps{grid-template-columns:1fr}
+  .sl-frame{height:78vh}
+  .sl-bar{flex-direction:column;align-items:stretch}
+  .sl-actions{justify-content:space-between}
+}
