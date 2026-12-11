@@ -157,6 +157,7 @@ Last updated: 2026-12-11. Every public page of the site is listed below with its
 
 ## Other pages
 - [Shia Islamic Laws by Sistani: Read Online, Made Simple](https://syedcreates.com/shia-laws): Read Ayatollah Sistani's Islamic Laws (4th edition, 2023) online or as a PDF, with a plain English chapter map, key terms explained and common questions.
+- [Sitemap: Every Page on syedcreates.com](https://syedcreates.com/sitemap): Every page on syedcreates.com in one tree: services, case studies, guides, calculators, careers and newsletter posts, grouped by topic and searchable.
 
 ## Good to know
 - Free website and GTM audit: request it on any service page at #free-audit. A short Loom walkthrough with the three changes to make first, usually within two working days.

@@ -30,8 +30,28 @@ function withHeaders(res, cache) {
 // /ielts records Speaking answers in the browser, so it needs the microphone that _headers blocks site-wide.
 const MIC_PAGES = new Set(['/ielts', '/ielts.html']);
 
+// People who open /sitemap.xml in a browser get the readable tree from /sitemap (2026-12-11), because Chrome no
+// longer runs XSLT. Only a real browser navigation qualifies: crawlers do not send these Sec-Fetch headers, and
+// known bots and HTTP clients are excluded as a second guard, so every crawler keeps getting the XML.
+const NOT_A_PERSON = /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|preview|gpt|claude|perplexity|python|curl|wget|httpclient|java|go-http|node-fetch|axios|lighthouse|headless/i;
+function isBrowserNavigation(req) {
+  const h = req.headers;
+  return h.get('Sec-Fetch-Mode') === 'navigate' && h.get('Sec-Fetch-Dest') === 'document'
+    && /text\/html/.test(h.get('Accept') || '') && !NOT_A_PERSON.test(h.get('User-Agent') || '');
+}
+
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
+  if (url.pathname === '/sitemap.xml' && isBrowserNavigation(ctx.request)) {
+    try {
+      const page = await ctx.env.ASSETS.fetch(new URL('/sitemap', url));
+      if (page.ok) {
+        return new Response(page.body, { status: 200, headers: {
+          'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex',
+          'Vary': 'Sec-Fetch-Mode, Sec-Fetch-Dest, Accept, User-Agent', 'Content-Location': '/sitemap' } });
+      }
+    } catch (e) { /* fall through to the XML */ }
+  }
   if (MIC_PAGES.has(url.pathname.replace(/\/+$/, ''))) {
     const res = await ctx.next();
     const h = new Headers(res.headers);
