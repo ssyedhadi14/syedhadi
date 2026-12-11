@@ -15,16 +15,16 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(os.path.dirname(HERE), "site")
 URL = "https://syedcreates.com/ielts"
-TITLE = "IELTS General Training Course, Mock Tests and AI Marking 2026"
-DESC = ("Free IELTS General Training course: 16 lessons, timed mock tests, AI marking for Writing and "
-        "Speaking, band 9 tips, videos and 5, 10 or 30 day plans.")
+TITLE = "IELTS General Training Course, Mocks and AI Marking 2026"
+DESC = ("IELTS General Training course for ₹99: 16 lessons, timed mock tests, AI marking for Writing and "
+        "Speaking, band 9 tips and 5, 10 or 30 day plans.")
 MODIFIED = "2026-12-08"
 OG_IMG = "https://syedcreates.com/img/covers/og/ielts.jpg"
 CSS_V = "20261208g"
 JS_V = "20261208g"
 
 FAQ = [
-    ("Is this IELTS course really free?", "Yes. Every lesson, drill, mock test, AI marking report, video list and learning track is free, with no paywall. Lessons, key facts and resources are open to everyone; the tests, drills and tracking need a quick Google sign-in so your scores and feedback are saved to your own account."),
+    ("How much does this IELTS course cost?", "The key facts, exam overview and FAQ are free to read. The full course, with all 16 lessons, drills, timed mock tests, AI marking for Writing and Speaking, video lists and learning tracks, is a one time ₹99 unlock (down from ₹399). It is tied to your Google sign-in, so your access, scores and feedback follow you to any device."),
     ("What is the difference between IELTS General Training and IELTS Academic?", "Listening and Speaking are the same in both tests. Reading and Writing differ: General Training Reading uses everyday and workplace texts, and Writing Task 1 is a letter instead of a graph description. Because the texts are easier, General Training Reading needs more correct answers for the same band."),
     ("How long is the IELTS General Training test?", "2 hours and 45 minutes in total: Listening 30 minutes, Reading 60 minutes, Writing 60 minutes and Speaking 11 to 14 minutes. Listening, Reading and Writing are taken together with no break. Speaking can be on the same day or within 7 days, depending on the test centre."),
     ("How is the IELTS overall band score calculated?", "Your overall band is the average of your four skill bands, rounded to the nearest half band. An average ending in .25 rounds up to the next half band and one ending in .75 rounds up to the next whole band, so 6.25 becomes 6.5, 6.75 becomes 7.0 and 6.125 becomes 6.0."),

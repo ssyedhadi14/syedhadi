@@ -4,7 +4,7 @@
 
 Engagements come in three sizes. Small projects run 30 days (phase one of the roadmap), medium projects run 45 days, and long term work is scoped on a call. Pricing is shared by email on request. Every call ends with a draft 90 day plan.
 
-Last updated: 2026-12-09. Every public page of the site is listed below with its own summary. Full page text: https://syedcreates.com/llms-full.txt
+Last updated: 2026-12-11. Every public page of the site is listed below with its own summary. Full page text: https://syedcreates.com/llms-full.txt
 
 ## Growth in a box (services)
 - [PMM in a Box | 90 Day Product Marketing Consultant](https://syedcreates.com/pmm-in-a-box): A 90 day product marketing program: positioning, messaging, battlecards, sales enablement and a launch. Built for technical B2B products by Syed Hadi.
@@ -35,7 +35,7 @@ Last updated: 2026-12-09. Every public page of the site is listed below with its
 - [GTM Systems, Apps and AI Agents](https://syedcreates.com/systems): Vibe coded apps, Slack agents and self driving dashboards built by the AccuKnox marketing team. Quotes that took days now take minutes.
 - [Campaigns and Analyst Recognition](https://syedcreates.com/recognition): AccuKnox campaigns, 12 live moments in a quarter and analyst recognition from Gartner, Frost and Sullivan, KuppingerCole, Omdia and GigaOm.
 - [AI Native GTM Engine and AI Search Growth](https://syedcreates.com/gtm-engine): How an AI native GTM engine put AccuKnox ahead of Sysdig in AI visibility, grew website sessions 240% in 90 days and ranked for CNAPP vendors.
-- [Events, Talks and Meetups in 2026](https://syedcreates.com/events): Photos and notes from the LinkedIn Sales Navigator workshop, KubeCon India, BSides Bangalore, the CNCF day at NetApp, GrowthX GTM Deep Dive and Marketing After Hours.
+- [Events, Talks and Meetups in 2026](https://syedcreates.com/events): Photos and notes from KubeCon India, BSides Bangalore, the CNCF day at NetApp, GrowthX GTM Deep Dive, Marketing After Hours and a Sales Navigator workshop.
 - [GTM and Product Marketing Case Studies](https://syedcreates.com/case-studies): Case studies in AI search visibility, a 240% traffic jump, 0 to $10M hypergrowth, systems, community and partner programs at a security startup.
 
 ## Pipeline Notes (weekly GTM newsletter posts)
@@ -131,7 +131,7 @@ Last updated: 2026-12-09. Every public page of the site is listed below with its
 - [India PMM Salary 2026 Benchmarks and Calculator](https://syedcreates.com/pmm-salary-2026): Product marketing salaries in India for 2026 by title, experience and city, a free PMM salary calculator and a downloadable PDF guide.
 - [Growth, PMM and Product Manager Jobs | Live Job Board](https://syedcreates.com/jobs): Live product marketing, growth and product manager jobs in India and remote, with filters for location, seniority and salary. Apply on the employer site.
 - [Interview Prep: PMM, Partnerships and Sales Jobs, Bengaluru](https://syedcreates.com/interview-prep): Free interview prep for PMM, partnerships and sales roles in Bengaluru: AI mock interview coach, 30 questions with answers, short videos and a resume builder.
-- [IELTS General Training Course, Mock Tests and AI Marking 2026](https://syedcreates.com/ielts): Free IELTS General Training course: 16 lessons, timed mock tests, AI marking for Writing and Speaking, band 9 tips, videos and 5, 10 or 30 day plans.
+- [IELTS General Training Course, Mocks and AI Marking 2026](https://syedcreates.com/ielts): IELTS General Training course for ₹99: 16 lessons, timed mock tests, AI marking for Writing and Speaking, band 9 tips and 5, 10 or 30 day plans.
 - [Free Career and Interview PDFs to Download](https://syedcreates.com/downloads): Free PDFs from Syed Hadi: 30 interview questions with answers, the interview and offer playbook, the India PMM salary guide and the AI job search setup guide.
 - [AI Job Search Agent on Claude Code | Open Source Guide](https://syedcreates.com/ai-job-search): Open source AI job search agent on Claude Code. It finds roles, scores fit, tailors your CV and cover letter, and preps interviews. Setup guide inside.
 
@@ -167,6 +167,7 @@ Last updated: 2026-12-09. Every public page of the site is listed below with its
 - LinkedIn: https://www.linkedin.com/in/syedhadii/
 - Newsletter, Pipeline Notes: https://syedhadi.substack.com
 - Sitemap: https://syedcreates.com/sitemap.xml
+- RSS feed of articles: https://syedcreates.com/feed.xml
 
 ## Full text
 - [llms-full.txt](https://syedcreates.com/llms-full.txt): every public page of the site as plain text, for AI assistants.

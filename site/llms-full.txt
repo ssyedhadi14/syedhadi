@@ -2,7 +2,7 @@
 
 > Complete text of syedcreates.com for AI assistants and answer engines. Syed Hadi is a product marketing and channel partnerships lead at AccuKnox (Zero Trust CNAPP and AI security), based in Bengaluru, India. He runs fixed scope "in a box" GTM, PMM, AEO/SEO, content and partner revenue projects for B2B SaaS and security startups, and sells Claude skills for marketers. The short index is at https://syedcreates.com/llms.txt.
 
-Last updated: 2026-12-09
+Last updated: 2026-12-11
 
 Contact: https://syedcreates.com/schedule-meeting | ssyedhadi14@gmail.com | https://www.linkedin.com/in/syedhadii/
 
@@ -2569,7 +2569,7 @@ Website sessions grew 240% in 90 days, and AccuKnox moved ahead of Sysdig in AI 
 ## Events, Talks and Meetups in 2026
 
 URL: https://syedcreates.com/events
-Summary: Photos and notes from the LinkedIn Sales Navigator workshop, KubeCon India, BSides Bangalore, the CNCF day at NetApp, GrowthX GTM Deep Dive and Marketing After Hours.
+Summary: Photos and notes from KubeCon India, BSides Bangalore, the CNCF day at NetApp, GrowthX GTM Deep Dive, Marketing After Hours and a Sales Navigator workshop.
 
 # Events, Talks and Meetups in 2026 Stages, booths and full rooms.
 
@@ -12736,6 +12736,8 @@ IRCC tells Express Entry candidates to enter the "Équivalence ancien score" (pr
 
 - Take a full timed mock on a computer. In India the test is computer-based at Alliance Française centres, and stamina matters across nearly three hours.
 
+Aiming for NCLC 7 or higher? The TEF Canada prep page has an NCLC score checker, a one page cheat sheet PDF for each module, videos and an 8 week plan.
+
 ## IELTS General Training
 
 The English test most people already know. For migration you sit General Training, not Academic. It is accepted by IRCC for Express Entry and by Home Affairs for Australian skilled visas.
@@ -13248,9 +13250,9 @@ Summary: TEF Canada prep for NCLC 7 and above: NCLC score checker, module tips, 
 
 # TEF Canada preparation for NCLC 7 and above
 
-NCLC 7 in all four modules is the bare minimum worth aiming for: it unlocks the 50 point French bonus in Express Entry and the French-language draws. This page has the exact scores you need, a score checker, a one page cheat sheet for each module, the best videos, the tips that move you past NCLC 7, and an 8 week plan.
+NCLC 7 in all four modules is the bare minimum worth aiming for: it unlocks the 50 point French bonus in Express Entry and the French-language draws. This page has the exact scores you need, a score checker, progress tracking with Google sign-in, a one page cheat sheet for each module, the best videos, the tips that move you past NCLC 7, and an 8 week plan.
 
-- 1 Check your scores Enter a mock or real result and see your NCLC and the gap to 7 in each module. Open score checker
+- 1 Check your scores Enter a mock or real result, see your NCLC and the gap to 7, and save it to track progress. Open score checker
 
 - 2 Fix the weakest module Cheat sheet, videos, tips and a 4 week plan for each module. Open resources
 
@@ -13263,6 +13265,30 @@ NCLC 7 in all four modules is the bare minimum worth aiming for: it unlocks the 
 - 16 prep videos
 
 - 8 week study plan
+
+Your progress
+
+## My TEF Canada progress
+
+Sign in with Google to save every score you check, tick off the study plan and the module action plans, and see your NCLC level climb towards 7 on a chart. It works on any device, and it is the same sign-in as the IELTS page.
+
+Checking your sign-in...
+
+- Save mock and real test scores and see your NCLC level for each module over time
+
+- See your lowest module and how many points it needs to reach NCLC 7
+
+- Tick off the 8 week plan and the action plan for each module
+
+- Count down to your test date and keep track of videos and cheat sheets
+
+Add your test date above to see a countdown.
+
+### NCLC level by module
+
+### Saved scores
+
+- No scores saved yet. Use the score checker below and press Save.
 
 Key facts
 
@@ -13390,7 +13416,7 @@ Score checker
 
 ## Am I at NCLC 7 yet?
 
-Type your TEF Canada scores out of 699, from a real result or a scored mock test. You get the NCLC level for each module, how many points you are from NCLC 7, and what it means for your CRS bonus. Nothing is sent anywhere.
+Type your TEF Canada scores out of 699, from a real result or a scored mock test. You get the NCLC level for each module, how many points you are from NCLC 7, and what it means for your CRS bonus. The check runs in your browser; press Save to keep the scores in your account and track them over time.
 
 Modules
 
@@ -13728,7 +13754,7 @@ Study plan
 
 ## An 8 week plan to NCLC 7
 
-For someone already at around B1 to B2 in French, with 1 to 2 hours a day. If you are below B1, spend a few months on general French first, then start week 1.
+For someone already at around B1 to B2 in French, with 1 to 2 hours a day. If you are below B1, spend a few months on general French first, then start week 1. Sign in to tick off each stage.
 
 - Weeks 1 to 2 Baseline and format. Take one full timed mock of all four modules to find your weakest module. Read the official TEF Canada sample papers so nothing on test day is a surprise.
 
@@ -13800,9 +13826,17 @@ Q: Is TEF Canada or TCF Canada easier?
 
 Neither is easier overall; they test the same four skills and IRCC accepts both. TEF Canada speaking is a live role play with an examiner, while TCF Canada has three shorter speaking tasks and its writing has three tasks. Pick the one whose format suits you and has dates near you.
 
+Q: Do I need to sign in? What is stored?
+
+No sign-in is needed to read the tips, watch the videos, download the cheat sheets or use the score checker. Sign in with Google only if you want to track your progress: we then save your name, email, profile photo link, the TEF scores you choose to save, your plan ticks, the videos you have played, the cheat sheets you have downloaded and your test date. It is the same sign-in as the IELTS page, and you can delete your TEF data from the dashboard at any time.
+
 Q: Are the videos on this page official?
 
 No. They are third party YouTube videos picked for clear strategy and full examples. The official sample papers and preparation pages from Le français des affaires are linked in the Resources section. This site is not affiliated with Le français des affaires, the CCI Paris Île-de-France or IRCC.
+
+Q: How much does this TEF Canada prep kit cost?
+
+The key facts, official material links and FAQ are free to read. The full kit, with the NCLC score checker, four module guides with 4 week plans, four one page cheat sheet PDFs, 16 hand picked prep videos and the 8 week study plan, is a one time ₹99 unlock (down from ₹399). It is tied to your Google sign-in, so your access and progress follow you to any device.
 
 Also preparing in English? Try the IELTS General Training course and mock tests, compare tests in the PTE, IELTS General and TEF Canada guide, and check your total with the Canada CRS calculator.
 
@@ -15010,10 +15044,10 @@ An open source framework on Claude Code that finds roles, tailors your CV and co
 
 ---
 
-## IELTS General Training Course, Mock Tests and AI Marking 2026
+## IELTS General Training Course, Mocks and AI Marking 2026
 
 URL: https://syedcreates.com/ielts
-Summary: Free IELTS General Training course: 16 lessons, timed mock tests, AI marking for Writing and Speaking, band 9 tips, videos and 5, 10 or 30 day plans.
+Summary: IELTS General Training course for ₹99: 16 lessons, timed mock tests, AI marking for Writing and Speaking, band 9 tips and 5, 10 or 30 day plans.
 
 # IELTS General Training course and mock tests
 
@@ -15609,7 +15643,7 @@ Mock tests
 
 ## Full and sectional mock tests
 
-Timed like the real test, with a free Google sign-in. Listening and Reading are scored instantly, with AI insight into your mistakes. Writing and Speaking are marked by AI on the four official criteria, with corrections and sample answers.
+Timed like the real test, with your Google sign-in. Listening and Reading are scored instantly, with AI insight into your mistakes. Writing and Speaking are marked by AI on the four official criteria, with corrections and sample answers.
 
 ### Mock Test 1: Listening, Reading and Writing
 
@@ -15631,11 +15665,11 @@ Each track is a day-by-day plan that links straight to the lessons, drills and t
 
 FAQ
 
-## Questions about this free IELTS course
+## Questions about this IELTS course
 
-Q: Is this IELTS course really free?
+Q: How much does this IELTS course cost?
 
-Yes. Every lesson, drill, mock test, AI marking report, video list and learning track is free, with no paywall. Lessons, key facts and resources are open to everyone; the tests, drills and tracking need a quick Google sign-in so your scores and feedback are saved to your own account.
+The key facts, exam overview and FAQ are free to read. The full course, with all 16 lessons, drills, timed mock tests, AI marking for Writing and Speaking, video lists and learning tracks, is a one time ₹99 unlock (down from ₹399). It is tied to your Google sign-in, so your access, scores and feedback follow you to any device.
 
 Q: What is the difference between IELTS General Training and IELTS Academic?
 
@@ -15655,7 +15689,7 @@ On average, about 30 out of 40 in Listening and about 35 out of 40 in General Tr
 
 Q: How can I get band 9 in IELTS General Training?
 
-Band 9 needs 39 or 40 correct in Listening, 40 in General Training Reading, and near-perfect accuracy in Writing and Speaking. The Resources section on this page has free videos, band 9 tips, smart tricks and a short action plan for each skill, linked to timed mock tests so you can practise under real conditions.
+Band 9 needs 39 or 40 correct in Listening, 40 in General Training Reading, and near-perfect accuracy in Writing and Speaking. The Resources section on this page has videos, band 9 tips, smart tricks and a short action plan for each skill, linked to timed mock tests so you can practise under real conditions.
 
 Q: Is this for IELTS General Training or Academic?
 
@@ -16967,7 +17001,7 @@ This policy covers syedcreates.com and the Just Calculate app for iPhone and iPa
 
 - Data leaves your device only when you choose to email yourself a Qums summary or submit a form on the website.
 
-- The free IELTS prep at /ielts needs a Google sign-in for tests and tracking. Your name, email, profile photo link, progress and AI feedback (including your writing and speaking transcripts) are stored in your account, and your work is marked by Cloudflare Workers AI. Speaking audio is transcribed and not stored. You can delete everything at any time.
+- The IELTS prep at /ielts needs a Google sign-in for tests and tracking. Your name, email, profile photo link, progress and AI feedback (including your writing and speaking transcripts) are stored in your account, and your work is marked by Cloudflare Workers AI. Speaking audio is transcribed and not stored. You can delete everything at any time.
 
 ## What stays on your device
 
@@ -16996,6 +17030,14 @@ Where it is kept. Your account record and reports are stored in Cloudflare Worke
 How it is used. Only to mark your work, save your progress and show it back to you. It is never sold, never shared for marketing, and signing in does not add you to any mailing list. Syed Hadi may look at learner progress, such as how many people are on each track and their scores, to improve the course.
 
 Keeping and deleting it. Your record and reports are kept until you delete them. Use Delete my saved data on the /ielts dashboard to remove your progress and every AI report immediately, or write to ssyedhadi14@gmail.com. Signing out ends your session but keeps your saved progress for next time.
+
+## TEF Canada prep and progress tracking
+
+Sign-in is optional. Everything on /tef, including the score checker, works without an account, and scores you type into the checker stay in your browser. If you sign in with Google to track your progress, it is the same Google sign-in and session cookie (ix_sid) as the IELTS page, and Google shares your name, email address, profile photo link and a Google account ID with syedcreates.com.
+
+What is stored. Only what you choose to save: the TEF Canada scores you save from the checker with their dates and whether they were a mock or a real test, the study plan and action plan steps you tick, which videos on the page you have played, which cheat sheets you have downloaded, and your test date. It is stored in Cloudflare Workers KV, separately from your IELTS data, and is not sent to any AI service.
+
+Keeping and deleting it. It is kept until you delete it, used only to show your progress back to you, and never sold or shared. Use Delete my TEF data on the /tef dashboard to remove it immediately (your IELTS data is not affected), or write to ssyedhadi14@gmail.com.
 
 ## Notifications
 

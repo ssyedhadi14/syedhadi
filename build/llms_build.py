@@ -76,6 +76,7 @@ CONTACT = """## Good to know
 - LinkedIn: https://www.linkedin.com/in/syedhadii/
 - Newsletter, Pipeline Notes: https://syedhadi.substack.com
 - Sitemap: https://syedcreates.com/sitemap.xml
+- RSS feed of articles: https://syedcreates.com/feed.xml
 
 ## Full text
 - [llms-full.txt](https://syedcreates.com/llms-full.txt): every public page of the site as plain text, for AI assistants.
