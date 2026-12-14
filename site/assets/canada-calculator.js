@@ -79,6 +79,7 @@
     var thint = root.querySelector('tr[data-row="transit"] th small');
     thint.textContent = (state.move === "transit" ? "Two adult passes" : "One adult pass") + (state.age === "teen" ? " and a teen pass" : ", child rides free");
     window.__cc = { totals: totals, benefit: benefit };
+    try { document.dispatchEvent(new CustomEvent("cc:update")); } catch (e) {}
   }
 
   var savedT;
@@ -124,3 +125,75 @@
 
   load(); render();
 })();
+
+/* ---------- part-time and odd jobs earnings (added 2026-12-14) ---------- */
+(function () {
+  "use strict";
+  var D = window.CC_DATA, app = document.getElementById("cc-jobapp");
+  if (!D || !D.jobs || !app) return;
+  var KEY = "sc-canada-jobs-v1", CITIES = ["toronto", "montreal", "vancouver"];
+  var list = document.getElementById("cc-jobs-list"), tpl = document.getElementById("cc-job-tpl");
+  var st = { jobs: [{ job: "cashier", hrs: 20 }], ded: 15, student: false };
+  try { var j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j && Array.isArray(j.jobs) && j.jobs.length) st = Object.assign(st, j); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-CA"); }
+  function track(n, p) { try { if (window.shTrack) window.shTrack(n, p || {}); } catch (e) {} }
+
+  function draw() {
+    list.innerHTML = "";
+    st.jobs.forEach(function (r, i) {
+      var n = tpl.content.firstElementChild.cloneNode(true);
+      n.dataset.i = i;
+      n.querySelector(".cc-jsel").value = D.jobs[r.job] ? r.job : "cashier";
+      n.querySelector(".cc-jhrs").value = r.hrs;
+      n.querySelector(".cc-jdel").hidden = st.jobs.length < 2;
+      list.appendChild(n);
+    });
+    document.getElementById("cc-jadd").hidden = st.jobs.length >= 4;
+    document.getElementById("cc-jded").value = st.ded;
+    document.getElementById("cc-jstudent").checked = !!st.student;
+    calc();
+  }
+  function calc() {
+    var hrs = st.jobs.reduce(function (a, r) { return a + (+r.hrs || 0); }, 0);
+    var totals = (window.__cc && window.__cc.totals) || {};
+    var gross = {}, max = 0;
+    CITIES.forEach(function (c) {
+      gross[c] = st.jobs.reduce(function (a, r) { var job = D.jobs[r.job]; return a + (job ? job.pay[c] : 0) * (+r.hrs || 0) * D.weeks_per_month; }, 0);
+      max = Math.max(max, gross[c]);
+    });
+    CITIES.forEach(function (c) {
+      var card = app.querySelector('[data-jcity="' + c + '"]'), net = gross[c] * (1 - (Math.min(50, Math.max(0, +st.ded || 0)) / 100));
+      card.querySelector(".cc-jtotal").textContent = money(gross[c]);
+      card.querySelector(".cc-bar i").style.width = (max ? 100 * gross[c] / max : 0).toFixed(1) + "%";
+      card.querySelector(".cc-jnet").textContent = "About " + money(net) + " after deductions";
+      var t = totals[c];
+      card.querySelector(".cc-jcover").textContent = t ? "Covers " + Math.round(100 * net / t) + "% of your " + money(t) + " monthly costs" : "";
+      card.classList.toggle("cc-best", gross[c] === max && max > 0 && CITIES.some(function (o) { return gross[o] !== max; }));
+    });
+    var w = document.getElementById("cc-jwarn");
+    if (st.student && hrs > 24) { w.hidden = false; w.textContent = hrs + " hours a week is over the 24 hour off-campus limit for international students during term. Full time is allowed only in scheduled breaks, and on-campus hours have no cap."; }
+    else if (hrs > 60) { w.hidden = false; w.textContent = hrs + " hours a week is a lot on top of family life. Check the numbers still make sense."; }
+    else w.hidden = true;
+  }
+  function onEdit(e) {
+    var t = e.target, row = t.closest(".cc-job");
+    if (row) {
+      var r = st.jobs[+row.dataset.i];
+      if (t.classList.contains("cc-jhrs")) r.hrs = Math.max(0, Math.min(80, parseFloat(t.value) || 0));
+      if (t.classList.contains("cc-jsel") && r.job !== t.value) { r.job = t.value; track("cc_job", { job: t.value }); }
+    } else if (t.id === "cc-jded") st.ded = parseFloat(t.value) || 0;
+    else if (t.id === "cc-jstudent") st.student = t.checked;
+    save(); calc();
+  }
+  app.addEventListener("input", onEdit);
+  app.addEventListener("change", onEdit);
+  app.addEventListener("click", function (e) {
+    if (e.target.closest("#cc-jadd") && st.jobs.length < 4) { st.jobs.push({ job: "cleaner", hrs: 10 }); save(); draw(); track("cc_job_add"); }
+    var del = e.target.closest(".cc-jdel");
+    if (del && st.jobs.length > 1) { st.jobs.splice(+del.closest(".cc-job").dataset.i, 1); save(); draw(); }
+  });
+  document.addEventListener("cc:update", calc);
+  draw();
+})();
+

@@ -94,3 +94,43 @@ td.cc-zero .cc-cell input{color:var(--ink-3)}
   .cc-stat{min-width:0;flex:1;padding:10px 12px}
   .cc-stat b{font-size:20px}
 }
+
+/* part-time and odd jobs (2026-12-14) */
+.cc-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cc-jobs{border-top:1px solid var(--line)}
+.cc-jobapp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-top:22px}
+.cc-jobs-list{display:grid;gap:10px}
+.cc-job{display:grid;grid-template-columns:minmax(0,1fr) 150px 40px;gap:12px;align-items:end}
+.cc-jl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cc-jl>span{font:700 13px Inter,sans-serif;color:var(--ink-2)}
+.cc-jl select,.cc-jl input.cc-jhrs{font:600 15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.cc-jl select:focus,.cc-jl input:focus{outline:none;border-color:var(--accent)}
+.cc-jdel{height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink-3);font-size:22px;cursor:pointer}
+.cc-jdel:hover{border-color:#c2410c;color:#c2410c}
+.cc-jdel[hidden]{visibility:hidden;display:block}
+.cc-jobtools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin-top:14px}
+.cc-jobtools .btn{font-size:14px;padding:10px 14px}
+.cc-jobtools .btn[hidden]{display:none}
+.cc-jded .cc-money{max-width:110px}
+.cc-jded .cc-money input{text-align:right}
+.cc-switch{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;color:var(--ink-2);cursor:pointer;padding-bottom:10px}
+.cc-switch input{width:18px;height:18px;accent-color:var(--accent)}
+.cc-jwarn{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:#c2410c14;color:#c2410c;font-size:14px;font-weight:600}
+.cc-jwarn[hidden]{display:none}
+.cc-jcards{margin:16px 0 0}
+.cc-jtotal{display:block;font:800 30px/1.15 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ink);margin-top:4px}
+.cc-jnet,.cc-jcover{display:block;font-size:13px;color:var(--ink-3)}
+.cc-jcover{color:#15803d;font-weight:600}
+.cc-h3{font:800 20px "Plus Jakarta Sans",Inter,sans-serif;margin:34px 0 12px}
+.cc-paytable td{font:600 15px Inter,sans-serif}
+.cc-paytable tbody th{font:600 15px Inter,sans-serif;color:var(--ink)}
+.cc-min th,.cc-min td{color:var(--ink-3)!important;background:var(--bg-soft)}
+@media (max-width:640px){
+  .cc-job{grid-template-columns:minmax(0,1fr) 92px 38px;gap:8px}
+  .cc-jobtools{gap:10px}
+  .cc-card .cc-jtotal{grid-column:2;grid-row:1;font-size:24px;margin:0}
+  .cc-card .cc-jnet,.cc-card .cc-jcover{grid-column:1/-1}
+  .cc-paytable td,.cc-paytable tbody th{font-size:13px}
+}
+.cc-card.cc-best{border-color:#16a34a66}
+.cc-card.cc-best .cc-city::after{content:"Highest pay";margin-left:8px;font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:#16a34a1f;color:#15803d}
