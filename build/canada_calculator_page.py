@@ -6,6 +6,8 @@ Purpose: Builds site/canada-calculator.html, a monthly living cost calculator fo
          child in Toronto, Montreal and Vancouver, side by side. Every default figure lives in DATA below with its
          source; the same numbers feed the page copy, the FAQ and the calculator (site/assets/canada-calculator.js),
          so they never disagree. Head, nav and footer come from site/pr-points-calculator.html.
+         Also builds the "Two salaries" section: take-home pay for a product marketing or partnerships earner plus a
+         remote French data analyst or tutor, after 2026 income tax, against the family costs (added 2026-12-14).
 Owner: Syed Hadi (syedcreates.com)
 Usage: python3 build/canada_calculator_page.py && python3 build/llms_build.py && python3 build/audit_seo_geo.py
        Update DATA and DATE when new rent reports or fares come out, then rerun.
@@ -21,7 +23,7 @@ SLUG = "canada-calculator"
 URL = "https://syedcreates.com/" + SLUG
 DATE = "2026-12-14"
 DATE_H = "14 Dec 2026"
-V = "20261214b"
+V = "20261214c"
 TITLE = "Canada Living Cost Calculator: Toronto, Montreal, Vancouver"
 DESC = ("What a family of two adults and one child spends a month in Toronto, Montreal and Vancouver in 2026, "
         "and what part-time and odd jobs pay in each city.")
@@ -82,6 +84,36 @@ DATA = {
         "delivery": {"name": "Food delivery app", "pay": {"toronto": 17.95, "montreal": 16.60, "vancouver": 21.89}},
     },
     "weeks_per_month": 52 / 12,
+    # Two incomes (added 2026-12-14). Salaried pay = Job Bank hourly wage x 37.5 hours x 52 weeks.
+    # Job Bank wages updated 18 Nov 2026, reference period 2024-2025, regions: Toronto, Montreal,
+    # Lower Mainland-Southwest. Product marketing uses marketing managers (NOC 10022); partnerships uses
+    # corporate sales managers (NOC 60010), which covers channel and partner sales. Remote data analyst uses the
+    # Canada-wide wage for data analysts (NOC 21223) because a remote employer pays the same in every city.
+    # French tutor: most charge $20 to $60 an hour (TutorLyft 2026), default $35, self-employed.
+    "careers": {
+        "hours_year": 37.5 * 52,
+        "first": {
+            "pmm": {"name": "Product marketing manager",
+                    "pay": {"toronto": [38.46, 62.71, 97.44], "montreal": [37.98, 55.29, 85.16], "vancouver": [34.11, 53.25, 85.48]}},
+            "partner": {"name": "Partnerships manager",
+                        "pay": {"toronto": [38.46, 65.38, 153.85], "montreal": [28.50, 56.25, 96.15], "vancouver": [34.15, 56.77, 91.19]}},
+        },
+        "data": {"name": "French data analyst", "pay": [25.00, 41.00, 62.50]},
+        "tutor": {"name": "French tutor", "rate": 35, "hours": 15, "weeks": 48, "low": 20, "high": 60},
+    },
+    # 2026 income tax and payroll parameters: CRA, Revenu Quebec, Ontario and B.C. budgets.
+    "tax": {
+        "fed": {"br": [[58523, 0.14], [117045, 0.205], [181440, 0.26], [258482, 0.29], [None, 0.33]],
+                "bpa_max": 16452, "bpa_min": 14829, "emp": 1501, "qc_abate": 0.165},
+        "ON": {"br": [[53891, 0.0505], [107785, 0.0915], [150000, 0.1116], [220000, 0.1216], [None, 0.1316]],
+               "bpa": 12989, "surtax": [[5818, 0.2], [7446, 0.36]]},
+        "BC": {"br": [[50363, 0.056], [100728, 0.077], [115648, 0.105], [140430, 0.1229], [190405, 0.147], [265545, 0.168], [None, 0.205]],
+               "bpa": 13216},
+        "QC": {"br": [[54345, 0.14], [108680, 0.19], [132245, 0.24], [None, 0.2575]], "bpa": 18952},
+        "cpp": {"ympe": 74600, "yampe": 85000, "exempt": 3500, "rate": 0.0595, "qpp_rate": 0.064, "enh": 0.01, "rate2": 0.04},
+        "ei": {"max": 68900, "rate": 0.0163, "qc_rate": 0.013},
+        "qpip": {"max": 103000, "rate": 0.0043, "se_rate": 0.00764},
+    },
 }
 
 
@@ -109,6 +141,70 @@ GAP = TOT[DEAR] - TOT[CHEAP]
 CCB_MAX = round(DATA["ccb"]["under6"] / 12)
 money = lambda n: f"${n:,.0f}"
 assert TOT == {"toronto": 5368, "montreal": 4221, "vancouver": 5652}, TOT
+
+# ------------------------------------------------------------------ two incomes: same maths as canada-calculator.js
+PROV = {"toronto": "ON", "montreal": "QC", "vancouver": "BC"}
+CAR = DATA["careers"]
+HY = CAR["hours_year"]
+
+
+def _brackets(inc, br):
+    t, lo = 0.0, 0.0
+    for top, r in br:
+        top = float("inf") if top is None else top
+        if inc <= lo:
+            break
+        t += (min(inc, top) - lo) * r
+        lo = top
+    return t
+
+
+def deductions(gross, prov, self_emp=False):
+    """Income tax and payroll deductions for one person, 2026. Returns (income tax, CPP/QPP + EI + QPIP)."""
+    if gross <= 0:
+        return 0.0, 0.0
+    T, qc, k = DATA["tax"], prov == "QC", 2 if self_emp else 1
+    c = T["cpp"]
+    pens = max(0, min(gross, c["ympe"]) - c["exempt"])
+    base = pens * (c["qpp_rate"] if qc else c["rate"]) * k
+    enh = pens * c["enh"] * k
+    p2 = max(0, min(gross, c["yampe"]) - c["ympe"]) * c["rate2"] * k
+    ei = 0 if self_emp else min(gross, T["ei"]["max"]) * (T["ei"]["qc_rate"] if qc else T["ei"]["rate"])
+    qpip = min(gross, T["qpip"]["max"]) * (T["qpip"]["se_rate"] if self_emp else T["qpip"]["rate"]) if qc else 0
+    credit = (base - enh) / k
+    taxable = max(0, gross - (enh + p2 + ((base - enh) / 2 if self_emp else 0)))
+    F = T["fed"]
+    bpa = F["bpa_max"]
+    if taxable > 181440:
+        bpa -= (F["bpa_max"] - F["bpa_min"]) * min(1, (taxable - 181440) / (258482 - 181440))
+    fed = max(0, _brackets(taxable, F["br"]) - 0.14 * (bpa + (0 if self_emp else min(F["emp"], gross)) + credit + ei + qpip))
+    if qc:
+        fed *= 1 - F["qc_abate"]
+    P = T[prov]
+    low = P["br"][0][1]
+    prv = max(0, _brackets(taxable, P["br"]) - low * (P["bpa"] + (0 if qc else credit + ei)))
+    if prov == "ON":
+        prv += sum(r * max(0, prv - th) for th, r in P["surtax"])
+        t = taxable
+        h = 0
+        if t > 200000: h = min(900, 750 + 0.25 * (t - 200000))
+        elif t > 72000: h = min(750, 600 + 0.25 * (t - 72000))
+        elif t > 48000: h = min(600, 450 + 0.25 * (t - 48000))
+        elif t > 36000: h = min(450, 300 + 0.06 * (t - 36000))
+        elif t > 20000: h = min(300, 0.06 * (t - 20000))
+        prv += h
+    return fed + prv, base + p2 + ei + qpip
+
+
+PMM = {c: CAR["first"]["pmm"]["pay"][c][1] * HY for c in CITIES}
+DA = CAR["data"]["pay"][1] * HY
+TWO = {}
+for _c in CITIES:
+    _t1, _p1 = deductions(PMM[_c], PROV[_c])
+    _t2, _p2 = deductions(DA, PROV[_c])
+    TWO[_c] = (PMM[_c] + DA - _t1 - _p1 - _t2 - _p2) / 12
+LEFT = {c: TWO[c] - sum(defaults(c).values()) for c in CITIES}
+jsmoney = lambda n: f"${int(n + 0.5):,}"  # rounds like Math.round in canada-calculator.js
 
 H1 = "Canada cost of living calculator for a family of three"
 LEDE = (f"A family of two adults and one young child spends about {money(TOT['vancouver'])} a month in Vancouver, "
@@ -156,6 +252,11 @@ FAQ = [
      "Students with a valid study permit who are enrolled full time can work up to 24 hours a week off campus during "
      "academic terms, and full time during scheduled breaks such as summer and winter holidays. Hours on campus have no weekly cap. "
      "Turn on the student switch above to flag any plan that goes over 24 hours."),
+    ("How much does a product marketing manager earn in Toronto, Montreal and Vancouver?",
+     f"Job Bank puts the median for marketing managers at about {jsmoney(PMM['toronto'])} a year in Toronto, "
+     f"{jsmoney(PMM['montreal'])} in Montreal and {jsmoney(PMM['vancouver'])} in Vancouver, at 37.5 hours a week. "
+     "Product marketing surveys put tech company medians higher, around $127,600 in Toronto. "
+     "Use the two incomes calculator above to turn a salary into take-home pay in each city."),
     ("Can newcomers get $9.95 a day daycare in Quebec?",
      "Not always. The reduced rate needs a parent who is a Canadian citizen, a permanent resident, a refugee or a person with a "
      "Quebec selection certificate allowed to apply for permanent residence. Many work permit holders pay a non-subsidized "
@@ -178,6 +279,13 @@ SOURCES = [
     ("Ontario, rights and protections for digital platform workers", "https://www.ontario.ca/page/rights-and-protections-digital-platform-workers"),
     ("B.C., minimum wage for delivery and ride-hail workers", "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esr-part-4-section-18-2"),
     ("B.C., minimum wage", "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/wages/minimum-wage"),
+    ("Job Bank, marketing manager wages (NOC 10022)", "https://www.jobbank.gc.ca/marketreport/wages-occupation/12331/geo9219"),
+    ("Job Bank, corporate sales manager wages (NOC 60010)", "https://www.jobbank.gc.ca/marketreport/wages-occupation/26656/geo9219"),
+    ("Job Bank, data analyst wages (NOC 21223)", "https://www.jobbank.gc.ca/marketreport/wages-occupation/17882/ca"),
+    ("Product Marketing Alliance, PMM salaries in Canada", "https://www.productmarketingalliance.com/product-marketing-manager-salary-canada/"),
+    ("TutorLyft, French tutor rates in Canada, 2026", "https://www.tutorlyft.com/blogs/how-much-does-a-french-tutor-cost-per-hour-in-canada"),
+    ("CRA, 2026 income tax rates and brackets", "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"),
+    ("Revenu Quebec, principal changes for 2026", "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2026/"),
 ]
 
 # ------------------------------------------------------------------ shell
@@ -217,6 +325,7 @@ graph = [
      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "description": DESC, "author": {"@id": pid},
      "featureList": ["Toronto, Montreal and Vancouver side by side", "Rent, food, daycare, transit, car and utilities",
                      "Canada Child Benefit estimate", "Part-time and odd job pay by city", "Earnings against living costs",
+                     "Take-home pay for two careers after 2026 income tax",
                      "Every figure editable", "Saved in your browser"]},
     {"@type": "Table", "@id": URL + "#table", "about": "Typical monthly costs for two adults and one child under six, 2026"},
     {"@type": "BreadcrumbList", "@id": URL + "#breadcrumb", "itemListElement": [
@@ -260,7 +369,7 @@ hero = f"""<header class="page-hero cc-hero">
     <div class="cc-stats">""" + "".join(
     f'<div class="cc-stat"><span>{NAMES[c]}</span><b>{money(TOT[c])}</b><small>a month</small></div>' for c in ["vancouver", "toronto", "montreal"]
 ) + """</div>
-    <div class="cc-jump"><a class="btn btn-primary" href="#calculator">Living costs</a><a class="btn cc-ghost" href="#jobs">Part-time job pay</a></div>
+    <div class="cc-jump"><a class="btn btn-primary" href="#calculator">Living costs</a><a class="btn cc-ghost" href="#jobs">Part-time job pay</a><a class="btn cc-ghost" href="#incomes">Two salaries</a></div>
   </div>
 </header>
 """
@@ -347,6 +456,82 @@ notes = f"""<section class="bx-sec cc-sec cc-alt" id="breakdown"><div class="wra
 </div></section>
 """
 
+pill = lambda name, val, label, on=False: f'<label class="cc-pill"><input type="radio" name="{name}" value="{val}"{" checked" if on else ""}><span>{label}</span></label>'
+lvl_pills = lambda name: pill(name, "0", "Starting") + pill(name, "1", "Typical", True) + pill(name, "2", "Senior")
+city_pay = "".join(f'<div><span>{NAMES[c]}</span><b data-ipay="{c}">{jsmoney(PMM[c])}</b></div>' for c in CITIES)
+TU = CAR["tutor"]
+
+
+def pay_cells(pay):
+    return "".join(f'<td>{jsmoney(pay[c][0] * HY)} to {jsmoney(pay[c][2] * HY)}<small>median {jsmoney(pay[c][1] * HY)}</small></td>' for c in CITIES)
+
+
+career_rows = "".join(
+    f'<tr><th scope="row">{esc(v["name"])}<small>First earner, pay set by the city</small></th>{pay_cells(v["pay"])}</tr>'
+    for v in CAR["first"].values()) + (
+    f'<tr><th scope="row">French data analyst<small>Second earner, remote</small></th>'
+    f'<td colspan="3" class="cc-span">{jsmoney(CAR["data"]["pay"][0] * HY)} to {jsmoney(CAR["data"]["pay"][2] * HY)} in any city'
+    f'<small>median {jsmoney(DA)}, Canada-wide wage</small></td></tr>'
+    f'<tr><th scope="row">French tutor<small>Second earner, online</small></th>'
+    f'<td colspan="3" class="cc-span">${TU["low"]} to ${TU["high"]} an hour in any city'
+    f'<small>${TU["rate"]} an hour, {TU["hours"]} hours a week, {TU["weeks"]} weeks: {jsmoney(TU["rate"] * TU["hours"] * TU["weeks"])} a year</small></td></tr>')
+inc_rows = [("sg", "First earner's pay before tax", ""), ("ag", "Second earner's pay before tax", ""),
+            ("tax", "Income tax", "Federal and provincial"), ("pay", "CPP or QPP, EI and QPIP", "Payroll deductions"),
+            ("net", "Take-home a year", ""), ("netm", "Take-home a month", ""),
+            ("cost", "Family costs a month", "From the calculator above"), ("left", "Left over a month", "")]
+inc_sec = f"""<section class="bx-sec cc-sec cc-inc-sec" id="incomes"><div class="wrap">
+  <div class="sec-head" style="text-align:left;margin-left:0"><span class="eyebrow">Two salaries</span>
+  <h2 class="display">Can <span class="t6">two careers</span> cover the family budget?</h2>
+  <p class="cc-sub">Pick a job and pay level for each earner. The first earner works in product marketing or partnerships, where pay changes by city. The second earner works remotely in French, so pay is the same everywhere and only the tax changes. A typical product marketing salary plus a remote French data analyst leaves about {jsmoney(LEFT['toronto'])} a month in Toronto, {jsmoney(LEFT['montreal'])} in Montreal and {jsmoney(LEFT['vancouver'])} in Vancouver after tax and the costs above.</p></div>
+
+  <div class="cc-earners" id="cc-earners">
+    <div class="cc-earner">
+      <div class="cc-ehead"><span class="cc-enum">1</span><div><b>First earner</b><small>Product marketing and partnerships</small></div></div>
+      <fieldset><legend>Job</legend><div class="cc-pills">{pill("e1job", "pmm", "Product marketing manager", True)}{pill("e1job", "partner", "Partnerships manager")}</div></fieldset>
+      <fieldset><legend>Pay level</legend><div class="cc-pills">{lvl_pills("e1lvl")}</div></fieldset>
+      <fieldset><legend><label for="cc-e1own">Or enter an offer</label></legend>
+        <div class="cc-money"><span>$</span><input id="cc-e1own" type="number" inputmode="numeric" min="0" step="1000" placeholder="Salary a year"></div>
+        <small>An offer replaces the city salaries below.</small></fieldset>
+      <div class="cc-epay">{city_pay}</div>
+    </div>
+    <div class="cc-earner">
+      <div class="cc-ehead"><span class="cc-enum">2</span><div><b>Second earner</b><small>French language work</small></div><span class="cc-remote">Remote only</span></div>
+      <fieldset><legend>Job</legend><div class="cc-pills">{pill("e2job", "data", "French data analyst", True)}{pill("e2job", "tutor", "French tutor, online")}</div></fieldset>
+      <fieldset class="cc-e2data"><legend>Pay level</legend><div class="cc-pills">{lvl_pills("e2lvl")}</div></fieldset>
+      <div class="cc-erow">
+        <fieldset class="cc-e2tutor" hidden><legend><label for="cc-e2rate">Rate an hour</label></legend>
+          <div class="cc-money"><span>$</span><input id="cc-e2rate" type="number" inputmode="decimal" min="0" max="200" step="1" value="{TU['rate']}"></div></fieldset>
+        <fieldset><legend><label for="cc-e2hrs">Hours a week</label></legend>
+          <div class="cc-money"><input id="cc-e2hrs" type="number" inputmode="decimal" min="0" max="60" step="0.5" value="37.5"><span>h</span></div></fieldset>
+        <fieldset class="cc-e2tutor" hidden><legend><label for="cc-e2wks">Weeks a year</label></legend>
+          <div class="cc-money"><input id="cc-e2wks" type="number" inputmode="numeric" min="1" max="52" step="1" value="{TU['weeks']}"><span>wk</span></div></fieldset>
+      </div>
+      <div class="cc-epay cc-epay1"><div><span>Every city</span><b id="cc-e2pay">{jsmoney(DA)}</b><small id="cc-e2note">a year at $41 an hour</small></div></div>
+    </div>
+  </div>
+  <div class="cc-tools"><button type="button" class="btn cc-ghost" id="cc-ireset">Reset both earners</button></div>
+
+  <div class="cc-cards cc-icards">""" + "".join(
+    f'<div class="cc-card" data-icity="{c}"><span class="cc-city">{NAMES[c]}</span><b class="cc-ileft">{jsmoney(LEFT[c])}</b>'
+    f'<small class="cc-sub cc-ilabel">left over a month</small><div class="cc-ibar" role="img" aria-label="Costs as a share of take-home pay"><i class="cc-icost"></i></div>'
+    f'<div class="cc-ilines"><span>Take-home <b class="cc-inet">{jsmoney(TWO[c])}</b></span><span>Costs <b class="cc-icostv">{jsmoney(TOT[c])}</b></span></div></div>'
+    for c in CITIES) + """</div>
+
+  <h3 class="cc-h3">Where the money goes</h3>
+  <div class="cc-tablewrap"><table class="cc-table cc-itable" id="cc-itable"><caption>A year, in Canadian dollars. Each earner is taxed on their own income.</caption>
+    <thead><tr><th scope="col">Line</th>""" + "".join(f'<th scope="col">{NAMES[c]}</th>' for c in CITIES) + """</tr></thead>
+    <tbody>""" + "".join(
+    f'<tr data-irow="{k}" class="cc-ir-{k}"><th scope="row"><b>{esc(lab)}</b>{f"<small>{esc(h)}</small>" if h else ""}</th>' + "".join('<td></td>' for _ in CITIES) + "</tr>"
+    for k, lab, h in inc_rows) + f"""</tbody></table></div>
+
+  <h3 class="cc-h3">Typical pay for these jobs, December 2026</h3>
+  <div class="cc-tablewrap"><table class="cc-table cc-careertable"><caption>Job Bank hourly wages turned into a yearly salary at 37.5 hours a week. Wages updated 18 November 2026.</caption>
+    <thead><tr><th scope="col">Job</th>""" + "".join(f'<th scope="col">{NAMES[c]}</th>' for c in CITIES) + f"""</tr></thead>
+    <tbody>{career_rows}</tbody></table></div>
+  <p class="cc-note">Job Bank has no product marketing title, so product marketing uses marketing managers (NOC 10022) and partnerships uses corporate sales managers (NOC 60010), which covers channel and partner sales. Tech companies often pay more: product marketing surveys put the Toronto median near $127,600. Remote bilingual junior data contracts often pay $20 to $26 an hour. Tutors working for themselves pay both halves of CPP or QPP and no EI. Tax uses 2026 federal and provincial brackets, basic personal amounts, the Canada employment amount and Ontario's surtax and health premium, and skips RRSP, benefits and bonuses, so treat it as an estimate. Add both net incomes to the family income box above to see the Canada Child Benefit.</p>
+</div></section>
+"""
+
 faq_items = "".join(f'<details class="sp-faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)
 faq_sec = ('<section class="bx-sec" data-seo="faq"><div class="wrap bx-faqwrap">'
            '<div class="sec-head" style="text-align:left;margin-left:0"><span class="eyebrow">FAQ</span>'
@@ -365,7 +550,7 @@ src_sec = ('<section class="bx-sec cc-sec" id="sources"><div class="wrap">'
            + '</ul></div></section>\n')
 
 data_js = '<script>window.CC_DATA=' + json.dumps(DATA, separators=(",", ":")) + ';</script>\n'
-page = (head + f'<body data-page="{SLUG}">\n' + nav + hero + '<main id="main">\n' + controls + jobs_sec + notes + faq_sec + src_sec
+page = (head + f'<body data-page="{SLUG}">\n' + nav + hero + '<main id="main">\n' + controls + jobs_sec + notes + inc_sec + faq_sec + src_sec
         + "</main>\n" + foot + "\n" + data_js
         + '<script src="/assets/common.js?v=20261103b"></script>\n<script src="/assets/search.js?v=20261106b" defer></script>\n'
         + f'<script src="/assets/canada-calculator.js?v={V}" defer></script>\n</body>\n</html>\n')
