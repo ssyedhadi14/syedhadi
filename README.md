@@ -50,6 +50,8 @@ Run these after adding or editing any page, and after each scheduled Pipeline No
 python3 build/seo_links_2026_12_07.py   # keyword line in H1, FAQ + FAQPage schema, contextual links, Keep reading block, sitemap lastmod
 python3 build/llms_build.py             # rebuilds site/llms.txt and site/llms-full.txt from the pages in site/
 python3 build/audit_seo_geo.py          # sitewide SEO and GEO score
+python3 build/seo_aeo_2026_12_14.py     # schema consistency: page and article dates agree, series hub items complete
+python3 build/audit_deep.py --verbose   # stricter checks: duplicates, broken links, Open Graph, schema depth, sitemap hygiene
 ```
 
 New pages need one line in `build/keyword_map.py` (primary keyword, secondary keywords, cluster, anchor phrases).

@@ -172,6 +172,8 @@ KW = {
                    ["BMI calculator", "BMI"]),
     "car-mileage-calculator": ("car mileage calculator", ["fuel cost calculator India", "cost per km", "petrol cost calculator"], "finance",
                    ["mileage calculator", "fuel cost", "cost per km", "mileage"]),
+    "rajab": ("Rajab dhikr tracker", ["Rajab amaal daily", "Rajab daily recitations", "Rajab istighfar counter"], "tools",
+                   ["Rajab dhikr tracker", "daily Rajab dhikr"]),
     "qums": ("khums calculator", ["qums calculator", "khums Shia", "how to calculate khums"], "finance",
                    ["khums", "qums"]),
     "calculator": ("free calculators India", ["financial calculators", "EMI SIP FIRE calculators"], "finance",

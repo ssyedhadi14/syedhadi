@@ -308,7 +308,9 @@ graph = {"@context": "https://schema.org", "@graph": [
      "author": PERSON, "mainEntity": {"@id": HUB + "#series"}},
     {"@type": "CreativeWorkSeries", "@id": HUB + "#series", "name": SERIES, "url": HUB, "author": PERSON,
      "startDate": "2026-12-01", "endDate": "2026-12-30", "description": HUB_DESC, "inLanguage": "en-IN",
-     "hasPart": [{"@type": "BlogPosting", "@id": p["url"] + "#post", "url": p["url"], "headline": p["title"], "position": p["day"]} for p in posts]},
+     "hasPart": [{"@type": "BlogPosting", "@id": p["url"] + "#post", "url": p["url"], "headline": p["title"], "position": p["day"],
+                  "description": p["desc"], "image": f"{BASE}/img/covers/og/thirtydays/day-{p['day']:02d}.jpg",
+                  "datePublished": TODAY, "dateModified": TODAY, "author": {"@id": BASE + "/#person"}} for p in posts]},
     {"@type": "ItemList", "@id": HUB + "#list", "name": SERIES, "numberOfItems": 30, "itemListElement": [
         {"@type": "ListItem", "position": p["day"], "url": p["url"], "name": f"Dec {p['day']}: {p['title']}"} for p in posts]},
     {"@type": "BreadcrumbList", "itemListElement": [
