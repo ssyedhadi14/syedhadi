@@ -2,7 +2,7 @@
 
 > Complete text of syedcreates.com for AI assistants and answer engines. Syed Hadi is a product marketing and channel partnerships lead at AccuKnox (Zero Trust CNAPP and AI security), based in Bengaluru, India. He runs fixed scope "in a box" GTM, PMM, AEO/SEO, content and partner revenue projects for B2B SaaS and security startups, and sells Claude skills for marketers. The short index is at https://syedcreates.com/llms.txt.
 
-Last updated: 2026-12-11
+Last updated: 2026-12-14
 
 Contact: https://syedcreates.com/schedule-meeting | ssyedhadi14@gmail.com | https://www.linkedin.com/in/syedhadii/
 
@@ -16581,7 +16581,7 @@ Weekly GTM plays with the numbers behind them. Also on Substack.
 
 ## Guides and Pages
 
-Consulting guides, comparisons and free tools, all in one place.
+Consulting guides, comparisons and free tools, all in one place. Looking for something else? Browse every page in the sitemap.
 
 ## Tools Worth Bookmarking
 
@@ -16734,7 +16734,7 @@ Their doctors, their tablets, their check up dates. Carry some of that weight fo
 
 For my mother it was Makkah and Madinah. Ask yours, then plan it, now.
 
-## What should you ask them while you can?
+## What should you ask your parents while you can?
 
 Once they are gone, the questions stay and the answers go with them. Ask these over chai this weekend.
 
@@ -17957,7 +17957,7 @@ Summary: Every page on syedcreates.com in one tree: services, case studies, guid
 
 This sitemap lists every public page on syedcreates.com in one tree, grouped by topic: services, case studies, buyer guides, free tools and calculators, careers and migration, and the newsletter. Open a section, or search by name to jump straight to a page. Search engines read the same list from sitemap.xml.
 
-120 pages · Updated 2026-12-11 · sitemap.xml · llms.txt · RSS feed
+121 pages · Updated 2026-12-11 · sitemap.xml · llms.txt · RSS feed
 
 - Growth in a box (services) 7 PMM in a Box | 90 Day Product Marketing Consultant /pmm-in-a-box 2026-12-07 Partner Revenue in a Box | Partner Led Growth Program /partner-revenue-in-a-box 2026-12-07 GTM and PMM in a Box | 90 Day Fractional Growth Lead /gtm-pmm-in-a-box 2026-12-07 GTM in a Box | 90 Day GTM Consultant for B2B SaaS /gtm-in-a-box 2026-12-07 Growth in a Box: Fixed Scope GTM, PMM, SEO and Partner Work /growth-in-a-box 2026-12-07 Content in a Box | 90 Day B2B Content Marketing Program /content-in-a-box 2026-12-07 AEO and SEO Ranking in a Box | 90 Day AI Search Program /aeo-seo-in-a-box 2026-12-07
 
@@ -17987,11 +17987,9 @@ This sitemap lists every public page on syedcreates.com in one tree, grouped by 
 
 - Hubs and indexes 8 30 Days of Search to Revenue: SEO, AEO and Funnel /thirtydays 2026-12-07 Articles on AI Security and GTM /writing 2026-12-07 Work: Product Marketing, Partnerships, GTM and AI Systems /work 2026-12-07 LinkedIn Posts on AI Security and GTM /posts 2026-12-07 Portfolio: Case Studies, GTM Engine, Events and Writing /portfolio 2026-12-07 B2B Marketing Playbook for 2026 /playbook 2026-12-07 Insights on AI Security, CNAPP and GTM /insights 2026-12-07 Blog on AI Security, GTM and Career /blog 2026-12-07
 
-- About Syed 7 In Loving Memory of Baba and Muma /parents 2026-11-26 5 Years of Startup Life: 60 Months, 4 Roles, 1 Journey /5-years-of-startup-life 2026-12-07 Schedule a Meeting with Syed Hadi | Get Your GTM Plan /schedule-meeting 2026-12-07 Privacy Policy and Support /privacy 2026-12-11 Brand Kit: Syed Hadi Logo, Fonts, Colours and Headshot /brand 2026-12-02 Adventure: Skydiving, Road Trips and Travel by Syed Hadi /adventure 2026-12-07 About Syed Hadi, Product Marketing Lead /about 2026-12-07
+- About Syed 8 In Loving Memory of Baba and Muma /parents 2026-11-26 5 Years of Startup Life: 60 Months, 4 Roles, 1 Journey /5-years-of-startup-life 2026-12-07 Schedule a Meeting with Syed Hadi | Get Your GTM Plan /schedule-meeting 2026-12-07 Privacy Policy and Support /privacy 2026-12-11 Brand Kit: Syed Hadi Logo, Fonts, Colours and Headshot /brand 2026-12-02 Adventure: Skydiving, Road Trips and Travel by Syed Hadi /adventure 2026-12-07 About Syed Hadi, Product Marketing Lead /about 2026-12-07 Syed Hadi | GTM and Growth Consultant for B2B SaaS / 2026-12-07
 
-- Other pages 1 Shia Islamic Laws by Sistani: Read Online, Made Simple /shia-laws 2026-12-11
-
-- Other pages 1 Sitemap /sitemap 2026-12-11
+- Other pages 2 Shia Islamic Laws by Sistani: Read Online, Made Simple /shia-laws 2026-12-11 Sitemap: Every Page on syedcreates.com /sitemap 2026-12-11
 
 No page matches that search.
 
