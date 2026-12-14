@@ -50,6 +50,7 @@ COLS = [
     ]),
     ("Career and life", [
         ("pr_calc", "/pr-points-calculator", "PR Points", "Australia and Canada CRS", "flag", 355, True),
+        ("canada_calc", "/canada-calculator", "Canada Living Costs", "Toronto, Montreal, Vancouver", "home", 330, True),
         ("salary", "/pmm-salary-2026#calculator", "PMM Salary", "India product marketing pay", "brief", 265, False),
         ("careers", "/software-careers-for-students", "Software Career Quiz", "Find the role that fits you", "compass", 175, False),
         ("bmi", "/bmi-calculator", "BMI and Habits", "Indian cut offs, tracker", "heart", 5, True),
