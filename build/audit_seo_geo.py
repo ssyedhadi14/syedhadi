@@ -22,8 +22,8 @@ SERVICE = {"gtm-in-a-box", "growth-in-a-box", "pmm-in-a-box", "gtm-pmm-in-a-box"
            "referral-partners", "schedule-meeting"}
 SKIP = {"404", "skill-pack-thanks", "thanks"}
 # Pages whose readers are not GTM buyers: a consulting CTA there is noise, not a missing lead path.
-# canada, ielts, tef added 2026-12-14 (test takers and PR applicants, behind the IELTS/TEF paywall).
-NO_CTA = {"privacy", "adventure", "qums", "shia-laws", "skill-pack", "parents", "canada", "ielts", "tef"}
+# canada, ielts, tef added 2026-12-14 (test takers and PR applicants, behind the IELTS/TEF paywall); rajab (worship tracker).
+NO_CTA = {"privacy", "adventure", "qums", "shia-laws", "skill-pack", "parents", "canada", "ielts", "tef", "rajab"}
 
 
 def slug_of(path):

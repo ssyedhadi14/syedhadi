@@ -15,6 +15,9 @@
 //   GET    /api/ielts/tef                                   TEF Canada progress for /tef (signed in, same session)
 //   PUT    /api/ielts/tef        { progress }               save TEF Canada progress
 //   DELETE /api/ielts/tef                                   delete TEF Canada progress only
+//   GET    /api/ielts/rajab                                 Rajab dhikr counts for /rajab (signed in, same session)
+//   PUT    /api/ielts/rajab      { progress }               save Rajab counts (merged per day, newest edit wins)
+//   DELETE /api/ielts/rajab                                 delete Rajab counts only
 //   GET    /api/ielts/admin      header x-admin-key         learner summary (JSON, or ?format=csv)
 //   POST   /api/ielts/assess/writing   { task1, task2 }     AI marks both tasks, saves a report, returns it
 //   POST   /api/ielts/transcribe       raw audio body       speech to text for one Speaking part (audio is not stored)
@@ -50,6 +53,7 @@
 //   ielts:c:<sub>        -> last AI coach summary
 //   ielts:q:<sub>:<day>  -> AI usage counters for the day, TTL 2 days
 //   tef:u:<googleSub>    -> { profile, progress, created, updated }   TEF Canada scores, plan ticks, videos (added 2026-12-09)
+//   rajab:u:<googleSub>  -> { profile, progress, created, updated }   Rajab dhikr counts per Hijri year and day (added 2026-12-14)
 
 import { markWritingTask, markSpeaking, objectiveInsights, coachInsights, transcribe, roundBand, clampBand } from '../../../lib/ielts-ai.mjs';
 
@@ -164,6 +168,41 @@ function sanitizeTef(p) {
   for (const [k, v] of Object.entries(p.videos || {}).slice(0, 100)) if (/^[\w-]{11}$/.test(k) && v === true) out.videos[k] = true;
   for (const [k, v] of Object.entries(p.sheets || {})) if (['co', 'ce', 'ee', 'eo'].includes(k) && v === true) out.sheets[k] = true;
   if (typeof p.testDate === 'string' && /^20\d\d-\d\d-\d\d$/.test(p.testDate)) out.testDate = p.testDate;
+  return out;
+}
+
+// Rajab dhikr progress (/rajab), added 2026-12-14.
+// { years: { "1448": { offset: -2..2, days: { "1".."30": { c: [six counts], t: ms } } } } }
+// Six counts: declaration of faith, seeking forgiveness, forgiveness and repentance, daytime and nighttime
+// repentance, Surah al-Tawhid. Each day carries its last edit time so two devices merge day by day.
+const RAJAB_MAX = [34, 34, 14, 70, 70, 34];
+function sanitizeRajabYear(y) {
+  const out = { offset: 0, days: {} };
+  if (!y || typeof y !== 'object') return out;
+  if (Number.isInteger(y.offset) && y.offset >= -2 && y.offset <= 2) out.offset = y.offset;
+  if (Number.isFinite(y.ot)) out.ot = Math.round(y.ot);
+  for (const [d, v] of Object.entries(y.days || {})) {
+    if (!/^([1-9]|[12]\d|30)$/.test(d) || !v || !Array.isArray(v.c) || !Number.isFinite(v.t)) continue;
+    out.days[d] = { c: RAJAB_MAX.map((m, i) => (Number.isInteger(v.c[i]) ? Math.max(0, Math.min(m, v.c[i])) : 0)), t: Math.round(v.t) };
+  }
+  return out;
+}
+function sanitizeRajab(p) {
+  const out = { years: {} };
+  if (!p || typeof p !== 'object' || !p.years || typeof p.years !== 'object') return out;
+  for (const [yr, y] of Object.entries(p.years).slice(0, 10)) if (/^1[45]\d\d$/.test(yr)) out.years[yr] = sanitizeRajabYear(y);
+  return out;
+}
+// Newest edit wins, day by day, so counts made offline on a phone and a laptop both survive.
+function mergeRajab(a, b) {
+  const out = { years: {} };
+  for (const yr of new Set([...Object.keys(a.years), ...Object.keys(b.years)])) {
+    const x = a.years[yr] || { offset: 0, days: {} }, y = b.years[yr] || { offset: 0, days: {} };
+    const days = { ...x.days };
+    for (const [d, v] of Object.entries(y.days)) if (!days[d] || v.t >= days[d].t) days[d] = v;
+    const yNewer = (y.ot || 0) >= (x.ot || 0);
+    out.years[yr] = { offset: yNewer ? y.offset : x.offset, ot: Math.max(x.ot || 0, y.ot || 0), days };
+  }
   return out;
 }
 
@@ -318,6 +357,7 @@ export async function onRequest(context) {
       } while (cur);
       await env.CR_KV.delete('ielts:c:' + u.sub);
       await env.CR_KV.delete('ielts:u:' + u.sub);
+      await env.CR_KV.delete('rajab:u:' + u.sub);
       await env.CR_KV.delete('ielts:s:' + u.sid);
       return json(200, { ok: true }, { 'Set-Cookie': setCookie('', 0) });
     }
@@ -342,6 +382,33 @@ export async function onRequest(context) {
       }
       if (method === 'DELETE') {
         await env.CR_KV.delete(tkey);
+        return json(200, { ok: true });
+      }
+      return json(405, { ok: false });
+    }
+
+    if (route === 'rajab') {
+      const u = await sessionUser(request, env);
+      if (!u) return json(401, { ok: false, error: 'Signed out' });
+      const rkey = 'rajab:u:' + u.sub;
+      const user = { sub: u.sub, email: u.email, name: u.name, picture: u.picture };
+      if (method === 'GET') {
+        const rec = (await env.CR_KV.get(rkey, 'json')) || {};
+        return json(200, { ok: true, user, progress: sanitizeRajab(rec.progress) });
+      }
+      if (method === 'PUT') {
+        const text = await request.text();
+        if (text.length > MAX_BYTES) return json(413, { ok: false, error: 'Progress too large' });
+        let body; try { body = JSON.parse(text); } catch (e) { return json(400, { ok: false, error: 'Bad JSON' }); }
+        const rec = (await env.CR_KV.get(rkey, 'json')) || { created: Date.now() };
+        rec.profile = user;
+        rec.progress = mergeRajab(sanitizeRajab(rec.progress), sanitizeRajab(body.progress));
+        rec.updated = Date.now();
+        await env.CR_KV.put(rkey, JSON.stringify(rec));
+        return json(200, { ok: true, updated: rec.updated, progress: rec.progress });
+      }
+      if (method === 'DELETE') {
+        await env.CR_KV.delete(rkey);
         return json(200, { ok: true });
       }
       return json(405, { ok: false });
