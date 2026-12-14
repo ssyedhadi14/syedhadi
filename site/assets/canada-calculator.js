@@ -197,3 +197,119 @@
   draw();
 })();
 
+
+/* ---------- two salaries: take-home pay after 2026 tax against family costs (added 2026-12-14) ---------- */
+(function () {
+  "use strict";
+  var D = window.CC_DATA, sec = document.getElementById("incomes");
+  if (!D || !D.careers || !D.tax || !sec) return;
+  var KEY = "sc-canada-incomes-v1", CITIES = ["toronto", "montreal", "vancouver"];
+  var PROV = { toronto: "ON", montreal: "QC", vancouver: "BC" };
+  var C = D.careers, T = D.tax, HY = C.hours_year;
+  var DEF = { e1job: "pmm", e1lvl: "1", e1own: "", e2job: "data", e2lvl: "1", e2rate: String(C.tutor.rate), e2hrs: "", e2wks: String(C.tutor.weeks) };
+  var st = Object.assign({}, DEF);
+  try { var j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j) st = Object.assign(st, j); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function money(n) { return (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-CA"); }
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) && n >= 0 ? n : d; }
+  function track(n, p) { try { if (window.shTrack) window.shTrack(n, p || {}); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+
+  function brackets(inc, br) {
+    var t = 0, lo = 0;
+    for (var i = 0; i < br.length && inc > lo; i++) { var top = br[i][0] == null ? Infinity : br[i][0]; t += (Math.min(inc, top) - lo) * br[i][1]; lo = top; }
+    return t;
+  }
+  /* One person's income tax and payroll deductions. selfEmp pays both halves of CPP or QPP and no EI. */
+  function deductions(gross, prov, selfEmp) {
+    if (gross <= 0) return { tax: 0, pay: 0 };
+    var qc = prov === "QC", k = selfEmp ? 2 : 1, c = T.cpp;
+    var pens = Math.max(0, Math.min(gross, c.ympe) - c.exempt);
+    var base = pens * (qc ? c.qpp_rate : c.rate) * k, enh = pens * c.enh * k;
+    var p2 = Math.max(0, Math.min(gross, c.yampe) - c.ympe) * c.rate2 * k;
+    var ei = selfEmp ? 0 : Math.min(gross, T.ei.max) * (qc ? T.ei.qc_rate : T.ei.rate);
+    var qpip = qc ? Math.min(gross, T.qpip.max) * (selfEmp ? T.qpip.se_rate : T.qpip.rate) : 0;
+    var credit = (base - enh) / k;
+    var taxable = Math.max(0, gross - (enh + p2 + (selfEmp ? (base - enh) / 2 : 0)));
+    var F = T.fed, bpa = F.bpa_max;
+    if (taxable > 181440) bpa -= (F.bpa_max - F.bpa_min) * Math.min(1, (taxable - 181440) / (258482 - 181440));
+    var fed = Math.max(0, brackets(taxable, F.br) - 0.14 * (bpa + (selfEmp ? 0 : Math.min(F.emp, gross)) + credit + ei + qpip));
+    if (qc) fed *= 1 - F.qc_abate;
+    var P = T[prov], prv = Math.max(0, brackets(taxable, P.br) - P.br[0][1] * (P.bpa + (qc ? 0 : credit + ei)));
+    if (prov === "ON") {
+      var base0 = prv; P.surtax.forEach(function (s) { prv += s[1] * Math.max(0, base0 - s[0]); });
+      var t = taxable, h = 0;
+      if (t > 200000) h = Math.min(900, 750 + 0.25 * (t - 200000));
+      else if (t > 72000) h = Math.min(750, 600 + 0.25 * (t - 72000));
+      else if (t > 48000) h = Math.min(600, 450 + 0.25 * (t - 48000));
+      else if (t > 36000) h = Math.min(450, 300 + 0.06 * (t - 36000));
+      else if (t > 20000) h = Math.min(300, 0.06 * (t - 20000));
+      prv += h;
+    }
+    return { tax: fed + prv, pay: base + p2 + ei + qpip };
+  }
+
+  function firstPay(city) { var own = num(st.e1own, 0); return own > 0 ? own : C.first[st.e1job].pay[city][+st.e1lvl] * HY; }
+  function tutor() { return st.e2job === "tutor"; }
+  function secondRate() { return tutor() ? num(st.e2rate, 0) : C.data.pay[+st.e2lvl]; }
+  function secondHours() { return num(st.e2hrs, tutor() ? C.tutor.hours : 37.5); }
+  function secondPay() { return secondRate() * secondHours() * (tutor() ? Math.min(52, num(st.e2wks, C.tutor.weeks)) : 52); }
+
+  function vis() {
+    [].forEach.call(sec.querySelectorAll(".cc-e2tutor"), function (e) { e.hidden = !tutor(); });
+    [].forEach.call(sec.querySelectorAll(".cc-e2data"), function (e) { e.hidden = tutor(); });
+    [].forEach.call(sec.querySelectorAll('input[name="e1lvl"]'), function (e) { e.disabled = num(st.e1own, 0) > 0; });
+  }
+  function sync() {
+    ["e1job", "e1lvl", "e2job", "e2lvl"].forEach(function (n) {
+      var r = sec.querySelector('input[name="' + n + '"][value="' + st[n] + '"]'); if (r) r.checked = true;
+    });
+    $("cc-e1own").value = st.e1own; $("cc-e2rate").value = st.e2rate; $("cc-e2wks").value = st.e2wks;
+    $("cc-e2hrs").value = st.e2hrs || (tutor() ? C.tutor.hours : 37.5);
+    vis();
+  }
+
+  function render() {
+    var costs = (window.__cc && window.__cc.totals) || {}, g2 = secondPay(), rows = {}, best = null, bestLeft = -Infinity;
+    CITIES.forEach(function (c) {
+      var g1 = firstPay(c), a = deductions(g1, PROV[c], false), b = deductions(g2, PROV[c], tutor());
+      var net = g1 + g2 - a.tax - b.tax - a.pay - b.pay, cost = costs[c] || 0, left = net / 12 - cost;
+      rows[c] = { sg: g1, ag: g2, tax: -(a.tax + b.tax), pay: -(a.pay + b.pay), net: net, netm: net / 12, cost: cost, left: left };
+      if (left > bestLeft) { bestLeft = left; best = c; }
+    });
+    CITIES.forEach(function (c, i) {
+      var r = rows[c], card = sec.querySelector('[data-icity="' + c + '"]'), short = r.left < 0;
+      card.querySelector(".cc-ileft").textContent = money(Math.abs(r.left));
+      card.querySelector(".cc-ilabel").textContent = short ? "short each month" : "left over a month";
+      card.querySelector(".cc-inet").textContent = money(r.netm);
+      card.querySelector(".cc-icostv").textContent = money(r.cost);
+      card.querySelector(".cc-icost").style.width = (r.netm > 0 ? Math.min(100, 100 * r.cost / r.netm) : 100).toFixed(1) + "%";
+      card.classList.toggle("cc-short", short);
+      card.classList.toggle("cc-most", c === best && !short);
+      sec.querySelector('[data-ipay="' + c + '"]').textContent = money(r.sg);
+      ["sg", "ag", "tax", "pay", "net", "netm", "cost", "left"].forEach(function (k) {
+        var td = sec.querySelectorAll('tr[data-irow="' + k + '"] td')[i];
+        td.textContent = money(r[k]);
+        if (k === "left") { td.classList.toggle("cc-neg", r[k] < 0); td.classList.toggle("cc-pos", r[k] >= 0); }
+      });
+    });
+    $("cc-e2pay").textContent = money(g2);
+    $("cc-e2note").textContent = tutor()
+      ? "a year as a self-employed tutor, " + money(g2 / 12) + " a month"
+      : "a year at " + money(secondRate()) + " an hour, " + secondHours() + " hours a week";
+  }
+
+  function onEdit(e) {
+    var t = e.target, k = t.name || ({ "cc-e1own": "e1own", "cc-e2rate": "e2rate", "cc-e2hrs": "e2hrs", "cc-e2wks": "e2wks" })[t.id];
+    if (!k || !(k in st)) return;
+    st[k] = t.value;
+    if (k === "e2job") { st.e2hrs = ""; sync(); } else vis();
+    save(); render();
+    if (e.type === "change") track("cc_incomes", { field: k, value: t.type === "radio" ? t.value : "" });
+  }
+  sec.addEventListener("input", onEdit);
+  sec.addEventListener("change", onEdit);
+  $("cc-ireset").addEventListener("click", function () { st = Object.assign({}, DEF); save(); sync(); render(); track("cc_incomes_reset"); });
+  document.addEventListener("cc:update", render);
+  sync(); render();
+})();
