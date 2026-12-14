@@ -23,8 +23,8 @@ DATE = "2026-12-14"
 DATE_H = "14 Dec 2026"
 V = "20261214a"
 TITLE = "Canada Living Cost Calculator: Toronto, Montreal, Vancouver"
-DESC = ("What a family of two adults and one child spends a month in Toronto, Montreal and Vancouver in 2026: "
-        "rent, food, daycare, transit and more, side by side.")
+DESC = ("What a family of two adults and one child spends a month in Toronto, Montreal and Vancouver in 2026, "
+        "and what part-time and odd jobs pay in each city.")
 OG_IMG = f"https://syedcreates.com/img/covers/og/{SLUG}.jpg"
 CITIES = ["toronto", "montreal", "vancouver"]
 NAMES = {"toronto": "Toronto", "montreal": "Montreal", "vancouver": "Vancouver"}
@@ -65,6 +65,23 @@ DATA = {
                   "typical": {"groceries": 1, "eating_out": 1, "household": 1, "kid_extras": 1},
                   "comfort": {"groceries": 1.25, "eating_out": 2, "household": 1.5, "kid_extras": 1.7}},
     "ccb": {"under6": 8157, "six17": 6883, "t1": 38237, "t2": 82847, "r1": 0.07, "r2": 0.032},
+    # Part-time and odd jobs, $ an hour: Job Bank median for the Toronto, Montreal and Lower Mainland-Southwest
+    # regions (wage data published Nov 2025), raised to the minimum wage in force in Dec 2026 where the median is
+    # below it (ON $17.95 from 1 Oct 2026, QC $16.60 from 1 May 2026, BC $18.25 from 1 Jun 2026).
+    # Babysitting uses the provincial median for Quebec and B.C. App delivery uses the legal minimum per hour of
+    # engaged time: Ontario $17.95 (DPWRA), B.C. $21.89; Quebec has no app minimum, so the general minimum is shown.
+    "minwage": {"toronto": 17.95, "montreal": 16.60, "vancouver": 18.25},
+    "jobs": {
+        "cashier": {"name": "Cashier or retail", "pay": {"toronto": 17.95, "montreal": 16.60, "vancouver": 18.25}},
+        "barista": {"name": "Barista or food counter", "pay": {"toronto": 17.95, "montreal": 17.50, "vancouver": 18.25}},
+        "cleaner": {"name": "Cleaner", "pay": {"toronto": 19.23, "montreal": 20.00, "vancouver": 21.91}},
+        "warehouse": {"name": "Warehouse helper", "pay": {"toronto": 21.00, "montreal": 21.00, "vancouver": 20.00}},
+        "security": {"name": "Security guard", "pay": {"toronto": 19.00, "montreal": 20.00, "vancouver": 23.00}},
+        "babysit": {"name": "Babysitter or nanny", "pay": {"toronto": 20.85, "montreal": 21.00, "vancouver": 19.00}},
+        "tutor": {"name": "Tutor", "pay": {"toronto": 18.00, "montreal": 21.98, "vancouver": 18.25}},
+        "delivery": {"name": "Food delivery app", "pay": {"toronto": 17.95, "montreal": 16.60, "vancouver": 21.89}},
+    },
+    "weeks_per_month": 52 / 12,
 }
 
 
@@ -131,6 +148,14 @@ FAQ = [
      f"It can cover a lot. From July 2026 to June 2027 the benefit pays up to {money(CCB_MAX)} a month for a child under six, "
      "tax free. It shrinks as family income rises: by 7% of income above $38,237 for one child, then more slowly above $82,847. "
      "Enter your family net income above to see your estimate."),
+    ("How much do part-time jobs pay in Toronto, Montreal and Vancouver?",
+     "Most entry jobs pay at or near minimum wage: $17.95 an hour in Toronto, $16.60 in Montreal and $18.25 in Vancouver. "
+     "Cleaning, warehouse, security and babysitting pay more, about $19 to $23 an hour. Twenty hours a week at $20 earns about "
+     "$1,730 a month before tax, which covers a third or more of a family's costs."),
+    ("How many hours can international students work in Canada?",
+     "Students with a valid study permit who are enrolled full time can work up to 24 hours a week off campus during "
+     "academic terms, and full time during scheduled breaks such as summer and winter holidays. Hours on campus have no weekly cap. "
+     "Turn on the student switch above to flag any plan that goes over 24 hours."),
     ("Can newcomers get $9.95 a day daycare in Quebec?",
      "Not always. The reduced rate needs a parent who is a Canadian citizen, a permanent resident, a refugee or a person with a "
      "Quebec selection certificate allowed to apply for permanent residence. Many work permit holders pay a non-subsidized "
@@ -149,6 +174,10 @@ SOURCES = [
     ("TransLink pricing and fare zones", "https://www.translink.ca/transit-fares/pricing-and-fare-zones"),
     ("CRA, Canada Child Benefit: how much you can get", "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-much.html"),
     ("Rates.ca, average car insurance in Ontario", "https://rates.ca/insurance-quotes/auto/ontario"),
+    ("Job Bank, wages by occupation and region", "https://www.jobbank.gc.ca/wagereport/occupation/14309"),
+    ("Ontario, rights and protections for digital platform workers", "https://www.ontario.ca/page/rights-and-protections-digital-platform-workers"),
+    ("B.C., minimum wage for delivery and ride-hail workers", "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/forms-resources/igm/esr-part-4-section-18-2"),
+    ("B.C., minimum wage", "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/wages/minimum-wage"),
 ]
 
 # ------------------------------------------------------------------ shell
@@ -187,7 +216,8 @@ graph = [
      "applicationCategory": "FinanceApplication", "operatingSystem": "Any, in a web browser", "isAccessibleForFree": True,
      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "description": DESC, "author": {"@id": pid},
      "featureList": ["Toronto, Montreal and Vancouver side by side", "Rent, food, daycare, transit, car and utilities",
-                     "Canada Child Benefit estimate", "Every figure editable", "Saved in your browser"]},
+                     "Canada Child Benefit estimate", "Part-time and odd job pay by city", "Earnings against living costs",
+                     "Every figure editable", "Saved in your browser"]},
     {"@type": "Table", "@id": URL + "#table", "about": "Typical monthly costs for two adults and one child under six, 2026"},
     {"@type": "BreadcrumbList", "@id": URL + "#breadcrumb", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://syedcreates.com/"},
@@ -230,6 +260,7 @@ hero = f"""<header class="page-hero cc-hero">
     <div class="cc-stats">""" + "".join(
     f'<div class="cc-stat"><span>{NAMES[c]}</span><b>{money(TOT[c])}</b><small>a month</small></div>' for c in ["vancouver", "toronto", "montreal"]
 ) + """</div>
+    <div class="cc-jump"><a class="btn btn-primary" href="#calculator">Living costs</a><a class="btn cc-ghost" href="#jobs">Part-time job pay</a></div>
   </div>
 </header>
 """
@@ -271,6 +302,38 @@ controls = f"""<section class="cc-app-sec" id="calculator" aria-label="Cost of l
 </div></section>
 """
 
+J = DATA["jobs"]
+job_opts = "".join(f'<option value="{k}">{esc(v["name"])}</option>' for k, v in J.items())
+pay_rows = "".join(
+    f'<tr><th scope="row">{esc(v["name"])}</th>' + "".join(f'<td>${v["pay"][c]:.2f}</td>' for c in CITIES) + "</tr>" for k, v in J.items())
+EX = {c: round(20 * DATA["jobs"]["cleaner"]["pay"][c] * DATA["weeks_per_month"]) for c in CITIES}
+jobs_sec = f"""<section class="bx-sec cc-sec cc-jobs" id="jobs"><div class="wrap">
+  <div class="sec-head" style="text-align:left;margin-left:0"><span class="eyebrow">Part-time and odd jobs</span>
+  <h2 class="display">How much can a <span class="t6">part-time job</span> pay in each city?</h2>
+  <p class="cc-sub">Pick one or more jobs and the hours you can work. You will see the monthly pay in each city and how much of the family budget above it covers. Twenty hours a week as a cleaner pays about {money(EX['vancouver'])} a month in Vancouver, {money(EX['montreal'])} in Montreal and {money(EX['toronto'])} in Toronto before tax.</p></div>
+  <div class="cc-jobapp" id="cc-jobapp">
+    <div class="cc-jobs-list" id="cc-jobs-list"></div>
+    <template id="cc-job-tpl"><div class="cc-job"><label class="cc-jl"><span>Job</span><select class="cc-jsel">{job_opts}</select></label>
+      <label class="cc-jl cc-jh"><span>Hours a week</span><input class="cc-jhrs" type="number" inputmode="numeric" min="1" max="60" step="1"></label>
+      <button type="button" class="cc-jdel" aria-label="Remove this job">&times;</button></div></template>
+    <div class="cc-jobtools">
+      <button type="button" class="btn cc-ghost" id="cc-jadd">Add another job</button>
+      <label class="cc-jl cc-jded"><span>Tax and payroll deductions</span><span class="cc-money"><input id="cc-jded" type="number" inputmode="numeric" min="0" max="50" step="1"><span>%</span></span></label>
+      <label class="cc-switch"><input type="checkbox" id="cc-jstudent"><span>I'm an international student</span></label>
+    </div>
+    <p class="cc-jwarn" id="cc-jwarn" hidden></p>
+    <div class="cc-cards cc-jcards">""" + "".join(
+    f'<div class="cc-card" data-jcity="{c}"><span class="cc-city">{NAMES[c]}</span><b class="cc-jtotal">$0</b><small class="cc-sub">a month before tax</small>'
+    f'<div class="cc-bar"><i></i></div><small class="cc-jnet"></small><small class="cc-jcover"></small></div>' for c in CITIES) + """</div>
+  </div>
+  <h3 class="cc-h3">Typical hourly pay, December 2026</h3>
+  <div class="cc-tablewrap"><table class="cc-table cc-paytable"><caption>Median pay an hour from Job Bank, or the current minimum wage where that is higher.</caption>
+    <thead><tr><th scope="col">Job</th>""" + "".join(f'<th scope="col">{NAMES[c]}</th>' for c in CITIES) + f"""</tr></thead>
+    <tbody>{pay_rows}<tr class="cc-min"><th scope="row">Minimum wage</th>""" + "".join(f'<td>${DATA["minwage"][c]:.2f}</td>' for c in CITIES) + """</tr></tbody></table></div>
+  <p class="cc-note">Delivery apps pay their minimum only for engaged time, from accepting an order to dropping it off, so pay per logged-in hour is often lower. Tips come on top. Quebec sets no minimum for app work. Odd jobs found through apps or neighbours, like moving help or yard work, often pay $20 to $30 an hour in cash but come with no guarantee; pick any job above and type your own rate in the table.</p>
+</div></section>
+"""
+
 notes = f"""<section class="bx-sec cc-sec cc-alt" id="breakdown"><div class="wrap">
   <div class="sec-head" style="text-align:left;margin-left:0"><span class="eyebrow">What drives the gap</span>
   <h2 class="display">Why does <span class="t6">Montreal</span> cost less?</h2></div>
@@ -302,7 +365,7 @@ src_sec = ('<section class="bx-sec cc-sec" id="sources"><div class="wrap">'
            + '</ul></div></section>\n')
 
 data_js = '<script>window.CC_DATA=' + json.dumps(DATA, separators=(",", ":")) + ';</script>\n'
-page = (head + f'<body data-page="{SLUG}">\n' + nav + hero + '<main id="main">\n' + controls + notes + faq_sec + src_sec
+page = (head + f'<body data-page="{SLUG}">\n' + nav + hero + '<main id="main">\n' + controls + jobs_sec + notes + faq_sec + src_sec
         + "</main>\n" + foot + "\n" + data_js
         + '<script src="/assets/common.js?v=20261103b"></script>\n<script src="/assets/search.js?v=20261106b" defer></script>\n'
         + f'<script src="/assets/canada-calculator.js?v={V}" defer></script>\n</body>\n</html>\n')
