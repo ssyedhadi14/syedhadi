@@ -21,7 +21,7 @@ SLUG = "canada-calculator"
 URL = "https://syedcreates.com/" + SLUG
 DATE = "2026-12-14"
 DATE_H = "14 Dec 2026"
-V = "20261214a"
+V = "20261214b"
 TITLE = "Canada Living Cost Calculator: Toronto, Montreal, Vancouver"
 DESC = ("What a family of two adults and one child spends a month in Toronto, Montreal and Vancouver in 2026, "
         "and what part-time and odd jobs pay in each city.")
