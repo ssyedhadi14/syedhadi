@@ -1,0 +1,71 @@
+/* month-tracker.css: /shaban and /ramadhan pages. Loaded after rajab.css, which holds the shared tracker styles. 2026-12-15 */
+
+/* tick-box items */
+.mt-check{display:flex;align-items:center;gap:10px;min-width:150px;justify-content:center;padding:14px 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:border-color .2s,background .2s}
+.mt-check i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;border:2px solid var(--ink-3);font-style:normal;font-size:14px;color:transparent;flex:none}
+.mt-check:hover{border-color:var(--accent)}
+.mt-check:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mt-check[aria-pressed="true"]{border-color:#16a34a;background:#16a34a14;color:#15803d}
+.mt-check[aria-pressed="true"] i{background:#16a34a;border-color:#16a34a;color:#fff}
+.rj-item[hidden]{display:none}
+.mt-when{display:inline-block;margin-left:6px;font:700 11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#f59e0b22;color:#b45309;vertical-align:middle}
+.mt-sug{color:var(--ink-3);font-weight:500}
+.mt-special{margin:14px 4px 0;padding:12px 16px;border-radius:14px;background:#f59e0b18;border:1px solid #f59e0b44;color:var(--ink);font-weight:600;font-size:14px}
+.mt-special[hidden]{display:none}
+.rj-cell.mt-mark::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:#f59e0b}
+.mt-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--ink-3)}
+.mt-legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f59e0b;margin-right:6px}
+
+/* hero facts */
+.mt-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mt-facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.mt-facts b{display:block;font:800 16px "Plus Jakarta Sans",Inter,sans-serif}
+.mt-facts small{color:var(--ink-3);font-size:12px}
+
+/* 5W1H */
+.mt-6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.mt-6 article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.mt-6 h3{margin:0 0 8px;font:800 18px "Plus Jakarta Sans",Inter,sans-serif;display:flex;align-items:center;gap:10px}
+.mt-6 h3 span{display:grid;place-items:center;min-width:56px;height:28px;padding:0 8px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font:800 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.mt-6 p{margin:0;color:var(--ink-2);font-size:15px}
+.mt-6 ul{margin:8px 0 0;padding-left:18px;color:var(--ink-2);font-size:15px}
+.mt-6 li{margin:4px 0}
+
+/* sayings */
+.mt-quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.mt-quotes figure{margin:0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:18px 20px}
+.mt-quotes blockquote{margin:0;font-size:16px;color:var(--ink);line-height:1.6}
+.mt-quotes figcaption{margin-top:10px;font-size:13px;color:var(--ink-3)}
+.mt-quotes figcaption b{color:var(--ink-2)}
+.mt-benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;margin:22px 0 0;padding:0;list-style:none}
+.mt-benefits li{position:relative;padding-left:28px;color:var(--ink-2)}
+.mt-benefits li::before{content:"✓";position:absolute;left:0;top:0;color:#16a34a;font-weight:800}
+.mt-benefits b{color:var(--ink)}
+
+/* amal list and timeline */
+.mt-amal{display:grid;gap:12px;margin-top:22px;counter-reset:a;list-style:none;padding:0}
+.mt-amal li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 60px;position:relative}
+.mt-amal li::before{counter-increment:a;content:counter(a);position:absolute;left:18px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 13px Inter,sans-serif}
+.mt-amal b{display:block;margin-bottom:3px}
+.mt-amal p{margin:0;color:var(--ink-2);font-size:15px}
+.mt-time{list-style:none;margin:24px 0 0;padding:0;border-left:2px solid var(--line)}
+.mt-time li{position:relative;padding:0 0 22px 24px}
+.mt-time li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.rj-alt .mt-time li::before{box-shadow:0 0 0 4px var(--bg-soft)}
+.mt-time .mt-d{font:700 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.mt-time b{display:block;font:700 17px "Plus Jakarta Sans",Inter,sans-serif;margin:2px 0}
+.mt-time p{margin:0;color:var(--ink-2);font-size:15px;max-width:760px}
+
+/* series nav */
+.mt-series{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.mt-series a,.mt-series span{display:block;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.mt-series a:hover{border-color:var(--accent)}
+.mt-series span{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.mt-series small{display:block;color:var(--ink-3);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.mt-series b{font:800 17px "Plus Jakarta Sans",Inter,sans-serif}
+
+@media (max-width:980px){.mt-6{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .mt-6,.mt-quotes,.mt-benefits,.mt-series{grid-template-columns:1fr}
+  .mt-check{width:100%}
+}

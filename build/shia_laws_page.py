@@ -335,7 +335,7 @@ src_sec = ('<section class="bx-sec sl-sec" id="sources"><div class="wrap">'
            '<ul class="sl-src">' + "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(t)}</a></li>' for t, u in SOURCES)
            + '</ul><p class="sl-sub">The book is translated and annotated by Mohammed Ali Ismail and published by the World Federation of '
            'Khoja Shia Ithna-Asheri Muslim Communities (ISBN 978-1-78991-071-1). The PDF stays on sistani.org and is shown here as published. '
-           'Working out your khums? Use the <a href="/qums">Qums calculator</a>. Counting your daily Rajab recitations? Use the <a href="/rajab">Rajab dhikr tracker</a>.</p></div></section>\n')
+           'Working out your khums? Use the <a href="/qums">Qums calculator</a>. Counting your daily Rajab recitations? Use the <a href="/rajab">Rajab dhikr tracker</a>, then the <a href="/shaban">Sha'ban</a> and <a href="/ramadhan">Ramadan</a> amaal guides.</p></div></section>\n')
 
 page = (head + '<body data-page="shia-laws">\n' + nav + hero + '<main id="main">\n'
         + read_sec + start_sec + chapters_sec + terms_sec + faq_sec + src_sec + "</main>\n" + foot + "\n"
