@@ -53,6 +53,7 @@ python3 build/audit_seo_geo.py          # sitewide SEO and GEO score
 python3 build/seo_aeo_2026_12_14.py     # schema consistency: page and article dates agree, series hub items complete
 python3 build/audit_deep.py --verbose   # stricter checks: duplicates, broken links, Open Graph, schema depth, sitemap hygiene
 python3 build/footer_links_2026_12_15.py  # footer: Rajab, Sha'ban, Ramadan under Links, llms.txt next to Sitemap (one-off, idempotent)
+python3 build/a11y_nav_2026_12_15.py      # nav: accessible name on the icon-only Schedule meeting button on phones (one-off, idempotent)
 ```
 
 New pages need one line in `build/keyword_map.py` (primary keyword, secondary keywords, cluster, anchor phrases).

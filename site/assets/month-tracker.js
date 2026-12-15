@@ -8,7 +8,8 @@
  *          /tef and /rajab, functions/api/ielts/[[path]].js, routes "shaban" and "ramadhan") syncs it across
  *          devices; each day carries its last edit time and the newest edit of a day wins.
  *          The month's first day comes from the Umm al-Qura calendar in the browser (Intl), shifted by the reader's
- *          own moon sighting setting (-2 to +2 days).
+ *          own moon sighting setting (-2 to +2 days). The month has 29 or 30 days, also from that calendar, so the day
+ *          after a 29 day month (such as Eid al-Fitr after Ramadan) is never offered as a day 30. QA fixes 2026-12-15.
  * Owner: Syed Hadi (syedcreates.com)
  */
 (function () {
@@ -52,22 +53,24 @@
 
   /* ---------- state ---------- */
   var today = midnight(new Date()), R = findMonth(today), YR = String(R.year);
+  var LEN = 30;
+  if (hf) { try { LEN = hijri(addDays(R.start, 29)).month === C.month ? 30 : 29; } catch (e) { LEN = 30; } }
   var mem = { years: {} }, canStore = true;
   function blankYear() { return { offset: 0, ot: 0, days: {} }; }
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
-      if (raw) { var j = JSON.parse(raw); if (j && j.years) mem = j; }
+      if (raw) { try { var j = JSON.parse(raw); if (j && j.years && typeof j.years === "object") mem = j; } catch (x) {} }
       localStorage.setItem(KEY + "-t", "1"); localStorage.removeItem(KEY + "-t");
     } catch (e) { canStore = false; }
     if (!mem.years[YR]) mem.years[YR] = blankYear();
   }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(mem)); canStore = true; } catch (e) { canStore = false; } }
-  function Y() { return mem.years[YR]; }
+  function Y() { var y = mem.years[YR]; if (!y || typeof y !== "object") y = mem.years[YR] = blankYear(); if (!y.days || typeof y.days !== "object") y.days = {}; return y; }
   function start() { return addDays(R.start, Y().offset || 0); }
   function dayOf(d) { return Math.round((midnight(d) - start()) / DAY) + 1; }
   function dateOf(n) { return addDays(start(), n - 1); }
-  function counts(n) { var e = Y().days[n]; var c = e ? e.c.slice(0, N) : zeros(); while (c.length < N) c.push(0); return c; }
+  function counts(n) { var e = Y().days[n]; var c = e && Array.isArray(e.c) ? e.c.slice(0, N).map(function (v, i) { return Math.max(0, Math.min(MAX[i], v | 0)); }) : zeros(); while (c.length < N) c.push(0); return c; }
   function applies(i, n) {
     var it = C.items[i];
     if (it.days) return it.days.indexOf(n) >= 0;
@@ -86,7 +89,7 @@
   }
 
   load();
-  var todayN = dayOf(today), sel = Math.min(30, Math.max(1, todayN));
+  var todayN = dayOf(today), sel = Math.min(LEN, Math.max(1, todayN));
 
   /* ---------- render ---------- */
   function status(t, cls) { var s = $("rj-sync"); if (s) { s.textContent = t; s.className = "rj-sync" + (cls ? " " + cls : ""); } }
@@ -100,8 +103,8 @@
     var c = counts(sel), sc = score(sel), d = dateOf(sel);
     $("rj-day").textContent = "Day " + sel + " of " + C.monthName;
     $("rj-date").textContent = fmt(d, { weekday: "long", day: "numeric", month: "long" }) + " · " + YR + " AH";
-    $("rj-today").hidden = sel === todayN || todayN < 1 || todayN > 30;
-    $("rj-prev").disabled = sel <= 1; $("rj-next").disabled = sel >= 30;
+    $("rj-today").hidden = sel === todayN || todayN < 1 || todayN > LEN;
+    $("rj-prev").disabled = sel <= 1; $("rj-next").disabled = sel >= LEN;
     var tag = $("rj-tag");
     tag.textContent = sel === todayN ? "Today" : sel < todayN ? "Past day" : "Upcoming";
     tag.className = "rj-tag " + (sel === todayN ? "on" : "");
@@ -138,13 +141,13 @@
     $("rj-done").hidden = sc.full < sc.tot;
     var pre = $("rj-pre");
     if (todayN < 1) { pre.hidden = false; pre.textContent = C.monthName + " " + YR + " begins on " + fmt(start(), { weekday: "long", day: "numeric", month: "long" }) + " (in " + (1 - todayN) + (1 - todayN === 1 ? " day" : " days") + "). You can look through the days now."; }
-    else if (todayN > 30) { pre.hidden = false; pre.textContent = C.monthName + " " + YR + " has ended. Your progress is kept below. May Allah accept it."; }
+    else if (todayN > LEN) { pre.hidden = false; pre.textContent = C.monthName + " " + YR + " has ended. Your progress is kept below. May Allah accept it."; }
     else pre.hidden = true;
     renderMonth(); renderMoon(); savedNote();
   }
   function renderMonth() {
     var g = $("rj-grid"), h = "", full = 0;
-    for (var n = 1; n <= 30; n++) {
+    for (var n = 1; n <= LEN; n++) {
       var p = score(n).pct; if (p >= 100) full++;
       var mark = C.marks && C.marks[n] ? ' title="' + C.marks[n] + '"' : "";
       var cls = "rj-cell" + (n === sel ? " sel" : "") + (n === todayN ? " today" : "") + (p >= 100 ? " full" : p > 0 ? " part" : "") + (n > todayN ? " future" : "") + (C.marks && C.marks[n] ? " mt-mark" : "");
@@ -180,8 +183,8 @@
     else if ((t = e.target.closest(".mt-check")) && (card = t.closest(".rj-item"))) { var i = +card.getAttribute("data-i"); bump(i, 0, counts(sel)[i] >= 1 ? 0 : 1); }
     else if ((t = e.target.closest(".rj-cell"))) { sel = +t.getAttribute("data-day"); render(); $("rj-panel").scrollIntoView({ behavior: "smooth", block: "start" }); }
     else if (e.target.closest("#rj-prev")) { if (sel > 1) { sel--; render(); } }
-    else if (e.target.closest("#rj-next")) { if (sel < 30) { sel++; render(); } }
-    else if (e.target.closest("#rj-today")) { sel = Math.min(30, Math.max(1, todayN)); render(); }
+    else if (e.target.closest("#rj-next")) { if (sel < LEN) { sel++; render(); } }
+    else if (e.target.closest("#rj-today")) { sel = Math.min(LEN, Math.max(1, todayN)); render(); }
     else if (e.target.closest("#rj-reset")) {
       if (!counts(sel).some(function (v) { return v > 0; })) return;
       if (confirm("Reset everything for day " + sel + " of " + C.monthName + "? This cannot be undone.")) { setCounts(sel, zeros()); render(); track("mt_reset"); }
@@ -190,12 +193,12 @@
   });
   $("rj-moon").addEventListener("change", function () {
     Y().offset = parseInt(this.value, 10) || 0; Y().ot = Date.now(); persist(); queue();
-    todayN = dayOf(today); sel = Math.min(30, Math.max(1, todayN)); render(); track("mt_moon", { offset: Y().offset });
+    todayN = dayOf(today); sel = Math.min(LEN, Math.max(1, todayN)); render(); track("mt_moon", { offset: Y().offset });
   });
   document.addEventListener("keydown", function (e) {
     if (e.target.closest && e.target.closest("input, select, textarea, button")) return;
     if (e.key === "ArrowLeft" && sel > 1) { sel--; render(); }
-    else if (e.key === "ArrowRight" && sel < 30) { sel++; render(); }
+    else if (e.key === "ArrowRight" && sel < LEN) { sel++; render(); }
   });
   function share() {
     var data = { title: document.title, text: "A daily " + C.monthName + " amaal tracker that saves your progress.", url: location.origin + "/" + C.slug };
@@ -216,7 +219,7 @@
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState !== "visible") return;
     var t = midnight(new Date());
-    if (t - today !== 0) { var was = sel === todayN; today = t; todayN = dayOf(today); if (was) sel = Math.min(30, Math.max(1, todayN)); render(); }
+    if (t - today !== 0) { var was = sel === todayN; today = t; todayN = dayOf(today); if (was) sel = Math.min(LEN, Math.max(1, todayN)); render(); }
   });
 
   /* ---------- optional cloud sync ---------- */
