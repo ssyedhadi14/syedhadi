@@ -155,3 +155,10 @@
   .rj-moonmark{font-size:56px;top:16px}
 }
 @media (prefers-reduced-motion:reduce){.rj-item.pop .rj-tapin{animation:none}.rj-prog i,.rj-cell::before{transition:none}}
+
+/* lecture videos on /rajab, /shaban, /ramadhan (yt-card base styles live in site.css). 2026-12-15 */
+#lectures .yt-body p{margin:2px 0 0;font-size:14px;color:var(--ink-2);line-height:1.5}
+#lectures .yt-body{flex:1}
+.mt-len{position:absolute;right:10px;bottom:10px;padding:3px 8px;border-radius:6px;background:rgba(10,6,30,.82);color:#fff;font:600 12px Inter,sans-serif}
+.mt-ytlink{margin-top:auto;padding-top:10px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+#lectures .yt-frame:focus-visible{outline:3px solid var(--accent);outline-offset:3px}

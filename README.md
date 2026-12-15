@@ -56,6 +56,8 @@ python3 build/footer_links_2026_12_15.py  # footer: Rajab, Sha'ban, Ramadan unde
 python3 build/a11y_nav_2026_12_15.py      # nav: accessible name on the icon-only Schedule meeting button on phones (one-off, idempotent)
 ```
 
+Lecture videos on /rajab, /shaban and /ramadhan live in `build/islamic_videos.py` (six per page). Change a video id there, then rebuild with `python3 build/rajab_page.py` or `python3 build/sacred_months_page.py`.
+
 New pages need one line in `build/keyword_map.py` (primary keyword, secondary keywords, cluster, anchor phrases).
 Both scripts are idempotent. `/llm.txt` redirects to `/llms.txt`.
 
