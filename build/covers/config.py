@@ -93,6 +93,7 @@ COVERS = {
     "pte-tef-preparation-guide": ("PTE and TEF,", "decoded", "Test prep guide", "langtest"),
     "pr-points-calculator": ("Know your PR", "points", "Australia + Canada", "flags"),
     "canada-calculator": ("What a family of three", "spends", "Toronto, Montreal, Vancouver", "calculator"),
+    "rajab": ("Allah's month, one dhikr at a", "time", "Rajab dhikr tracker", "calendar"),
     "shaban": ("The Prophet's month, day by", "day", "Sha'ban amaal tracker", "calendar"),
     "ramadhan": ("Guests of Allah, day by", "day", "Ramadan amaal tracker", "calendar"),
     "canada-jobs": ("The right Canada", "job boards", "Product marketing and bilingual French", "briefcase"),
