@@ -104,6 +104,8 @@ Last updated: 2026-12-15. Every public page of the site is listed below with its
 - [How to Build a SaaS Partner Program That Brings Pipeline](https://syedcreates.com/how-to-build-a-saas-partner-program): A practical guide to building a SaaS partner program. Pick the right partner types, recruit fewer and better partners, enable them and run joint pipeline you ca
 
 ## Free GTM, SEO and AEO tools
+- [Sha'ban Amaal Guide and Daily Tracker, 1448 AH](https://syedcreates.com/shaban): Sha'ban explained: what, why, when and how, sayings of the Prophet and Imams, the night of the 15th, and a daily amaal tracker that saves your progress.
+- [Ramadan Amaal Guide and Daily Tracker, 1448 AH](https://syedcreates.com/ramadhan): Ramadan explained: what, why, when and how, sayings of the Prophet and Imams, the Nights of Qadr, and a daily amaal tracker that saves your progress.
 - [Rajab Daily Dhikr Tracker: 256 Recitations, Saved](https://syedcreates.com/rajab): Count your daily Rajab dhikr with tap counters for six recitations, see all 30 days at a glance, and keep your progress saved on any device.
 - [GTM and Marketing Tools I Actually Use](https://syedcreates.com/tools): 30 tools behind the GTM of a B2B security startup: Claude, Apollo, Factors.ai, Sales Navigator, Lovable, Brevo, LLMLabs, Figma and more, with how each is used.
 - [Claude Skills for Marketers | GTM, SEO and Content Pack](https://syedcreates.com/skill-pack): Claude skills for marketers and GTM teams: prompt polisher, humanizer, company research, SEO blog grader and content calendar. Install in Claude or Claude Code.

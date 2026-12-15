@@ -280,7 +280,8 @@ steps_sec = ('<section class="bx-sec rj-sec rj-alt" id="how"><div class="wrap">'
              '<p class="rj-sub">About 11 minutes a day, in four simple habits. These are recommended acts, not obligations, so go at your own pace.</p></div>'
              '<ol class="rj-steps">' + "".join(f"<li><b>{esc(t)}</b><p>{esc(d)}</p></li>" for t, d in STEPS) + "</ol>"
              '<p class="rj-note">Want to read the rulings behind your worship? See <a href="/shia-laws">Ayatollah Sistani\'s Islamic Laws, made simple</a>, '
-             'and work out your yearly khums with the <a href="/qums">Qums calculator</a>.</p></div></section>\n')
+             'and work out your yearly khums with the <a href="/qums">Qums calculator</a>. When Rajab ends, carry on with the '
+             '<a href="/shaban">Sha\'ban amaal guide and tracker</a>, then the <a href="/ramadhan">Ramadan amaal guide and tracker</a>.</p></div></section>\n')
 
 faq_items = "".join(f'<details class="sp-faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)
 faq_sec = ('<section class="bx-sec" data-seo="faq"><div class="wrap bx-faqwrap">'
