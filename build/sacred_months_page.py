@@ -18,11 +18,13 @@ import json
 import os
 import re
 
+from islamic_videos import videos_section  # build/islamic_videos.py: six Shia lectures per month
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 DATE = "2026-12-15"
 DATE_H = "15 Dec 2026"
-V = "20261215b"
+V = "20261215c"
 SALAWAT_AR = "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ"
 SALAWAT_TR = "Allāhumma ṣalli ʿalā Muḥammadin wa āli Muḥammad."
 SALAWAT_EN = "O Allah, send blessings on Muhammad and the family of Muhammad."
@@ -592,7 +594,7 @@ def build(P):
                'May Allah accept our worship and forgive our sins. Please remember us in your prayers.</p></div></div></section>\n')
     cfg_js = "<script>window.MT=" + json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
     page = (head + f'<body data-page="{slug}">\n' + nav + hero + '<main id="main">\n'
-            + app + month + about_sec + say_sec + amal_sec + days_sec + how_sec + faq_sec + src_sec + "</main>\n" + foot + "\n"
+            + app + month + about_sec + say_sec + amal_sec + days_sec + how_sec + videos_section(slug, name, alt=True) + faq_sec + src_sec + "</main>\n" + foot + "\n"
             + '<script src="/assets/common.js?v=20261103b"></script>\n'
             + '<script src="/assets/search.js?v=20261106b" defer></script>\n'
             + cfg_js + f'<script src="/assets/month-tracker.js?v={V}" defer></script>\n</body>\n</html>\n')

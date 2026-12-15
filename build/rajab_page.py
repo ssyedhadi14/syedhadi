@@ -16,13 +16,15 @@ import json
 import os
 import re
 
+from islamic_videos import videos_section  # build/islamic_videos.py: six Shia lectures per month
+
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 URL = "https://syedcreates.com/rajab"
 DATE = "2026-12-14"
 DATE_H = "14 Dec 2026"
-V = "20261215b"
+V = "20261215c"
 TITLE = "Rajab Daily Dhikr Tracker: 256 Recitations, Saved"
 DESC = ("Count your daily Rajab dhikr with tap counters for six recitations, see all 30 days at a glance, "
         "and keep your progress saved on any device.")
@@ -304,7 +306,7 @@ src_sec = ('<section class="bx-sec rj-sec" id="sources"><div class="wrap">'
            '</div></section>\n')
 
 page = (head + '<body data-page="rajab">\n' + nav + hero + '<main id="main">\n'
-        + app_sec + month_sec + goals_sec + steps_sec + faq_sec + src_sec + "</main>\n" + foot + "\n"
+        + app_sec + month_sec + goals_sec + steps_sec + videos_section("rajab", "Rajab") + faq_sec + src_sec + "</main>\n" + foot + "\n"
         + '<script src="/assets/common.js?v=20261103b"></script>\n'
         + '<script src="/assets/search.js?v=20261106b" defer></script>\n'
         + f'<script src="/assets/rajab.js?v={V}" defer></script>\n</body>\n</html>\n')

@@ -307,4 +307,22 @@
     cloud.checked = true;
     if (j && j.ok) adopt(j.user, j.progress); else renderAccount();
   }).catch(function () { cloud.checked = true; renderAccount(); });
+  /* ---------- lecture videos: thumbnail first, YouTube player only after a tap (2026-12-15) ---------- */
+  function playVideo(f) {
+    if (!f || f.getAttribute("data-on")) return;
+    var i = document.createElement("iframe");
+    i.src = "https://www.youtube-nocookie.com/embed/" + f.getAttribute("data-id") + "?autoplay=1&rel=0&playsinline=1";
+    i.title = f.getAttribute("data-title") || "Lecture video";
+    i.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    i.allowFullscreen = true; i.loading = "lazy";
+    i.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    i.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0";
+    f.innerHTML = ""; f.appendChild(i); f.setAttribute("data-on", "1"); f.removeAttribute("role"); f.removeAttribute("tabindex");
+    try { if (window.shTrack) window.shTrack("lecture_play", { id: f.getAttribute("data-id"), page: location.pathname }); } catch (e) {}
+  }
+  document.addEventListener("click", function (e) { var f = e.target.closest && e.target.closest("#lectures .yt-frame"); if (f) playVideo(f); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var f = e.target.closest && e.target.closest("#lectures .yt-frame"); if (f) { e.preventDefault(); playVideo(f); }
+  });
 })();
