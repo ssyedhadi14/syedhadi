@@ -8,6 +8,9 @@
 .mt-check[aria-pressed="true"]{border-color:#16a34a;background:#16a34a14;color:#15803d}
 .mt-check[aria-pressed="true"] i{background:#16a34a;border-color:#16a34a;color:#fff}
 .rj-item[hidden]{display:none}
+/* dark theme: keep the badges and ticked state readable (QA 2026-12-15) */
+:root[data-theme="dark"] .mt-when{background:#f59e0b26;color:#fcd34d}
+:root[data-theme="dark"] .mt-check[aria-pressed="true"]{color:#4ade80}
 .mt-when{display:inline-block;margin-left:6px;font:700 11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#f59e0b22;color:#b45309;vertical-align:middle}
 .mt-sug{color:var(--ink-3);font-weight:500}
 .mt-special{margin:14px 4px 0;padding:12px 16px;border-radius:14px;background:#f59e0b18;border:1px solid #f59e0b44;color:var(--ink);font-weight:600;font-size:14px}

@@ -13,6 +13,7 @@
 .rj-sub{color:var(--ink-2);max-width:760px}
 .rj-muted{color:var(--ink-3);font-size:14px}
 .rj-warn{color:#c2410c}
+:root[data-theme="dark"] .rj-warn{color:#fb923c}
 .rj-ar{font-family:"Amiri","Noto Naskh Arabic","Scheherazade New","Geeza Pro","Traditional Arabic",serif;font-size:clamp(24px,3.4vw,32px);line-height:1.9;margin:0;color:var(--ink);text-align:right}
 
 /* app layout */
@@ -105,7 +106,7 @@
 .rj-cell>*{position:relative}
 .rj-cell b{font:800 18px "Plus Jakarta Sans",Inter,sans-serif}
 .rj-cell small{font-size:11px;color:var(--ink-3)}
-.rj-cell.future{opacity:.6}
+.rj-cell.future{background:transparent;border-style:dashed}
 .rj-cell.today{box-shadow:inset 0 0 0 2px var(--accent)}
 .rj-cell.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .rj-cell.sel.today{box-shadow:0 0 0 2px var(--accent),inset 0 0 0 2px var(--accent)}

@@ -23,7 +23,7 @@ SITE = os.path.join(ROOT, "site")
 URL = "https://syedcreates.com/rajab"
 DATE = "2026-12-14"
 DATE_H = "14 Dec 2026"
-V = "20261214a"
+V = "20261215b"
 TITLE = "Rajab Daily Dhikr Tracker: 256 Recitations, Saved"
 DESC = ("Count your daily Rajab dhikr with tap counters for six recitations, see all 30 days at a glance, "
         "and keep your progress saved on any device.")
@@ -194,7 +194,7 @@ hero = f"""<header class="page-hero rj-hero">
 def item_card(i, it):
     key, num, name, times, ar, tr, en, _ = it
     arabic = "".join(f'<p class="rj-ar" lang="ar" dir="rtl">{esc(a)}</p>' for a in ar)
-    return f"""<article class="rj-item" data-name="{esc(name)}" id="rj-{key}">
+    return f"""<article class="rj-item" data-name="{esc(name)}" id="rj-item-{key}">
       <div class="rj-ihead"><span class="rj-num">{num}</span><div><h3>{esc(name)}</h3><small>{times} times a day</small></div></div>
       <div class="rj-words">{arabic}<p class="rj-tr">{esc(tr)}</p><p class="rj-en">{esc(en)}</p></div>
       <div class="rj-count">
@@ -268,7 +268,7 @@ goals_sec = f"""<section class="bx-sec rj-sec" id="goals"><div class="wrap">
   <div class="sec-head" style="text-align:left;margin-left:0"><span class="eyebrow">Monthly goals</span>
   <h2 class="display">How many times over the <span class="t6">whole month</span>?</h2>
   <p class="rj-sub">The narrations speak of 1,000 recitations in Rajab. The daily counts split that across the month, and your running totals are below.</p></div>
-  <div class="rj-tablewrap"><table class="rj-table"><thead><tr><th scope="col">Recitation</th><th scope="col">Daily</th><th scope="col">Month goal</th><th scope="col">Your total</th></tr></thead>
+  <div class="rj-tablewrap" tabindex="0" role="region" aria-label="Rajab totals table"><table class="rj-table"><thead><tr><th scope="col">Recitation</th><th scope="col">Daily</th><th scope="col">Month goal</th><th scope="col">Your total</th></tr></thead>
   <tbody>{goal_rows}</tbody></table></div>
   <p class="rj-note"><b>A 29 day Rajab?</b> 34 a day comes to 986. Add 14 more of the declaration of faith, seeking forgiveness and Surah al-Tawhid on any day to reach 1,000. In a 30 day month, 34 a day already passes it.</p>
 </div></section>
