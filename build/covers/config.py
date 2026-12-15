@@ -93,6 +93,7 @@ COVERS = {
     "pte-tef-preparation-guide": ("PTE and TEF,", "decoded", "Test prep guide", "langtest"),
     "pr-points-calculator": ("Know your PR", "points", "Australia + Canada", "flags"),
     "canada-calculator": ("What a family of three", "spends", "Toronto, Montreal, Vancouver", "calculator"),
+    "canada-jobs": ("The right Canada", "job boards", "Product marketing and bilingual French", "briefcase"),
     "ielts": ("Band 7, without the", "paywall", "IELTS General Training", "langtest"),
     "tef": ("NCLC 7 and above, module by", "module", "TEF Canada", "langtest"),
     "salary-calculator": ("45 years of glow", "up", "Salary calculator", "chart"),

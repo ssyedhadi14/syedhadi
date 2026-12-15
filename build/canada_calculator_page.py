@@ -452,7 +452,7 @@ notes = f"""<section class="bx-sec cc-sec cc-alt" id="breakdown"><div class="wra
     <div><h3>Transit is similar, cars are not</h3><p>Two adults pay $220 to $310 a month for transit and young children ride free in all three. A car adds most in Toronto, where insurance averages about $213 a month.</p></div>
     <div><h3>Food costs the same everywhere</h3><p>Groceries for two adults and a young child run about $1,000 a month, based on Canada's Food Price Report 2026. Shopping at discount chains can cut that by a fifth.</p></div>
   </div>
-  <p class="cc-note">Moving to Canada for work? Check your Express Entry score with the <a href="/pr-points-calculator">PR points calculator</a>, compare provinces for tech jobs in <a href="/canada">Canada IT jobs</a>, and prepare for the language test with the free <a href="/ielts">IELTS</a> and <a href="/tef">TEF Canada</a> guides.</p>
+  <p class="cc-note">Moving to Canada for work? Check your Express Entry score with the <a href="/pr-points-calculator">PR points calculator</a>, compare provinces for tech jobs in <a href="/canada">Canada IT jobs</a>, find the right <a href="/canada-jobs">Canada job boards</a> for your role, and prepare for the language test with the free <a href="/ielts">IELTS</a> and <a href="/tef">TEF Canada</a> guides.</p>
 </div></section>
 """
 
