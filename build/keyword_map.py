@@ -187,6 +187,8 @@ KW = {
                    ["IELTS mock test", "IELTS practice test", "free IELTS course"]),
     "tef": ("TEF Canada preparation", ["TEF Canada NCLC 7", "TEF Canada score", "TEF Canada cheat sheet"], "career",
                    ["TEF Canada", "NCLC 7", "TEF Canada preparation"]),
+    "canada-jobs": ("Canada job boards", ["product marketing jobs Canada", "bilingual French jobs Canada", "French teacher jobs Ontario BC", "job application tracker"], "career",
+                    ["Canada job boards", "job boards in Canada"]),
     "canada-calculator": ("Canada cost of living calculator", ["cost of living Toronto vs Montreal vs Vancouver", "family of three budget Canada", "part-time job pay Toronto Montreal Vancouver", "odd jobs Canada hourly pay"], "career",
                           ["Canada cost of living calculator", "living cost calculator"]),
     "canada": ("Canada IT jobs", ["tech jobs in Canada", "move to Canada for IT", "Canada provinces for tech"], "career",
