@@ -16,7 +16,6 @@ import json
 import os
 import re
 
-from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -31,7 +30,9 @@ H1 = "Rajab daily dhikr tracker"
 LEDE = ("Rajab is the month of seeking forgiveness. This tracker holds the daily recitations of the month, 256 "
         "in all, with a tap counter for each one. Recite a phrase in full, tap once, and your count is saved "
         "straight away. Move between the 30 days, see the whole month at a glance, and pick up where you left off.")
-OG_IMG = "https://syedcreates.com/img/covers/og/rajab.jpg"
+# Share image: the standard site cover (build/covers/config.py, "rajab"; render with python3 build/covers/render.py rajab).
+# The ?v= value makes WhatsApp, LinkedIn and X fetch the new image instead of a cached copy; change it when the cover changes.
+OG_IMG = "https://syedcreates.com/img/covers/og/rajab.jpg?v=20261215"
 MAFATIH = "https://www.duas.org/pdfs/Rajab%20Amaal%20-%20duas.org.pdf"
 SOURCES = [
     ("Rajab Amaal: general acts for the month (duas.org, from Mafatih al-Jinan)", MAFATIH),
@@ -310,32 +311,3 @@ page = (head + '<body data-page="rajab">\n' + nav + hero + '<main id="main">\n'
 assert "—" not in page and "–" not in page, "dash found"
 open(os.path.join(SITE, "rajab.html"), "w", encoding="utf-8").write(page)
 print("wrote site/rajab.html", len(page), "bytes; lede words", words(LEDE), "; desc", len(DESC))
-
-# ---------------------------------------------------------------- share image
-FB = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
-FR = "/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf"
-if os.path.exists(FB):
-    W, H = 1200, 630
-    im = Image.new("RGB", (W, H), (13, 11, 26))
-    glow = Image.new("RGB", (W, H), (13, 11, 26))
-    gd = ImageDraw.Draw(glow)
-    for r in range(520, 0, -8):
-        a = (520 - r) / 520
-        gd.ellipse((W - 230 - r, -100 - r, W - 230 + r, -100 + r), fill=tuple(int(13 + (c - 13) * a * 0.55) for c in (91, 61, 245)))
-    im = Image.blend(im, glow, 0.9)
-    dr = ImageDraw.Draw(im)
-    # crescent
-    dr.ellipse((930, 90, 1110, 270), fill=(236, 230, 255))
-    dr.ellipse((975, 70, 1145, 240), fill=tuple(int(13 + (c - 13) * 0.42) for c in (91, 61, 245)))
-    fk, fb, fs = ImageFont.truetype(FR, 30), ImageFont.truetype(FB, 74), ImageFont.truetype(FR, 34)
-    dr.text((80, 80), "REMEMBRANCE · FORGIVENESS · REFLECTION", font=fk, fill=(201, 191, 255))
-    dr.text((80, 150), "Rajab daily", font=fb, fill=(255, 255, 255))
-    dr.text((80, 238), "dhikr tracker", font=fb, fill=(255, 255, 255))
-    dr.text((80, 350), "256 recitations a day · progress saved", font=fs, fill=(220, 214, 255))
-    for i in range(30):
-        x, y = 80 + i * 34, 470
-        dr.rounded_rectangle((x, y, x + 24, y + 10), 5, fill=(124, 98, 255) if i < 5 else (52, 46, 80))
-    dr.text((80, 530), "syedcreates.com/rajab", font=ImageFont.truetype(FR, 26), fill=(167, 159, 208))
-    out = os.path.join(SITE, "img", "covers", "og", "rajab.jpg")
-    im.save(out, "JPEG", quality=86, optimize=True, progressive=True)
-    print("wrote", os.path.relpath(out, ROOT))
