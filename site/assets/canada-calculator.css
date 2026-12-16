@@ -185,3 +185,5 @@ td.cc-zero .cc-cell input{color:var(--ink-3)}
   .cc-epay b{font-size:16px}
   .cc-itable td,.cc-careertable td,.cc-careertable tbody th{font-size:13px}
 }
+/* Responsive QA 2026-12-16: at 320 to 360 px the three city totals touched their borders. */
+@media (max-width:380px){.cc-stats{gap:8px}.cc-stat{padding:10px 9px}.cc-stat b{font-size:18px}.cc-stat span{font-size:12px}}

@@ -124,10 +124,15 @@
 
   // ---------- charts (inline SVG) ----------
   var NS = 'http://www.w3.org/2000/svg';
-  function el(n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; }
+  var FS = 11; // chart label size in SVG units; grows when the chart is drawn narrower than 640 px so labels stay about 11 px on screen
+  function el(n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (a['class'] === 't') e.style.fontSize = FS + 'px'; if (txt != null) e.textContent = txt; return e; }
+  var lastChartW = 0, chartTimer = null;
+  window.addEventListener('resize', function () { clearTimeout(chartTimer); chartTimer = setTimeout(function () { var c = $('chart'); if (!c || !state.rows) return; var cw = Math.round(c.getBoundingClientRect().width); if (cw && cw !== lastChartW) { lastChartW = cw; drawChart(); } }, 200); });
   function drawChart() {
     var svg = $('chart'), rows = state.rows, I = state.I; svg.innerHTML = '';
-    var W = 640, H = 280, L = 56, Rm = 14, T = 16, B = 34, w = W - L - Rm, h = H - T - B, n = rows.length;
+    // Responsive QA 2026-12-16: on phones the 640 unit chart is shown at about 300 px, which shrank labels to 5 px.
+    var sw = svg.getBoundingClientRect().width || 640, K = Math.min(2.2, Math.max(1, 640 / sw)); FS = Math.round(11 * K);
+    var W = 640, H = 280, L = Math.round(56 * Math.min(K, 1.9)), Rm = 14, T = 16, B = Math.round(34 * Math.min(K, 1.6)), w = W - L - Rm, h = H - T - B, n = rows.length;
     var x = function (i) { return L + (n > 1 ? i / (n - 1) : 0) * w; };
     var legend = $('legend');
     if (state.chart === 'flow') {
@@ -165,18 +170,24 @@
       svg.appendChild(el('path', { d: area(top, mid), fill: 'rgba(91,61,245,.55)' }));
       svg.appendChild(el('path', { d: area(mid, base), fill: 'rgba(16,185,129,.55)' }));
       svg.appendChild(el('path', { d: top.map(function (yv, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + yv.toFixed(1); }).join(' '), 'class': 'ab' }));
-      // crore lines
-      [1e7, 5e7, 1e8].forEach(function (c) { if (c < max2) { svg.appendChild(el('line', { x1: L, x2: W - Rm, y1: ys2(c), y2: ys2(c), 'class': 'rl' })); svg.appendChild(el('text', { x: W - Rm - 4, y: ys2(c) - 4, 'class': 't', 'text-anchor': 'end' }, short(c))); } });
+      // crore lines; skip any that would sit within 14 px of the axis or the previous one (they piled up on big totals). Responsive QA 2026-12-16
+      var lastCrY = T + h;
+      [1e7, 5e7, 1e8].forEach(function (c) { if (c < max2 && lastCrY - ys2(c) >= FS + 4) { lastCrY = ys2(c); svg.appendChild(el('line', { x1: L, x2: W - Rm, y1: ys2(c), y2: ys2(c), 'class': 'rl' })); svg.appendChild(el('text', { x: W - Rm - 4, y: ys2(c) - 4, 'class': 't', 'text-anchor': 'end' }, short(c))); } });
       // target marker
       var ti = I.tgt - I.age;
       svg.appendChild(el('line', { x1: x(ti), x2: x(ti), y1: T, y2: T + h, stroke: 'var(--accent)', 'stroke-dasharray': '3 3' }));
       svg.appendChild(el('circle', { cx: x(ti), cy: top[ti], r: 5, fill: 'var(--accent)', stroke: '#fff', 'stroke-width': 2 }));
-      svg.appendChild(el('text', { x: Math.min(x(ti) + 6, W - 90), y: Math.max(T + 12, top[ti] - 10), 'class': 't', 'font-weight': 700 }, 'Age ' + I.tgt + ': ' + short(tot[ti])));
+      svg.appendChild(el('text', { x: x(ti) > W * 0.6 ? x(ti) - 6 : x(ti) + 6, 'text-anchor': x(ti) > W * 0.6 ? 'end' : 'start', y: Math.max(T + FS, top[ti] - 10), 'class': 't', 'font-weight': 700 }, 'Age ' + I.tgt + ': ' + short(tot[ti])));
       legend.innerHTML = '<span><i style="background:rgba(91,61,245,.8)"></i>Equity (after LTCG)</span><span><i style="background:rgba(16,185,129,.8)"></i>PPF</span>' + (real ? '<span>All values in today’s rupees</span>' : '');
     }
     // x axis labels every ~9 years
-    var step = Math.max(1, Math.round(n / 7));
-    rows.forEach(function (r, i) { if (i % step === 0 || i === n - 1) svg.appendChild(el('text', { x: x(i), y: H - 12, 'class': 't', 'text-anchor': 'middle' }, 'Age ' + r.age)); });
+    var step = Math.max(1, Math.round(n / 7), Math.ceil(n / Math.max(2, Math.floor(w / (3.8 * FS)))));
+    // keep the last label, drop a regular one that would collide with it, and pin the ends so they are not cut off
+    var ticks = []; rows.forEach(function (r, i) { if (i % step === 0 || i === n - 1) ticks.push(i); });
+    // the first and last labels are pinned to the edges, so a neighbour needs about one and a half label widths of room
+    if (ticks.length > 2 && x(ticks[ticks.length - 1]) - x(ticks[ticks.length - 2]) < 5.6 * FS) ticks.splice(ticks.length - 2, 1);
+    if (ticks.length > 2 && x(ticks[1]) - x(ticks[0]) < 5.6 * FS) ticks.splice(1, 1);
+    ticks.forEach(function (i, k) { svg.appendChild(el('text', { x: x(i), y: H - Math.round(B * 0.35), 'class': 't', 'text-anchor': k === 0 ? 'start' : (k === ticks.length - 1 ? 'end' : 'middle') }, 'Age ' + rows[i].age)); });
   }
   function gridLines(svg, max, ys, L, R) {
     for (var k = 0; k <= 4; k++) { var v = max * k / 4; svg.appendChild(el('line', { x1: L, x2: R, y1: ys(v), y2: ys(v), 'class': 'g' })); svg.appendChild(el('text', { x: L - 6, y: ys(v) + 4, 'class': 't', 'text-anchor': 'end' }, short(v).replace('₹', ''))); }

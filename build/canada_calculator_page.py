@@ -23,7 +23,7 @@ SLUG = "canada-calculator"
 URL = "https://syedcreates.com/" + SLUG
 DATE = "2026-12-14"
 DATE_H = "14 Dec 2026"
-V = "20261214c"
+V = "20261216a"
 TITLE = "Canada Living Cost Calculator: Toronto, Montreal, Vancouver"
 DESC = ("What a family of two adults and one child spends a month in Toronto, Montreal and Vancouver in 2026, "
         "and what part-time and odd jobs pay in each city.")
@@ -355,7 +355,7 @@ head = (
     + '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=7">\n<link rel="shortcut icon" href="/favicon.ico?v=7">\n'
     + '<link rel="preload" href="/assets/fonts/web/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
     + '<link rel="preload" href="/assets/fonts/web/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-    + '<link rel="stylesheet" href="/assets/site.css?v=20261207c">\n'
+    + '<link rel="stylesheet" href="/assets/site.css?v=20261216a">\n'
     + f'<link rel="stylesheet" href="/assets/canada-calculator.css?v={V}">\n'
     + f'<script type="application/ld+json">{ld}</script>\n</head>\n'
 )

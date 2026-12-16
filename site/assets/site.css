@@ -64,3 +64,112 @@ a.ev.ev-new.ev-feature{display:grid}
   .evx-grid .evx-meta{padding-top:8px}.evx-stats b{font-size:24px}}
 :root[data-theme="dark"] .evx-card:hover{box-shadow:0 16px 40px rgba(0,0,0,.45)}
 @media (max-width:860px){.evx-feat img[src*="linkedin-sales-navigator"]{object-position:center 64%!important}}
+
+/* ===== Responsive QA fixes, 2026-12-16 (found by a sitewide scan at 320 to 1440 px) ===== */
+/* 1. Footer, desktop: seven columns were too narrow, so "GROWTH IN A BOX" ran into "TOOLS" and the photo card shrank
+   to about 90 px. The photo now sits under the brand block and the five link columns share the rest. */
+@media (min-width:1241px){
+  .fgrid{grid-template-columns:minmax(270px,1.25fr) repeat(5,minmax(0,1fr));column-gap:28px}
+  .fgrid .fbrand{grid-column:1;grid-row:1}
+  .fgrid .fcol{grid-row:1/span 2}
+  .fgrid .fphoto{display:block;grid-column:1;grid-row:2;aspect-ratio:16/9;max-width:250px;margin-top:6px}
+}
+/* 2. Event cards on phones: a "1fr" grid column grows to fit the one-line location, which pushed every card past the
+   right edge at 320 and 360 px and cut off titles and links. minmax(0,1fr) and min-width:0 keep them on screen. */
+@media (max-width:560px){.evx-grid{grid-template-columns:minmax(0,1fr)}}
+.evx-card,.evx-body,.evx-meta{min-width:0}
+@media (max-width:860px){.evx-feat{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.evx-meta{flex-wrap:wrap;row-gap:4px}.evx-where{white-space:normal}}
+/* 3. LinkedIn import card (Interview Prep), phones: same 1fr blowout pushed the URL box and text past the card edge. */
+@media (max-width:860px){.li-card{grid-template-columns:minmax(0,1fr)}.li-card>*,.li-field input{min-width:0}}
+/* 4. Phones: labels, dates, badges and table headers were 10 to 11.5 px. Lift them to a 12 px minimum
+   (the components were found by the scan; selectors carry html body so page stylesheets loaded later do not win). */
+@media (max-width:560px){
+html body #mix thead th,
+html body .adv-clabel,
+html body .adv-ebody small,
+html body .adv-flags time,
+html body .adv-gstats small,
+html body .adv-home time,
+html body .adv-progress-l span,
+html body .adv-stats small,
+html body .adv-wish small,
+html body .badge-f,
+html body .bf-card small,
+html body .ca-pd dt,
+html body .ca-rn,
+html body .ca-table thead th,
+html body .cc-remote,
+html body .cc-table thead th,
+html body .cert-list time,
+html body .dl-body small,
+html body .etl-yr small,
+html body .evx-date,
+html body .evx-label,
+html body .fr-flavors span,
+html body .g small,
+html body .hub-img small,
+html body .il-rel-k,
+html body .ins-card small,
+html body .iv-kpis small,
+html body .ix-tag,
+html body .kh-pgrid small,
+html body .kh-ref small,
+html body .kx-card small,
+html body .li-tag,
+html body .lip-kind,
+html body .lip-top time,
+html body .ln-st-k small,
+html body .mfall,
+html body .mmeta span,
+html body .mt-when,
+html body .new-tag,
+html body .pr-badge,
+html body .pr-eye span,
+html body .pr-tl time,
+html body .pr-tl-loss time,
+html body .pr-vtag,
+html body .rj-tag,
+html body .sc-milestones span,
+html body .sc-role small,
+html body .sg-ans small,
+html body .td-hero-stats small,
+html body .td-status,
+html body .tn .b,
+html body .tp-qcol small,
+html body .tp-rtag,
+html body .tp-table thead th,
+html body .yt-body small{font-size:12px!important}
+}
+/* 5. Tap targets on phones and tablets: small stand-alone links, the testimonial LinkedIn icon and consent checkboxes
+   were 13 to 22 px tall. Give them at least a 24 px hit area (WCAG 2.2 target size) without changing the text. */
+@media (max-width:860px){
+  .fsocial a{min-height:32px}
+  .tr-li,.rec-li{min-width:24px;min-height:24px;align-items:center;justify-content:center}
+  .tr-all,.rec-more,.jb-reset,.kh-wa,.dl-more,.ix-link{display:inline-flex;align-items:center;min-height:24px;padding-block:3px}
+  li>a.il:only-child{display:inline-block;padding-block:3px}
+  .dl-ok input,.chk input,.sal-consent input,.ck input,.cc-switch input{width:20px;height:20px;flex:none}
+  .sc-range input[type=range]{min-height:28px}
+}
+@media (max-width:860px){
+  .made-strip a,.shipped a,.jb-li a{display:inline-flex;align-items:center;min-height:28px}
+  html body .fr-in .chk input,html body .cc-switch input,html body .iv-form .chk input,html body .sal-consent input,html body .dl-ok input{width:20px;height:20px}
+}
+/* 6. Logos: padding inside a fixed height made the browser squash the testimonial and home page logos by 6 to 14%.
+   object-fit keeps every logo in its true shape. */
+.tr-logos img,.lchip img{object-fit:contain}
+/* 7. Skill Pack "how it works" steps: an older rule left each step title 24 px wide inside a flex row, so titles broke
+   one letter per line and overlapped. Reset to the card layout the page uses. */
+ol.sp-steps li{display:block}
+ol.sp-steps b{width:auto;height:auto;border-radius:0;background:none;display:block;font-size:15px;margin-bottom:2px}
+/* 8. Case study covers: the standard covers already carry their own headline and tag, so the old overlaid number,
+   label and dark fade sat on top of them at every width. Hide the overlay on standard covers; the same numbers are
+   in each card's stat boxes. */
+.cs-cover.photo:has(img[src^="/img/covers/"])::after{display:none}
+.cs-cover.photo:has(img[src^="/img/covers/"]) .cs-cv-m,.cs-cover.photo:has(img[src^="/img/covers/"]) .cs-cv-l{display:none}
+/* 9. Home hero, narrow phones: the two bottom chips shared one line and overlapped below about 380 px. Lift one. */
+@media (max-width:380px){.portrait .chip.c2,.chip.c2{bottom:44px;right:3%}}
+@media (max-width:860px){
+  .lip-act a,.ajs-case>a,.sc-lane>a{display:inline-flex;align-items:center;min-height:28px}
+  html body .pr-check input{width:20px;height:20px}
+}

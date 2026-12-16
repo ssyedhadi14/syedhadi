@@ -266,7 +266,7 @@ def build_html():
             + '<meta name="twitter:card" content="summary_large_image">\n'
             + '<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=7">\n'
             + '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=7">\n<link rel="shortcut icon" href="/favicon.ico?v=7">\n'
-            + '<link rel="stylesheet" href="/assets/site.css?v=20261207c">\n'
+            + '<link rel="stylesheet" href="/assets/site.css?v=20261216a">\n'
             + '<link rel="stylesheet" href="/assets/sitemap.css?v=20261211b">\n'
             + f'<script type="application/ld+json">{ld}</script>\n</head>\n')
     faq = "".join(f'<details class="sp-faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)
