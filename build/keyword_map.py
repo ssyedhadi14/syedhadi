@@ -280,6 +280,8 @@ KW = {
                    ["startup life", "career journey"]),
     "adventure": ("travel and adventure", ["skydiving Dubai", "Najaf to Karbala walk"], "personal", []),
     "parents": ("tribute to parents", [], "personal", []),
+    "copywriting": ("copywriting swipe file", ["copywriting tips", "how to write better copy", "free copywriting PDF"], "content",
+                    ["copywriting swipe file", "swipe file"]),
     "brand": ("brand kit", [], "personal", []),
     "privacy": ("privacy policy", [], "personal", []),
     "": ("GTM and growth consultant", ["B2B SaaS growth", "product marketing consultant"], "services", []),
