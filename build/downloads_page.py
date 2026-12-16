@@ -34,6 +34,9 @@ ITEMS = [
     {"file": "interview-loop-and-offer-playbook", "title": "Interview Loop and Offer Playbook",
      "desc": "The six rounds of a B2B SaaS interview loop and six things to check before you sign an offer in Bengaluru.",
      "cat": "interview", "label": "Interview", "pages": 3, "page": "/interview-prep", "page_label": "Interview prep hub", "gate": None},
+    {"file": "swipe-files-for-the-lazy-copywriter", "title": "Swipe Files for the Lazy Copywriter",
+     "desc": "2,000+ headlines, openers, guarantees and closers in 20 chapters. A free ebook by FreelanceWriting.com, shared unaltered.",
+     "cat": "writing", "label": "Writing", "pages": 205, "page": "/copywriting", "page_label": "Read it online", "gate": None},
 ]
 
 FAQ = [
