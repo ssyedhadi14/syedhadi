@@ -271,7 +271,7 @@ Real(T)     = Corpus(T) ÷ (1 + inflation)^T</div>
 {tail}
 {foot}
 <script src="/assets/common.js?v={VER}"></script>
-<script src="/assets/salary-calculator.js?v={VER}" defer></script>
+<script src="/assets/salary-calculator.js?v=20261216a" defer></script>
 </body>
 </html>
 '''

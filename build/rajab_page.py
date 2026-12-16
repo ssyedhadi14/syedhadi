@@ -175,7 +175,7 @@ head = (
     + '<link rel="preload" href="/assets/fonts/web/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
     + '<link rel="preload" href="/assets/fonts/web/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>'
     + '<link rel="preload" href="/assets/fonts/web/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-    + '<link rel="stylesheet" href="/assets/site.css?v=20261207c">\n'
+    + '<link rel="stylesheet" href="/assets/site.css?v=20261216a">\n'
     + f'<link rel="stylesheet" href="/assets/rajab.css?v={V}">\n'
     + f'<script type="application/ld+json">{ld}</script>\n</head>\n'
 )

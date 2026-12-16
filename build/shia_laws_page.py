@@ -228,7 +228,7 @@ head = (
     + '<link rel="preload" href="/assets/fonts/web/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
     + '<link rel="preload" href="/assets/fonts/web/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>'
     + '<link rel="preconnect" href="https://www.sistani.org">\n'
-    + '<link rel="stylesheet" href="/assets/site.css?v=20261207c">\n'
+    + '<link rel="stylesheet" href="/assets/site.css?v=20261216a">\n'
     + f'<link rel="stylesheet" href="/assets/shia-laws.css?v={V}">\n'
     + f'<script type="application/ld+json">{ld}</script>\n</head>\n'
 )
