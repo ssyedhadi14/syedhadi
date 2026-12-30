@@ -24,7 +24,7 @@ SITE = os.path.join(ROOT, "site")
 URL = "https://syedcreates.com/rajab"
 DATE = "2026-12-14"
 DATE_H = "14 Dec 2026"
-V = "20261215c"
+V = "20261230a"
 TITLE = "Rajab Daily Dhikr Tracker: 256 Recitations, Saved"
 DESC = ("Count your daily Rajab dhikr with tap counters for six recitations, see all 30 days at a glance, "
         "and keep your progress saved on any device.")
@@ -172,10 +172,10 @@ head = (
     + '<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=7">\n'
     + '<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png?v=7">\n'
     + '<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=7">\n<link rel="shortcut icon" href="/favicon.ico?v=7">\n'
-    + '<link rel="preload" href="/assets/fonts/web/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
-    + '<link rel="preload" href="/assets/fonts/web/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>'
-    + '<link rel="preload" href="/assets/fonts/web/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-    + '<link rel="stylesheet" href="/assets/site.css?v=20261216a">\n'
+    + '<link rel="preload" href="/assets/fonts/web/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
+    + '<link rel="preload" href="/assets/fonts/web/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
+    + '<link rel="preload" href="/assets/fonts/web/amiri-arabic-core-400.woff2" as="font" type="font/woff2" crossorigin>\n'
+    + '<link rel="stylesheet" href="/assets/site.css?v=20261230a">\n'
     + f'<link rel="stylesheet" href="/assets/rajab.css?v={V}">\n'
     + f'<script type="application/ld+json">{ld}</script>\n</head>\n'
 )
