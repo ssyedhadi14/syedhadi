@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-AVATAR = '<img src="/img/avatar.webp" alt="Syed Hadi" width="40" height="40">'
+AVATAR = '<img src="/img/avatar.webp" alt="" width="40" height="40">'  # alt empty: the name is printed beside it (2026-12-30)
 MARK = re.compile(r'(class="brand">)<svg class="brand-mark".*?</svg>', re.S)
 
 

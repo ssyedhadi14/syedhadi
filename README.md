@@ -54,6 +54,8 @@ python3 build/seo_aeo_2026_12_14.py     # schema consistency: page and article d
 python3 build/audit_deep.py --verbose   # stricter checks: duplicates, broken links, Open Graph, schema depth, sitemap hygiene
 python3 build/footer_links_2026_12_15.py  # footer: Rajab, Sha'ban, Ramadan under Links, llms.txt next to Sitemap (one-off, idempotent)
 python3 build/a11y_nav_2026_12_15.py      # nav: accessible name on the icon-only Schedule meeting button on phones (one-off, idempotent)
+python3 build/fonts_variable_2026_12_30.py  # speed: one variable font file each for Inter and Plus Jakarta Sans, trimmed Arabic font (one-off, idempotent)
+python3 build/images_resize_2026_12_30.py   # speed: right-sized logos, icon and portrait; byline uses the nav avatar (one-off, idempotent)
 ```
 
 Lecture videos on /rajab, /shaban and /ramadhan live in `build/islamic_videos.py` (six per page). Change a video id there, then rebuild with `python3 build/rajab_page.py` or `python3 build/sacred_months_page.py`.

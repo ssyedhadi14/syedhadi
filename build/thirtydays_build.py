@@ -275,7 +275,7 @@ for i, p in enumerate(posts):
 <section class="bx-sec td-trackwrap"><div class="wrap">{tracker(p['day'])}</div></section>
 <section class="bx-sec" style="padding-top:8px">
   <div class="wrap pt-wrap">
-    <div class="pt-meta"><img decoding="async" src="/img/syed-hadi-2026.webp" alt="Syed Hadi" width="40" height="40" loading="lazy"><span><b>Syed Hadi</b><small>{p['date_long']} &middot; {SERIES} &middot; Day {p['day']}</small></span></div>
+    <div class="pt-meta"><img decoding="async" src="/img/avatar.webp" alt="" width="40" height="40" loading="lazy"><span><b>Syed Hadi</b><small>{p['date_long']} &middot; {SERIES} &middot; Day {p['day']}</small></span></div>
     <article class="pt-body td-body">{art}{faq_html}</article>
     <label class="td-done"><input type="checkbox" data-done="{p['day']}"> <span>I finished today's task</span></label>
     {nav_pn}

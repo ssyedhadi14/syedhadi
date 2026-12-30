@@ -166,8 +166,8 @@ FONTS = [
 ]
 GF = re.compile(r'\s*<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>', re.I)
 PRELOAD = (
-    '<link rel="preload" href="/assets/fonts/web/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
-    '<link rel="preload" href="/assets/fonts/web/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>'
+    '<link rel="preload" href="/assets/fonts/web/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
+    '<link rel="preload" href="/assets/fonts/web/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>'
 )
 
 
@@ -216,7 +216,7 @@ def calendly():
         print("calendly: homepage embed now loads near the viewport")
 
 
-CSS_VERSION = "20261216a"
+CSS_VERSION = "20261230a"
 CSS_TAIL = """
 /* perf 2026-11-17: hero entrance slides without fading from 0, so it paints at once */
 @keyframes riseT{from{transform:translateY(14px)}to{transform:none}}
